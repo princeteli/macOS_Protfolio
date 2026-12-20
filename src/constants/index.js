@@ -180,22 +180,8 @@ const photosLinks = [
 ];
 
 const gallery = [
-  {
-    id: 1,
-    img: "/images/gal1.png",
-  },
-  {
-    id: 2,
-    img: "/images/gal2.png",
-  },
-  {
-    id: 3,
-    img: "/images/gal3.png",
-  },
-  {
-    id: 4,
-    img: "/images/gal4.png",
-  },
+  // Add your gallery images here, e.g.:
+  // { id: 1, img: "/images/my-photo-1.png" },
 ];
 
 export {
@@ -289,360 +275,69 @@ const WORK_LOCATION = {
     // ▶ Project 3
     {
       id: 7,
-      name: "Practice Projects",
+      name: "Awwwards Website",
       icon: "/images/folder.png",
       kind: "folder",
       position: "top-10 left-30",
       windowPosition: "top-[30vh] left-5",
       children: [
-        // 01 — To-do List
         {
           id: 1,
-          name: "01 To-do List.txt",
+          name: "AwwwardsWebsite.txt",
           icon: "/images/txt.png",
           kind: "file",
           fileType: "txt",
-          subtitle: "01 — To-do List",
+          position: "top-5 left-10",
           description: [
-            "Built a to-do list application using HTML, CSS, and JavaScript.",
-            "Implemented task creation, completion, and deletion.",
-            "Practiced DOM manipulation and event handling.",
+            "Built an Awwwards-inspired interactive website featuring high-impact motion design, scroll-triggered animations, and bold typography.",
+            "Powered by GSAP and Tailwind CSS for fluid transitions, 3D hover effects, and immersive visual storytelling.",
+            "Designed with a responsive layout and smooth performance so every section feels dynamic and engaging.",
           ],
         },
         {
           id: 2,
-          name: "01 Live URL",
+          name: "awwwards-website.com",
           icon: "/images/safari.png",
           kind: "file",
           fileType: "url",
-          href: "https://todolistapphackthon.netlify.app/",
+          href: "https://awwwards-winning-website-port.vercel.app/",
+          position: "top-20 left-20",
         },
-
-        // 02 — Calculator
-        {
-          id: 3,
-          name: "02 Calculator.txt",
-          icon: "/images/txt.png",
-          kind: "file",
-          fileType: "txt",
-          subtitle: "02 — Calculator",
-          description: [
-            "Built a calculator using HTML, CSS, and JavaScript.",
-            "Implemented basic arithmetic operations.",
-            "Practiced JavaScript logic and event handling.",
-          ],
-        },
-        {
-          id: 4,
-          name: "02 Live URL",
-          icon: "/images/safari.png",
-          kind: "file",
-          fileType: "url",
-          href: "https://calculator-by-prince-teli.netlify.app/",
-        },
-
-        // 03 — Digital Clock
-        {
-          id: 5,
-          name: "03 Digital Clock.txt",
-          icon: "/images/txt.png",
-          kind: "file",
-          fileType: "txt",
-          subtitle: "03 — Digital Clock",
-          description: [
-            "Built a digital clock using HTML, CSS, and JavaScript.",
-            "Displayed the current time dynamically.",
-            "Practiced Date methods and setInterval.",
-          ],
-        },
-        {
-          id: 6,
-          name: "03 Live URL",
-          icon: "/images/safari.png",
-          kind: "file",
-          fileType: "url",
-          href: "https://digital-clock-by-prince.netlify.app/",
-        },
-
-        // 04 — Tip Calculator
-        {
-          id: 7,
-          name: "04 Tip Calculator.txt",
-          icon: "/images/txt.png",
-          kind: "file",
-          fileType: "txt",
-          subtitle: "04 — Tip Calculator",
-          description: [
-            "Built a tip calculator using HTML, CSS, and JavaScript.",
-            "Calculated tips and total bills based on user input.",
-            "Practiced mathematical operations and form handling.",
-          ],
-        },
-        {
-          id: 8,
-          name: "04 Live URL",
-          icon: "/images/safari.png",
-          kind: "file",
-          fileType: "url",
-          href: "https://tip-calculator-by-prince.netlify.app/",
-        },
-
-        // 05 — Weather App
-        {
-          id: 9,
-          name: "05 Weather App.txt",
-          icon: "/images/txt.png",
-          kind: "file",
-          fileType: "txt",
-          subtitle: "05 — Weather App",
-          description: [
-            "Built a weather application using HTML, CSS, JavaScript, and a Weather API.",
-            "Fetched weather information from an external API.",
-            "Practiced asynchronous JavaScript and API integration.",
-          ],
-        },
-        {
-          id: 10,
-          name: "05 Live URL",
-          icon: "/images/safari.png",
-          kind: "file",
-          fileType: "url",
-          href: "https://weather-app-by-prince-teli.netlify.app/",
-        },
-
-        // 06 — Quote Generator
-        {
-          id: 11,
-          name: "06 Quote Gen.txt",
-          icon: "/images/txt.png",
-          kind: "file",
-          fileType: "txt",
-          subtitle: "06 — Quote Generator",
-          description: [
-            "Built a quote generator using HTML, CSS, and JavaScript.",
-            "Displayed quotes through random selection.",
-            "Practiced arrays and DOM manipulation.",
-          ],
-        },
-        {
-          id: 12,
-          name: "06 Live URL",
-          icon: "/images/safari.png",
-          kind: "file",
-          fileType: "url",
-          href: "https://quote-generator-by-prince.netlify.app/",
-        },
-
-        // 07 — Countdown Timer
-        {
-          id: 13,
-          name: "07 Countdown.txt",
-          icon: "/images/txt.png",
-          kind: "file",
-          fileType: "txt",
-          subtitle: "07 — Countdown Timer",
-          description: [
-            "Built a countdown timer using HTML, CSS, and JavaScript.",
-            "Implemented countdown functionality using timing methods.",
-            "Practiced time calculations and event handling.",
-          ],
-        },
-        {
-          id: 14,
-          name: "07 Live URL",
-          icon: "/images/safari.png",
-          kind: "file",
-          fileType: "url",
-          href: "https://countdown-timer-by-prince.netlify.app/",
-        },
-
-        // 08 — Random Password Generator
-        {
-          id: 15,
-          name: "08 Password Gen.txt",
-          icon: "/images/txt.png",
-          kind: "file",
-          fileType: "txt",
-          subtitle: "08 — Random Password Generator",
-          description: [
-            "Built a random password generator using HTML, CSS, and JavaScript.",
-            "Generated passwords using different character combinations.",
-            "Practiced strings, randomization, and JavaScript logic.",
-          ],
-        },
-        {
-          id: 16,
-          name: "08 Live URL",
-          icon: "/images/safari.png",
-          kind: "file",
-          fileType: "url",
-          href: "https://randompassword-generator-by-prince.netlify.app/",
-        },
-
-        // 09 — BMI Calculator
-        {
-          id: 17,
-          name: "09 BMI Calculator.txt",
-          icon: "/images/txt.png",
-          kind: "file",
-          fileType: "txt",
-          subtitle: "09 — BMI Calculator",
-          description: [
-            "Built a BMI calculator using HTML, CSS, and JavaScript.",
-            "Calculated BMI using height and weight inputs.",
-            "Practiced form handling and mathematical operations.",
-          ],
-        },
-        {
-          id: 18,
-          name: "09 Live URL",
-          icon: "/images/safari.png",
-          kind: "file",
-          fileType: "url",
-          href: "https://bmi-calculator-create-by-prince.netlify.app/",
-        },
-
-        // 10 — Simple Quiz App
-        {
-          id: 19,
-          name: "10 Simple Quiz.txt",
-          icon: "/images/txt.png",
-          kind: "file",
-          fileType: "txt",
-          subtitle: "10 — Simple Quiz App",
-          description: [
-            "Built a quiz application using HTML, CSS, and JavaScript.",
-            "Implemented question selection and score calculation.",
-            "Practiced arrays, conditions, and event handling.",
-          ],
-        },
-        {
-          id: 20,
-          name: "10 Live URL",
-          icon: "/images/safari.png",
-          kind: "file",
-          fileType: "url",
-          href: "https://simple-quiz-app-by-prince.netlify.app/",
-        },
-
-        // 11 — Color Picker
-        {
-          id: 21,
-          name: "11 Color Picker.txt",
-          icon: "/images/txt.png",
-          kind: "file",
-          fileType: "txt",
-          subtitle: "11 — Color Picker",
-          description: [
-            "Built a color picker using HTML, CSS, and JavaScript.",
-            "Allowed users to select colors and view their values.",
-            "Practiced color inputs and DOM manipulation.",
-          ],
-        },
-        {
-          id: 22,
-          name: "11 Live URL",
-          icon: "/images/safari.png",
-          kind: "file",
-          fileType: "url",
-          href: "https://color-picker-create-by-prince.netlify.app/",
-        },
-
-        // 12 — Tic-Tac-Toe Game
-        {
-          id: 23,
-          name: "12 Tic-Tac-Toe.txt",
-          icon: "/images/txt.png",
-          kind: "file",
-          fileType: "txt",
-          subtitle: "12 — Tic-Tac-Toe Game",
-          description: [
-            "Built a Tic-Tac-Toe game using HTML, CSS, and JavaScript.",
-            "Implemented player turns and winning-condition checks.",
-            "Practiced arrays, game logic, and event handling.",
-          ],
-        },
-        {
-          id: 24,
-          name: "12 Live URL",
-          icon: "/images/safari.png",
-          kind: "file",
-          fileType: "url",
-          href: "https://tic-tac-toe-game-by-prince.netlify.app/",
-        },
-
-        // 13 — Stopwatch
-        {
-          id: 25,
-          name: "13 Stopwatch.txt",
-          icon: "/images/txt.png",
-          kind: "file",
-          fileType: "txt",
-          subtitle: "13 — Stopwatch",
-          description: [
-            "Built a stopwatch using HTML, CSS, and JavaScript.",
-            "Implemented start, stop, and reset functionality.",
-            "Practiced timing methods and time calculations.",
-          ],
-        },
-        {
-          id: 26,
-          name: "13 Live URL",
-          icon: "/images/safari.png",
-          kind: "file",
-          fileType: "url",
-          href: "https://stop-watch-create-by-prince.netlify.app/",
-        },
-
-        // 14 — Guess the Number
-        {
-          id: 27,
-          name: "14 Guess Number.txt",
-          icon: "/images/txt.png",
-          kind: "file",
-          fileType: "txt",
-          subtitle: "14 — Guess the Number",
-          description: [
-            "Built a number guessing game using HTML, CSS, and JavaScript.",
-            "Generated random numbers and checked user guesses.",
-            "Practiced conditionals, randomization, and game logic.",
-          ],
-        },
-        {
-          id: 28,
-          name: "14 Live URL",
-          icon: "/images/safari.png",
-          kind: "file",
-          fileType: "url",
-          href: "https://github.com/princeteli/full-mern-stack/tree/main/frontend/14%20guess-the-number-game",
-        },
-
-        // 15 — Expense Tracker
-        {
-          id: 29,
-          name: "15 Expense Tracker.txt",
-          icon: "/images/txt.png",
-          kind: "file",
-          fileType: "txt",
-          subtitle: "15 — Expense Tracker",
-          description: [
-            "Built an expense tracker using HTML, CSS, and JavaScript.",
-            "Implemented expense entry and expense tracking.",
-            "Practiced arrays, objects, and DOM manipulation.",
-          ],
-        },
-        {
-          id: 30,
-          name: "15 Live URL",
-          icon: "/images/safari.png",
-          kind: "file",
-          fileType: "url",
-          href: "https://assengement8.netlify.app/pages/settings",
-        },
-
-       
       ],
+    },
 
+    // ▶ Project 4
+    {
+      id: 8,
+      name: "Crypto Market Terminal",
+      icon: "/images/folder.png",
+      kind: "folder",
+      position: "top-10 left-55",
+      windowPosition: "top-[42vh] left-5",
+      children: [
+        {
+          id: 1,
+          name: "CryptoMarketTerminal.txt",
+          icon: "/images/txt.png",
+          kind: "file",
+          fileType: "txt",
+          position: "top-5 left-10",
+          description: [
+            "Built a Crypto & Stock Market Terminal web app for tracking live market trends, prices, and financial data in a sleek terminal-style interface.",
+            "Features interactive charts, asset watchlists, and real-time market insights designed for fast scanning and analysis.",
+            "Crafted with a dark, high-contrast UI and responsive layout for a smooth trading-desk experience.",
+          ],
+        },
+        {
+          id: 2,
+          name: "cryptostockmarketterminal.com",
+          icon: "/images/safari.png",
+          kind: "file",
+          fileType: "url",
+          href: "https://cryptostockmarketterminal.vercel.app",
+          position: "top-20 left-20",
+        },
+      ],
     },
   ],
 };

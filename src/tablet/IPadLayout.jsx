@@ -1,0 +1,189 @@
+import { useEffect, useState } from 'react'
+import dayjs from 'dayjs'
+import { Wifi, Battery, X, ExternalLink } from 'lucide-react'
+import { locations } from '#constants'
+import MobileAppContent from '#components/MobileAppContent'
+
+const IPAD_APPS = [
+  { id: 'finder',   name: 'Projects', icon: '/images/finder.png' },
+  { id: 'terminal', name: 'Skills',   icon: '/images/terminal.png' },
+  { id: 'about',    name: 'About Me', icon: '/images/safari.png' },
+  { id: 'resume',   name: 'Resume',   icon: '/images/pdf.png' },
+  { id: 'photos',   name: 'Gallery',  icon: '/images/photos.png' },
+  { id: 'contact',  name: 'Contact',  icon: '/images/contact.png' },
+  { id: 'trash',    name: 'Archive',  icon: '/images/trash.png' },
+]
+
+const featuredProjects = locations.work?.children ?? []
+
+export default function IPadLayout() {
+  const [activeApp, setActiveApp] = useState(null)
+  const [now, setNow] = useState(() => dayjs())
+
+  useEffect(() => {
+    const id = setInterval(() => setNow(dayjs()), 15000)
+    return () => clearInterval(id)
+  }, [])
+
+  const currentMeta = IPAD_APPS.find((a) => a.id === activeApp)
+
+  return (
+    <div className="relative z-10 flex flex-col justify-between h-dvh w-dvw overflow-hidden text-white select-none">
+      {/* ── iPadOS Status Bar ── */}
+      <header className="flex items-center justify-between px-6 py-2.5 text-xs font-semibold tracking-wide bg-black/15 backdrop-blur-md">
+        <span>{now.format('h:mm A · ddd MMM D')}</span>
+        <span className="text-white/75 font-medium">Prince&apos;s iPadOS</span>
+        <div className="flex items-center gap-2">
+          <Wifi size={14} />
+          <span className="text-[11px]">100%</span>
+          <Battery size={16} />
+        </div>
+      </header>
+
+      {/* ── iPadOS Home Screen ── */}
+      <div className="flex-1 overflow-y-auto px-8 py-6 space-y-8 max-w-4xl w-full mx-auto">
+        {/* Top Widgets Row */}
+        <div className="grid grid-cols-2 gap-5">
+          {/* Profile Widget */}
+          <button
+            type="button"
+            onClick={() => setActiveApp('about')}
+            className="text-left rounded-3xl bg-white/15 backdrop-blur-2xl border border-white/25 p-5 shadow-xl hover:bg-white/20 transition"
+          >
+            <div className="flex items-center gap-4">
+              <img
+                src="/images/myImg.png"
+                alt="Prince Teli"
+                className="w-16 h-16 rounded-2xl object-cover ring-2 ring-white/30"
+              />
+              <div className="min-w-0">
+                <p className="text-[11px] uppercase tracking-widest text-white/70 font-semibold">
+                  Welcome to my Portfolio
+                </p>
+                <h1 className="text-xl font-bold text-white truncate">Prince Teli</h1>
+                <p className="text-xs text-white/80 mt-0.5">React · Next.js · GSAP · Node.js</p>
+              </div>
+            </div>
+          </button>
+
+          {/* Featured Projects Widget */}
+          <div className="rounded-3xl bg-white/15 backdrop-blur-2xl border border-white/25 p-5 shadow-xl space-y-2.5">
+            <div className="flex items-center justify-between">
+              <p className="text-xs font-semibold uppercase tracking-wider text-white/75">
+                Featured Projects
+              </p>
+              <button
+                type="button"
+                onClick={() => setActiveApp('finder')}
+                className="text-xs text-blue-300 font-medium hover:underline"
+              >
+                Open Files
+              </button>
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              {featuredProjects.slice(0, 4).map((proj) => {
+                const url = proj.children?.find((c) => c.fileType === 'url')?.href
+                return (
+                  <a
+                    key={proj.id}
+                    href={url || '#'}
+                    target={url ? '_blank' : undefined}
+                    rel={url ? 'noopener noreferrer' : undefined}
+                    onClick={(e) => {
+                      if (!url) {
+                        e.preventDefault()
+                        setActiveApp('finder')
+                      }
+                    }}
+                    className="flex items-center justify-between gap-1.5 px-2.5 py-2 rounded-xl bg-black/25 hover:bg-black/35 text-xs font-medium truncate transition"
+                  >
+                    <span className="truncate">{proj.name}</span>
+                    <ExternalLink size={12} className="shrink-0 opacity-75" />
+                  </a>
+                )
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* iPad App Grid */}
+        <div className="grid grid-cols-4 sm:grid-cols-5 gap-6 pt-2">
+          {IPAD_APPS.map((app) => (
+            <button
+              key={app.id}
+              type="button"
+              onClick={() => setActiveApp(app.id)}
+              className="flex flex-col items-center gap-2 group active:scale-95 transition"
+            >
+              <div className="w-18 h-18 rounded-[22px] bg-white/20 backdrop-blur-xl border border-white/25 p-2.5 shadow-xl group-hover:scale-105 transition flex items-center justify-center">
+                <img src={app.icon} alt={app.name} className="w-12 h-12 object-contain" />
+              </div>
+              <span className="text-xs font-medium text-white drop-shadow">{app.name}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* ── iPadOS Floating Dock ── */}
+      <footer className="px-6 pb-3 flex flex-col items-center gap-2.5">
+        <div className="rounded-[26px] bg-white/20 backdrop-blur-2xl border border-white/25 px-5 py-2.5 flex items-center gap-4 shadow-2xl">
+          {IPAD_APPS.slice(0, 6).map((app) => (
+            <button
+              key={app.id}
+              type="button"
+              onClick={() => setActiveApp(app.id)}
+              className={`w-13 h-13 rounded-2xl p-1.5 flex items-center justify-center transition hover:-translate-y-1.5 ${
+                activeApp === app.id ? 'bg-white/35 ring-2 ring-white/60' : 'bg-white/15'
+              }`}
+              title={app.name}
+            >
+              <img src={app.icon} alt={app.name} className="w-10 h-10 object-contain" />
+            </button>
+          ))}
+        </div>
+        <div className="w-36 h-1 rounded-full bg-white/70" />
+      </footer>
+
+      {/* ── iPadOS Floating Stage Window ── */}
+      {activeApp && (
+        <div
+          className="fixed inset-0 z-50 bg-black/45 backdrop-blur-sm flex items-center justify-center p-6"
+          onClick={() => setActiveApp(null)}
+        >
+          <div
+            className="w-full max-w-3xl h-[78dvh] bg-white text-gray-900 rounded-3xl shadow-2xl overflow-hidden flex flex-col border border-white/40"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between px-5 py-3.5 bg-gray-100/90 border-b border-gray-200">
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setActiveApp(null)}
+                  className="w-3.5 h-3.5 rounded-full bg-[#ff6157] hover:opacity-80 flex items-center justify-center"
+                  aria-label="Close"
+                />
+                <span className="w-3.5 h-3.5 rounded-full bg-[#ffc030] opacity-70" />
+                <span className="w-3.5 h-3.5 rounded-full bg-[#2acb42] opacity-70" />
+              </div>
+
+              <h2 className="text-sm font-bold text-gray-700">{currentMeta?.name}</h2>
+
+              <button
+                type="button"
+                onClick={() => setActiveApp(null)}
+                className="p-1.5 rounded-full hover:bg-gray-200 text-gray-600 transition"
+                aria-label="Close window"
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto p-6">
+              <MobileAppContent appId={activeApp} variant="ipad" />
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
