@@ -86,10 +86,16 @@ export default function InstallAppButton({ variant = 'navbar' }) {
                 {canNativePrompt ? (
                   <p>Click below or use your browser&apos;s install icon to add this app.</p>
                 ) : (
-                  <p>
-                    Open your browser menu (<strong>⋮</strong> or address bar install icon) and
-                    select <strong>Install app</strong> or <strong>Add to Home screen</strong>.
-                  </p>
+                  <>
+                    <p>
+                      Open your browser menu (<strong>⋮</strong> or address bar install icon) and
+                      select <strong>Install app</strong> or <strong>Add to Home screen</strong>.
+                    </p>
+                    <p className="text-[11px] text-slate-500">
+                      Tip: If you opened this link inside WhatsApp, LinkedIn, or another app&apos;s
+                      browser, tap <strong>⋮ → Open in Chrome</strong> first.
+                    </p>
+                  </>
                 )}
               </div>
             )}
