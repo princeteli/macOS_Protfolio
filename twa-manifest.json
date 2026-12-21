@@ -1,6 +1,6 @@
 {
   "packageId": "com.princeteli.portfolio",
-  "host": "REPLACE_WITH_YOUR_DEPLOYED_DOMAIN.vercel.app",
+  "host": "mac-os-protfolio-jade.vercel.app",
   "name": "Prince Teli Portfolio",
   "launcherName": "Prince Portfolio",
   "display": "standalone",
@@ -13,8 +13,8 @@
   "backgroundColor": "#0f172a",
   "enableNotifications": false,
   "startUrl": "/",
-  "iconUrl": "https://REPLACE_WITH_YOUR_DEPLOYED_DOMAIN.vercel.app/icons/pwa-512x512.png",
-  "maskableIconUrl": "https://REPLACE_WITH_YOUR_DEPLOYED_DOMAIN.vercel.app/icons/pwa-maskable-512x512.png",
+  "iconUrl": "https://mac-os-protfolio-jade.vercel.app/icons/pwa-512x512.png",
+  "maskableIconUrl": "https://mac-os-protfolio-jade.vercel.app/icons/pwa-maskable-512x512.png",
   "splashScreenFadeOutDuration": 300,
   "signingKey": {
     "path": "./android.keystore",
@@ -24,7 +24,7 @@
   "appVersionName": "1.0.0",
   "shortcuts": [],
   "generatorApp": "bubblewrap-cli",
-  "webManifestUrl": "https://REPLACE_WITH_YOUR_DEPLOYED_DOMAIN.vercel.app/manifest.webmanifest",
+  "webManifestUrl": "https://mac-os-protfolio-jade.vercel.app/manifest.webmanifest",
   "fallbackType": "customtabs",
   "features": {},
   "alphaDependencies": {
@@ -33,8 +33,13 @@
   "enableSiteSettingsShortcut": true,
   "isChromeOSOnly": false,
   "isMetaQuest": false,
-  "fullScopeUrl": "https://REPLACE_WITH_YOUR_DEPLOYED_DOMAIN.vercel.app/",
+  "fullScopeUrl": "https://mac-os-protfolio-jade.vercel.app/",
   "minSdkVersion": 21,
   "orientation": "default",
-  "fingerprints": []
+  "fingerprints": [
+    {
+      "name": "android",
+      "value": "E2:3E:6D:CA:D7:26:F3:84:4B:1E:DB:6C:5A:B1:C8:B3:CC:4E:28:9E:42:EA:8B:E4:45:40:24:B0:45:CE:69:54"
+    }
+  ]
 }
