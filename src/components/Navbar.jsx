@@ -1,6 +1,7 @@
 import dayjs from 'dayjs'
 import { navIcons, navLinks } from '#constants'
 import useWindowStore from '#store/window'
+import InstallAppButton from '#components/InstallAppButton'
 
 
 const Navbar = () => {
@@ -21,6 +22,8 @@ const Navbar = () => {
       </div>
 
       <div>
+        <InstallAppButton variant="navbar" />
+
         <ul>
           {
             navIcons.map(({ id, img }) => (

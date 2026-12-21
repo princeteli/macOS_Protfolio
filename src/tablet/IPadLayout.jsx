@@ -3,6 +3,7 @@ import dayjs from 'dayjs'
 import { Wifi, Battery, X, ExternalLink } from 'lucide-react'
 import { locations } from '#constants'
 import MobileAppContent from '#components/MobileAppContent'
+import InstallAppButton from '#components/InstallAppButton'
 
 const IPAD_APPS = [
   { id: 'finder',   name: 'Projects', icon: '/images/finder.png' },
@@ -33,10 +34,13 @@ export default function IPadLayout() {
       <header className="flex items-center justify-between px-6 py-2.5 text-xs font-semibold tracking-wide bg-black/15 backdrop-blur-md">
         <span>{now.format('h:mm A · ddd MMM D')}</span>
         <span className="text-white/75 font-medium">Prince&apos;s iPadOS</span>
-        <div className="flex items-center gap-2">
-          <Wifi size={14} />
-          <span className="text-[11px]">100%</span>
-          <Battery size={16} />
+        <div className="flex items-center gap-3">
+          <InstallAppButton variant="ipad" />
+          <div className="flex items-center gap-2">
+            <Wifi size={14} />
+            <span className="text-[11px]">100%</span>
+            <Battery size={16} />
+          </div>
         </div>
       </header>
 

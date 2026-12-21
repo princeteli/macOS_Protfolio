@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import dayjs from 'dayjs'
 import { Wifi, Battery, Signal, ChevronLeft, X } from 'lucide-react'
 import MobileAppContent from '#components/MobileAppContent'
+import InstallAppButton from '#components/InstallAppButton'
 
 const IPHONE_APPS = [
   { id: 'finder',   name: 'Projects', icon: '/images/finder.png' },
@@ -71,6 +72,8 @@ export default function IPhoneLayout() {
             </div>
           </div>
         </button>
+
+        <InstallAppButton variant="iphone" />
 
         {/* 4-Column App Icon Grid */}
         <div className="grid grid-cols-4 gap-x-4 gap-y-5">
