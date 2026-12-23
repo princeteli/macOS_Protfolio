@@ -339,6 +339,40 @@ const WORK_LOCATION = {
         },
       ],
     },
+
+    // ▶ Project 5
+    {
+      id: 9,
+      name: "Drag-&-Drop Task Board",
+      icon: "/images/folder.png",
+      kind: "folder",
+      position: "top-10 left-80",
+      windowPosition: "top-[54vh] left-5",
+      children: [
+        {
+          id: 1,
+          name: "TaskBoard.txt",
+          icon: "/images/txt.png",
+          kind: "file",
+          fileType: "txt",
+          position: "top-5 left-10",
+          description: [
+            "A lightweight, interactive Kanban board web application built with React 19, TypeScript, Vite, and Tailwind CSS v4.",
+            "Lets users organize workflows into customizable columns and tasks with smooth drag-and-drop reordering powered by @dnd-kit/core & @dnd-kit/sortable.",
+            "Key Features: Create, inline-edit, and delete columns and task cards; drag-and-drop column reordering; task reordering within and across columns (including empty columns); and visual drag preview using DragOverlay.",
+          ],
+        },
+        {
+          id: 2,
+          name: "drag-drop-task-board.com",
+          icon: "/images/safari.png",
+          kind: "file",
+          fileType: "url",
+          href: "https://drag-drop-task-board-ten.vercel.app/",
+          position: "top-20 left-20",
+        },
+      ],
+    },
   ],
 };
 
