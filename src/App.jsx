@@ -44,15 +44,20 @@ const App = () => {
   const [currentVideo, setCurrentVideo] = useState(0);
   const [soundOn, setSoundOn] = useState(false);
   const videoRefs = useRef([]);
+  const audioRef = useRef(null);
 
   const toggleSound = () => {
     const next = !soundOn;
     setSoundOn(next);
-    videoRefs.current.forEach((v) => {
-      if (!v) return;
-      v.muted = !next;
-      v.volume = next ? 0.6 : 0;
-    });
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (next) {
+      audio.volume = 0.6;
+      const p = audio.play();
+      if (p && p.catch) p.catch(() => {});
+    } else {
+      audio.pause();
+    }
   };
 
   useEffect(() => {
@@ -99,7 +104,7 @@ const App = () => {
               key={src}
               ref={(el) => (videoRefs.current[index] = el)}
               src={src}
-              muted={!soundOn}
+              muted
               playsInline
               preload={shouldLoad ? "auto" : "metadata"}
               onEnded={() => setCurrentVideo((index + 1) % videos.length)}
@@ -147,6 +152,8 @@ const App = () => {
           <Home />
         </>
       )}
+      <audio ref={audioRef} id="portfolio-bg-music" src="/music/bg-music.mp3" loop preload="none" />
+
       {device !== 'mobile' && (
         <button
           type="button"

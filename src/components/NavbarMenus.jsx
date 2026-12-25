@@ -47,13 +47,17 @@ export default function NavbarMenus({
   const [copiedResume, setCopiedResume] = useState(false)
   const [profileTab, setProfileTab] = useState('overview')
 
-  // Apply real display brightness & video volume
+  // Apply real display brightness & background music volume
   useEffect(() => {
-    const videos = document.querySelectorAll('video')
-    videos.forEach((v) => {
-      v.volume = volume / 100
-      v.muted = volume === 0
-    })
+    const audio = document.getElementById('portfolio-bg-music')
+    if (!audio) return
+    audio.volume = volume / 100
+    if (volume > 0) {
+      const p = audio.play()
+      if (p && p.catch) p.catch(() => {})
+    } else {
+      audio.pause()
+    }
   }, [volume])
 
   useEffect(() => {
