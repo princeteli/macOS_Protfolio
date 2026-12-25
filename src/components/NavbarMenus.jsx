@@ -25,6 +25,7 @@ import {
   SlidersHorizontal,
 } from 'lucide-react'
 import { locations, socials } from '#constants'
+import { notifyEmailSent } from '#components/ToastNotification'
 
 const KNOWN_NETWORKS = ['Home 5G', 'iPhone 15 Pro Hotspot']
 const OTHER_NETWORKS = ['Starbucks_Guest', 'Office_Mesh_Ext', 'AirPort_Extreme']
@@ -240,8 +241,8 @@ export default function NavbarMenus({
               <span className="flex items-center gap-2"><User size={14} /> Open Contact Window</span>
             </button>
             <a
-              href="mailto:Princeteli240@gmail.com"
-              onClick={onClose}
+              href="mailto:princeteli240@gmail.com"
+              onClick={() => { notifyEmailSent('princeteli240@gmail.com'); onClose() }}
               className={menuItemCls}
             >
               <span className="flex items-center gap-2"><Mail size={14} /> Send Email</span>

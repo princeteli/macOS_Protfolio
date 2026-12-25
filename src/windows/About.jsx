@@ -11,7 +11,7 @@ const About = () => {
         <h2>About Me</h2>
       </div>
 
-      <div className='p-5 space-y-5 overflow-y-auto bg-white' style={{ maxHeight: '480px' }}>
+      <div className='p-5 space-y-5 overflow-y-auto bg-[#1c1e26] text-gray-100' style={{ maxHeight: '480px' }}>
 
         {/* Profile */}
         <div className='flex items-center gap-4'>

@@ -8,6 +8,7 @@ import Navbar  from '#components/Navbar'
 import Welcome from '#components/Welcome'
 import Dock    from '#components/Dock'
 import Home    from '#components/Home'
+import ToastNotification from '#components/ToastNotification'
 
 // ── Lazy-loaded mobile & tablet themes ────────────────────────────────────────
 const IPhoneLayout = lazy(() => import('./mobile/IPhoneLayout'))
@@ -134,6 +135,7 @@ const App = () => {
           <Home />
         </>
       )}
+      <ToastNotification />
     </main>
   )
 }

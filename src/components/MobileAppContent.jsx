@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { locations, techStack, socials, gallery } from '#constants'
 import { Check, ChevronLeft, Download, ExternalLink, FileText, Folder, Globe, Mail } from 'lucide-react'
+import { notifyEmailSent } from '#components/ToastNotification'
 import { Document, Page, pdfjs } from 'react-pdf'
 import 'react-pdf/dist/Page/AnnotationLayer.css'
 import 'react-pdf/dist/Page/TextLayer.css'
@@ -208,11 +209,12 @@ const ContactView = () => (
     </div>
 
     <a
-      href="mailto:Princeteli240@gmail.com"
+      href="mailto:princeteli240@gmail.com"
+      onClick={() => notifyEmailSent('princeteli240@gmail.com')}
       className="flex items-center gap-3 p-3.5 rounded-2xl bg-gray-100 text-gray-800 text-sm font-medium"
     >
       <Mail size={18} className="text-blue-600" />
-      <span className="truncate">Princeteli240@gmail.com</span>
+      <span className="truncate">princeteli240@gmail.com</span>
     </a>
 
     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">

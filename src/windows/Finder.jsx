@@ -59,7 +59,7 @@ const Finder = () => {
         <Search className='icon' />
       </div>
 
-      <div className='bg-white flex flex-1 min-h-0 overflow-hidden'>
+      <div className='bg-[#1c1e26] text-gray-100 flex flex-1 min-h-0 overflow-hidden'>
         <div className="sidebar">
           {renderList("Favorites", Object.values(locations), "favorite")}
           {renderList("My Projects", locations.work.children, "project")}
@@ -77,7 +77,7 @@ const Finder = () => {
                 src={item.icon}
                 alt={item.name}
               />
-              <p className='text-xs font-medium text-gray-800 text-center truncate w-full'>
+              <p className='text-xs font-medium text-gray-200 text-center truncate w-full'>
                 {item.name}
               </p>
             </li>

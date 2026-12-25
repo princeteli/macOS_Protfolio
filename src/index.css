@@ -62,7 +62,7 @@ body {
 
 @layer components {
   .icon {
-    @apply p-1 hover:bg-gray-200 rounded hover:cursor-default;
+    @apply p-1 hover:bg-white/10 rounded hover:cursor-default;
   }
 
   /* Resize handles on every window */
@@ -144,25 +144,25 @@ body {
   }
 
   #window-header {
-    @apply flex items-center justify-between px-4 py-3 rounded-t-lg bg-gray-50 border-b border-gray-200 select-none text-sm text-gray-400;
+    @apply flex items-center justify-between px-4 py-3 rounded-t-lg bg-[#23252d] border-b border-white/10 select-none text-sm text-gray-300;
   }
 
   #safari {
-    @apply w-4xl absolute top-40 left-2/12 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
+    @apply w-4xl absolute top-40 left-2/12 bg-[#1c1e26] text-gray-100 border border-white/10 shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
 
     .search {
-      @apply flex items-center gap-3 w-2/3 bg-white border border-gray-300 rounded-lg px-3 py-2;
+      @apply flex items-center gap-3 w-2/3 bg-[#2c2f3a] border border-white/10 rounded-lg px-3 py-2 text-gray-100;
 
       input {
-        @apply placeholder:text-gray-400;
+        @apply placeholder:text-gray-400 text-gray-100 bg-transparent outline-none;
       }
     }
 
     .blog {
-      @apply bg-white p-10 max-w-3xl mx-auto;
+      @apply bg-[#1c1e26] p-10 max-w-3xl mx-auto;
 
       h2 {
-        @apply text-xl font-bold text-pink-600 mb-10;
+        @apply text-xl font-bold text-pink-400 mb-10;
       }
 
       .blog-post {
@@ -176,15 +176,15 @@ body {
           @apply col-span-10 space-y-3;
 
           p {
-            @apply text-xs text-gray-500;
+            @apply text-xs text-gray-400;
           }
 
           h3 {
-            @apply font-semibold text-base text-gray-800;
+            @apply font-semibold text-base text-gray-100;
           }
 
           a {
-            @apply text-blue-600 text-xs hover:underline flex items-center gap-3;
+            @apply text-blue-400 text-xs hover:underline flex items-center gap-3;
           }
         }
       }
@@ -192,7 +192,7 @@ body {
   }
 
   #terminal {
-    @apply w-xl absolute top-32 left-1/12 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
+    @apply w-xl absolute top-32 left-1/12 bg-[#14161b] text-gray-100 border border-white/10 shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
 
     h2 {
       @apply font-bold text-sm text-center w-full;
@@ -238,7 +238,7 @@ body {
   }
 
   #contact {
-    @apply max-w-2xl absolute top-60 left-5/12 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
+    @apply max-w-2xl absolute top-60 left-5/12 bg-[#1c1e26] text-gray-100 border border-white/10 shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
 
     h2 {
       @apply font-bold text-sm text-center w-full;
@@ -266,7 +266,7 @@ body {
   }
 
   #photos {
-    @apply max-w-3xl absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
+    @apply max-w-3xl absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[#1c1e26] text-gray-100 border border-white/10 shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
     min-height: 380px;
 
     #window-header {
@@ -276,7 +276,7 @@ body {
     }
 
     .sidebar {
-      @apply w-3/12 flex-none bg-gray-50 border-r border-gray-200 flex flex-col p-4 gap-1;
+      @apply w-3/12 flex-none bg-[#16181e] border-r border-white/10 flex flex-col p-4 gap-1;
 
       h2 {
         @apply text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2 px-3;
@@ -284,10 +284,10 @@ body {
 
       ul {
         li {
-          @apply flex items-center gap-2 px-3 py-2 rounded-md cursor-pointer transition-colors text-gray-600 hover:bg-gray-200;
+          @apply flex items-center gap-2 px-3 py-2 rounded-md cursor-pointer transition-colors text-gray-300 hover:bg-white/10;
 
           &:first-child {
-            @apply bg-blue-100 text-blue-700 hover:bg-blue-100;
+            @apply bg-blue-500/20 text-blue-300 hover:bg-blue-500/25;
           }
 
           img {
@@ -335,7 +335,7 @@ body {
   }
 
   #resume {
-    @apply w-fit h-fit absolute top-16 left-7/12 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
+    @apply w-fit h-fit absolute top-16 left-7/12 bg-[#1c1e26] text-gray-100 border border-white/10 shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
 
     #window-header {
       h2 {
@@ -345,7 +345,7 @@ body {
   }
 
   #finder {
-    @apply absolute w-3xl h-[520px] max-h-[85vh] left-40 top-20 shadow-2xl drop-shadow-2xl overflow-hidden rounded-xl flex flex-col;
+    @apply absolute w-3xl h-[520px] max-h-[85vh] left-40 top-20 bg-[#1c1e26] text-gray-100 border border-white/10 shadow-2xl drop-shadow-2xl overflow-hidden rounded-xl flex flex-col;
 
     .window-body {
       @apply h-full flex flex-col;
@@ -353,7 +353,7 @@ body {
     }
 
     .sidebar {
-      @apply w-48 bg-gray-50 border-r border-gray-200 flex flex-col p-5 space-y-3 overflow-y-auto flex-shrink-0;
+      @apply w-48 bg-[#16181e] border-r border-white/10 flex flex-col p-5 space-y-3 overflow-y-auto flex-shrink-0;
 
       h3 {
         @apply text-xs font-medium text-gray-400 mb-1;
@@ -363,11 +363,11 @@ body {
         @apply space-y-1;
 
         .active {
-          @apply bg-blue-100 text-blue-700 font-semibold;
+          @apply bg-blue-500/20 text-blue-300 font-semibold;
         }
 
         .not-active {
-          @apply text-gray-700 hover:bg-gray-200;
+          @apply text-gray-300 hover:bg-white/10;
         }
 
         li {
@@ -377,7 +377,7 @@ body {
     }
 
     .content {
-      @apply flex-1 p-6 bg-white overflow-y-auto;
+      @apply flex-1 p-6 bg-[#1c1e26] overflow-y-auto;
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
       gap: 1.5rem 1rem;
@@ -386,7 +386,7 @@ body {
 
       /* macOS styled scrollbar */
       scrollbar-width: thin;
-      scrollbar-color: rgba(0, 0, 0, 0.25) transparent;
+      scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
 
       &::-webkit-scrollbar {
         width: 8px;
@@ -395,29 +395,29 @@ body {
         background: transparent;
       }
       &::-webkit-scrollbar-thumb {
-        background: rgba(0, 0, 0, 0.2);
+        background: rgba(255, 255, 255, 0.2);
         border-radius: 9999px;
       }
       &::-webkit-scrollbar-thumb:hover {
-        background: rgba(0, 0, 0, 0.35);
+        background: rgba(255, 255, 255, 0.35);
       }
 
       li {
-        @apply relative flex items-center flex-col gap-2 p-2 rounded-lg cursor-pointer transition-all duration-150 w-24 hover:bg-blue-50/70 select-none;
+        @apply relative flex items-center flex-col gap-2 p-2 rounded-lg cursor-pointer transition-all duration-150 w-24 hover:bg-white/10 select-none;
 
         img {
           @apply object-contain object-center size-14 relative transition-transform duration-150 group-hover:scale-105;
         }
 
         p {
-          @apply text-xs text-center font-medium text-gray-800 break-words line-clamp-2 w-full leading-tight;
+          @apply text-xs text-center font-medium text-gray-200 break-words line-clamp-2 w-full leading-tight;
         }
       }
     }
   }
 
   #txtfile {
-    @apply w-md absolute top-36 right-32 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
+    @apply w-md absolute top-36 right-32 bg-[#1c1e26] text-gray-100 border border-white/10 shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
 
     h2 {
       @apply font-bold text-sm text-center w-full;
@@ -425,26 +425,26 @@ body {
   }
 
   #imgfile {
-    @apply w-xl absolute top-40 left-2/12 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
+    @apply w-xl absolute top-40 left-2/12 bg-[#1c1e26] text-gray-100 border border-white/10 shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
 
     #window-header {
       @apply gap-2;
 
       p {
-        @apply font-semibold text-[#5f6266] text-xs truncate max-w-36 flex-1 text-center;
+        @apply font-semibold text-gray-300 text-xs truncate max-w-36 flex-1 text-center;
       }
     }
 
     .imgfile-btn {
-      @apply flex items-center justify-center size-6 rounded hover:bg-gray-200 text-gray-500 hover:text-gray-800 transition-all disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer;
+      @apply flex items-center justify-center size-6 rounded hover:bg-white/10 text-gray-300 hover:text-white transition-all disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer;
     }
 
     .imgfile-zoom-label {
-      @apply text-[11px] font-mono text-gray-500 px-1.5 py-0.5 rounded hover:bg-gray-200 transition-all cursor-pointer min-w-10 text-center;
+      @apply text-[11px] font-mono text-gray-300 px-1.5 py-0.5 rounded hover:bg-white/10 transition-all cursor-pointer min-w-10 text-center;
     }
 
     .imgfile-divider {
-      @apply w-px h-4 bg-gray-300 mx-0.5;
+      @apply w-px h-4 bg-white/15 mx-0.5;
     }
 
     .preview {

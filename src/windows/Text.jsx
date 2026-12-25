@@ -16,14 +16,14 @@ const Text = () => {
   } = data
 
   return (
-    <div className="bg-white h-full">
+    <div className="bg-[#1c1e26] text-gray-100 h-full">
 
-      <div id="window-header">
+      <div id="window-header" data-drag-handle>
         <WindowControls target="txtfile" />
         <h2>{name}</h2>
       </div>
 
-      <div className="p-5 space-y-6 bg-white">
+      <div className="p-5 space-y-6 bg-[#1c1e26] text-gray-100">
 
         {image ? (
           <div>
@@ -36,13 +36,13 @@ const Text = () => {
         ) : null}
 
         {subtitle ? (
-          <h3 className="text-lg font-semibold">
+          <h3 className="text-lg font-semibold text-white">
             {subtitle}
           </h3>
         ) : null}
 
         {Array.isArray(description) && description.length > 0 ? (
-          <div className="space-y-3 leading-relaxed text-base text-gray-800">
+          <div className="space-y-3 leading-relaxed text-base text-gray-300">
             {description.map((para, idx) => (
               <p key={idx}>
                 {para}
