@@ -3,6 +3,15 @@ import dayjs from 'dayjs'
 import { Wifi, Battery, Signal, ChevronLeft, X } from 'lucide-react'
 import MobileAppContent from '#components/MobileAppContent'
 import InstallAppButton from '#components/InstallAppButton'
+import MobileExtraApps from './MobileExtraApps'
+import {
+  IosNotesIcon,
+  IosCalendarIcon,
+  IosMusicIcon,
+  IosSettingsIcon,
+} from './IosAppIcons'
+
+const EXTRA_APP_IDS = new Set(['notes', 'music', 'calendar', 'settings'])
 
 const IPHONE_APPS = [
   { id: 'finder',   name: 'Projects', icon: '/images/finder.png' },
@@ -12,6 +21,10 @@ const IPHONE_APPS = [
   { id: 'photos',   name: 'Gallery',  icon: '/images/photos.png' },
   { id: 'contact',  name: 'Contact',  icon: '/images/contact.png' },
   { id: 'trash',    name: 'Archive',  icon: '/images/trash.png' },
+  { id: 'notes',    name: 'Notes',    CustomIcon: IosNotesIcon },
+  { id: 'calendar', name: 'Calendar', CustomIcon: IosCalendarIcon },
+  { id: 'music',    name: 'Music',    CustomIcon: IosMusicIcon },
+  { id: 'settings', name: 'Settings', CustomIcon: IosSettingsIcon },
 ]
 
 const DOCK_APPS = [
@@ -77,21 +90,34 @@ export default function IPhoneLayout() {
 
         {/* 4-Column App Icon Grid */}
         <div className="grid grid-cols-4 gap-x-4 gap-y-5">
-          {IPHONE_APPS.map((app) => (
-            <button
-              key={app.id}
-              type="button"
-              onClick={() => setActiveApp(app.id)}
-              className="flex flex-col items-center gap-1.5 active:scale-90 transition"
-            >
-              <div className="w-15 h-15 rounded-[18px] bg-white/20 backdrop-blur-xl border border-white/25 p-2 shadow-lg flex items-center justify-center">
-                <img src={app.icon} alt={app.name} className="w-11 h-11 object-contain" />
-              </div>
-              <span className="text-[11px] font-medium text-white drop-shadow text-center leading-tight">
-                {app.name}
-              </span>
-            </button>
-          ))}
+          {IPHONE_APPS.map((app) => {
+            const CustomIcon = app.CustomIcon
+            return (
+              <button
+                key={app.id}
+                type="button"
+                onClick={() => setActiveApp(app.id)}
+                className="flex flex-col items-center gap-1.5 active:scale-90 transition"
+              >
+                {CustomIcon ? (
+                  <div className="w-15 h-15 rounded-[16px] overflow-hidden shadow-lg">
+                    <CustomIcon />
+                  </div>
+                ) : (
+                  <div className="w-15 h-15 rounded-[18px] bg-white/20 backdrop-blur-xl border border-white/25 p-2 shadow-lg flex items-center justify-center">
+                    <img
+                      src={app.icon}
+                      alt={app.name}
+                      className="w-11 h-11 object-contain"
+                    />
+                  </div>
+                )}
+                <span className="text-[11px] font-medium text-white drop-shadow text-center leading-tight">
+                  {app.name}
+                </span>
+              </button>
+            )
+          })}
         </div>
       </div>
 
@@ -115,21 +141,41 @@ export default function IPhoneLayout() {
 
       {/* ── Full-Screen iOS App Sheet ── */}
       {activeApp && (
-        <div className="fixed inset-0 z-50 bg-white text-gray-900 flex flex-col animate-[fadeIn_0.2s_ease-out]">
-          <div className="flex items-center justify-between px-4 py-3 border-b border-gray-200 bg-gray-50/90 backdrop-blur-md">
+        <div
+          className={`fixed inset-0 z-50 flex flex-col animate-[fadeIn_0.2s_ease-out] ${
+            EXTRA_APP_IDS.has(activeApp) ? 'bg-[#0d0d0f] text-white' : 'bg-white text-gray-900'
+          }`}
+        >
+          <div
+            className={`flex items-center justify-between px-4 py-3 border-b backdrop-blur-md ${
+              EXTRA_APP_IDS.has(activeApp)
+                ? 'border-white/10 bg-[#16181e]/90'
+                : 'border-gray-200 bg-gray-50/90'
+            }`}
+          >
             <button
               type="button"
               onClick={() => setActiveApp(null)}
-              className="inline-flex items-center gap-0.5 text-sm font-medium text-blue-600 active:opacity-70"
+              className="inline-flex items-center gap-0.5 text-sm font-medium text-blue-500 active:opacity-70"
             >
               <ChevronLeft size={20} />
               Home
             </button>
-            <h2 className="text-sm font-bold text-gray-900">{currentMeta?.name}</h2>
+            <h2
+              className={`text-sm font-bold ${
+                EXTRA_APP_IDS.has(activeApp) ? 'text-white' : 'text-gray-900'
+              }`}
+            >
+              {currentMeta?.name}
+            </h2>
             <button
               type="button"
               onClick={() => setActiveApp(null)}
-              className="p-1.5 rounded-full bg-gray-200/80 text-gray-600"
+              className={`p-1.5 rounded-full ${
+                EXTRA_APP_IDS.has(activeApp)
+                  ? 'bg-white/10 text-gray-300'
+                  : 'bg-gray-200/80 text-gray-600'
+              }`}
               aria-label="Close"
             >
               <X size={16} />
@@ -137,7 +183,11 @@ export default function IPhoneLayout() {
           </div>
 
           <div className="flex-1 overflow-y-auto p-4 pb-8">
-            <MobileAppContent appId={activeApp} variant="iphone" />
+            {EXTRA_APP_IDS.has(activeApp) ? (
+              <MobileExtraApps appId={activeApp} />
+            ) : (
+              <MobileAppContent appId={activeApp} variant="iphone" />
+            )}
           </div>
         </div>
       )}
