@@ -148,7 +148,12 @@ body {
   }
 
   #safari {
-    @apply w-4xl absolute top-40 left-2/12 bg-[#1c1e26] text-gray-100 border border-white/10 shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
+    @apply w-4xl h-140 max-h-[82vh] absolute top-24 left-2/12 bg-[#1c1e26] text-gray-100 border border-white/10 shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden flex flex-col;
+
+    .window-body {
+      @apply h-full flex flex-col;
+      height: 100% !important;
+    }
 
     .search {
       @apply flex items-center gap-3 w-2/3 bg-[#2c2f3a] border border-white/10 rounded-lg px-3 py-2 text-gray-100;
@@ -589,4 +594,34 @@ body {
 
 [data-theme="light"] .icon:hover {
   background: rgba(15, 23, 42, 0.08);
+}
+
+/* ── Sleek macOS-style Scrollbars (no track, no arrows) ── */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.4) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4);
+  border-radius: 9999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.7);
+}
+
+*::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
 }

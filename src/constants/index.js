@@ -66,28 +66,67 @@ const dockApps = [
 ];
 
 const blogPosts = [
-  // {
-  //   id: 1,
-  //   date: "Sep 2, 2025",
-  //   title:
-  //     "TypeScript Explained: What It Is, Why It Matters, and How to Master It",
-  //   image: "/images/blog1.png",
-  //   link: "https://jsmastery.com/blog/typescript-explained-what-it-is-why-it-matters-and-how-to-master-it",
-  // },
-  // {
-  //   id: 2,
-  //   date: "Aug 28, 2025",
-  //   title: "The Ultimate Guide to Mastering Three.js for 3D Development",
-  //   image: "/images/blog2.png",
-  //   link: "https://jsmastery.com/blog/the-ultimate-guide-to-mastering-three-js-for-3d-development",
-  // },
-  // {
-  //   id: 3,
-  //   date: "Aug 15, 2025",
-  //   title: "The Ultimate Guide to Mastering GSAP Animations",
-  //   image: "/images/blog3.png",
-  //   link: "https://jsmastery.com/blog/the-ultimate-guide-to-mastering-gsap-animations",
-  // },
+  {
+    id: 1,
+    date: "Sep 2, 2025",
+    title:
+      "TypeScript Explained: What It Is, Why It Matters, and How to Master It",
+    image: "/images/blog1.png",
+    link: "https://jsmastery.com/blog/typescript-explained-what-it-is-why-it-matters-and-how-to-master-it",
+  },
+  {
+    id: 2,
+    date: "Aug 28, 2025",
+    title: "The Ultimate Guide to Mastering Three.js for 3D Development",
+    image: "/images/blog2.png",
+    link: "https://jsmastery.com/blog/the-ultimate-guide-to-mastering-three-js-for-3d-development",
+  },
+  {
+    id: 3,
+    date: "Aug 15, 2025",
+    title: "The Ultimate Guide to Mastering GSAP Animations",
+    image: "/images/blog3.png",
+    link: "https://jsmastery.com/blog/the-ultimate-guide-to-mastering-gsap-animations",
+  },
+];
+
+const youtubeVideos = [
+  {
+    id: 1,
+    title: "Building an Awwwards-Style Interactive Website with GSAP",
+    channel: "Prince Teli",
+    views: "1.2K views · 2 days ago",
+    duration: "08:45",
+    category: "GSAP Motion",
+    link: "https://awwwards-winning-website-port.vercel.app/",
+  },
+  {
+    id: 2,
+    title: "Real-Time Chat App with Socket.IO & Node.js",
+    channel: "Prince Teli",
+    views: "940 views · 1 week ago",
+    duration: "12:18",
+    category: "Backend & APIs",
+    link: "https://real-time-chat-app-a8xf.onrender.com",
+  },
+  {
+    id: 3,
+    title: "Drag-and-Drop Kanban Board in React 19 & TypeScript",
+    channel: "Prince Teli",
+    views: "1.8K views · 2 weeks ago",
+    duration: "10:05",
+    category: "React & Next.js",
+    link: "https://drag-drop-task-board-ten.vercel.app/",
+  },
+  {
+    id: 4,
+    title: "DSA Visualizer — Sorting & Graph Algorithms in React",
+    channel: "Prince Teli",
+    views: "2.4K views · 3 weeks ago",
+    duration: "14:30",
+    category: "React & Next.js",
+    link: "https://dsa-visualizer-five-mauve.vercel.app/",
+  },
 ];
 
 const techStack = [
@@ -175,6 +214,7 @@ export {
   navIcons,
   dockApps,
   blogPosts,
+  youtubeVideos,
   techStack,
   socials,
   photosLinks,
