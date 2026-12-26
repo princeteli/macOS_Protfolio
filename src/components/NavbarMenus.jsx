@@ -26,6 +26,7 @@ import {
 } from 'lucide-react'
 import { locations, socials } from '#constants'
 import { notifyEmailSent } from '#components/ToastNotification'
+import useThemeStore from '#store/theme'
 
 const KNOWN_NETWORKS = ['Home 5G', 'iPhone 15 Pro Hotspot']
 const OTHER_NETWORKS = ['Starbucks_Guest', 'Office_Mesh_Ext', 'AirPort_Extreme']
@@ -41,11 +42,11 @@ export default function NavbarMenus({
   const [connectedWifi, setConnectedWifi] = useState('Home 5G')
   const [bluetoothOn, setBluetoothOn] = useState(true)
   const [airdropOn, setAirdropOn] = useState(true)
-  const [focusOn, setFocusOn] = useState(false)
   const [brightness, setBrightness] = useState(100)
   const [volume, setVolume] = useState(0)
   const [copiedResume, setCopiedResume] = useState(false)
   const [profileTab, setProfileTab] = useState('overview')
+  const { theme, toggleTheme } = useThemeStore()
 
   // Apply real display brightness & background music volume
   useEffect(() => {
@@ -521,15 +522,15 @@ export default function NavbarMenus({
 
               <button
                 type="button"
-                onClick={() => setFocusOn((v) => !v)}
+                onClick={toggleTheme}
                 className="flex items-center gap-2.5 p-2.5 rounded-xl bg-white/10 hover:bg-white/15 cursor-pointer transition text-left"
               >
-                <span className={`w-7 h-7 rounded-full flex items-center justify-center ${focusOn ? 'bg-indigo-500 text-white' : 'bg-white/15 text-slate-300'}`}>
-                  <Moon size={14} />
+                <span className={`w-7 h-7 rounded-full flex items-center justify-center ${theme === 'dark' ? 'bg-indigo-500 text-white' : 'bg-amber-400 text-slate-900'}`}>
+                  {theme === 'dark' ? <Moon size={14} /> : <Sun size={14} />}
                 </span>
                 <div>
-                  <p className="text-xs font-semibold">Focus</p>
-                  <p className="text-[10px] text-slate-400">{focusOn ? 'Do Not Disturb' : 'Off'}</p>
+                  <p className="text-xs font-semibold">{theme === 'dark' ? 'Dark Mode' : 'Light Mode'}</p>
+                  <p className="text-[10px] text-slate-400">{theme === 'dark' ? 'On' : 'Light'}</p>
                 </div>
               </button>
             </div>

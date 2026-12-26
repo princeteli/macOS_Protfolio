@@ -489,3 +489,99 @@ body {
     }
   }
 }
+
+/* ── Subtle Gradient Accents & Light/Dark Theme Variables ── */
+:root {
+  --win-bg: #1c1e26;
+  --win-header: #23252d;
+  --win-sidebar: #16181e;
+  --win-text: #f1f5f9;
+  --win-muted: #94a3b8;
+  --win-border: rgba(255, 255, 255, 0.1);
+  --win-hover: rgba(255, 255, 255, 0.08);
+  --win-gradient: linear-gradient(145deg, rgba(99, 102, 241, 0.08), rgba(168, 85, 247, 0.03) 45%, transparent);
+}
+
+[data-theme="light"] {
+  --win-bg: #ffffff;
+  --win-header: #f8fafc;
+  --win-sidebar: #f1f5f9;
+  --win-text: #0f172a;
+  --win-muted: #475569;
+  --win-border: rgba(15, 23, 42, 0.12);
+  --win-hover: rgba(59, 130, 246, 0.08);
+  --win-gradient: linear-gradient(145deg, rgba(59, 130, 246, 0.06), rgba(99, 102, 241, 0.03) 45%, transparent);
+}
+
+#window-header {
+  background: var(--win-header);
+  border-bottom-color: var(--win-border);
+  color: var(--win-text);
+}
+
+#finder,
+#safari,
+#photos,
+#resume,
+#contact,
+#txtfile,
+#imgfile,
+#about {
+  background-color: var(--win-bg);
+  background-image: var(--win-gradient);
+  color: var(--win-text);
+  border: 1px solid var(--win-border);
+}
+
+#finder .sidebar,
+#photos .sidebar {
+  background-color: var(--win-sidebar);
+  border-right-color: var(--win-border);
+}
+
+#finder .sidebar ul .not-active,
+#photos .sidebar ul li {
+  color: var(--win-muted);
+}
+
+#finder .sidebar ul .not-active:hover,
+#photos .sidebar ul li:hover {
+  background-color: var(--win-hover);
+  color: var(--win-text);
+}
+
+#finder .content {
+  background-color: var(--win-bg);
+  background-image: var(--win-gradient);
+}
+
+#finder .content li:hover {
+  background-color: var(--win-hover);
+}
+
+#finder .content li p {
+  color: var(--win-text);
+}
+
+#safari .blog {
+  background: transparent;
+  color: var(--win-text);
+}
+
+[data-theme="light"] #safari .search {
+  background: #f1f5f9;
+  border-color: var(--win-border);
+  color: var(--win-text);
+}
+
+[data-theme="light"] #safari .search input {
+  color: var(--win-text);
+}
+
+[data-theme="light"] .icon {
+  color: #334155;
+}
+
+[data-theme="light"] .icon:hover {
+  background: rgba(15, 23, 42, 0.08);
+}

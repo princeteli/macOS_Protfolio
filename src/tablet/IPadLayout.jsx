@@ -1,9 +1,11 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import dayjs from 'dayjs'
-import { Wifi, Battery, X, ExternalLink } from 'lucide-react'
+import { Wifi, Battery, X, ExternalLink, Sun, Moon } from 'lucide-react'
 import { locations } from '#constants'
-import MobileAppContent from '#components/MobileAppContent'
 import InstallAppButton from '#components/InstallAppButton'
+import useThemeStore from '#store/theme'
+
+const MobileAppContent = lazy(() => import('#components/MobileAppContent'))
 
 const IPAD_APPS = [
   { id: 'finder',   name: 'Projects', icon: '/images/finder.png' },
@@ -20,6 +22,7 @@ const featuredProjects = locations.work?.children ?? []
 export default function IPadLayout() {
   const [activeApp, setActiveApp] = useState(null)
   const [now, setNow] = useState(() => dayjs())
+  const { theme, toggleTheme } = useThemeStore()
 
   useEffect(() => {
     const id = setInterval(() => setNow(dayjs()), 15000)
@@ -35,6 +38,14 @@ export default function IPadLayout() {
         <span>{now.format('h:mm A · ddd MMM D')}</span>
         <span className="text-white/75 font-medium">Prince&apos;s iPadOS</span>
         <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="p-1.5 rounded-full bg-white/15 hover:bg-white/25 transition"
+            aria-label="Toggle Light or Dark Theme"
+          >
+            {theme === 'dark' ? <Sun size={13} /> : <Moon size={13} />}
+          </button>
           <InstallAppButton variant="ipad" />
           <div className="flex items-center gap-2">
             <Wifi size={14} />
@@ -183,7 +194,9 @@ export default function IPadLayout() {
             </div>
 
             <div className="flex-1 overflow-y-auto p-6">
-              <MobileAppContent appId={activeApp} variant="ipad" />
+              <Suspense fallback={<div className="py-12 text-center text-xs text-gray-400">Loading...</div>}>
+                <MobileAppContent appId={activeApp} variant="ipad" />
+              </Suspense>
             </div>
           </div>
         </div>

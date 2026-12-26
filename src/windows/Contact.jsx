@@ -12,7 +12,7 @@ const Contact = () => {
         <h2>Contact Me</h2>
       </div>
 
-      <div className='p-5 space-y-5 bg-[#1c1e26] text-gray-100'>
+      <div className='p-5 space-y-5'>
         <div className='flex items-center gap-4'>
           <img
             src='/images/myImg.png'
@@ -20,8 +20,8 @@ const Contact = () => {
             className='w-16 h-16 rounded-full object-cover ring-2 ring-white/15'
           />
           <div>
-            <h3 className='text-white'>Let&apos;s Connect</h3>
-            <p className='text-sm text-gray-400'>
+            <h3>Let&apos;s Connect</h3>
+            <p className='text-sm opacity-75'>
               Got an idea? A bug to squash? Or just wanna talk tech? I&apos;m in.
             </p>
           </div>

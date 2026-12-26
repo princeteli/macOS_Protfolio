@@ -18,6 +18,7 @@ import {
   Smartphone,
 } from 'lucide-react'
 import { notifyEmailSent } from '#components/ToastNotification'
+import useThemeStore from '#store/theme'
 
 /* ─────────────────────────── 1. NOTES APP ─────────────────────────── */
 const DEFAULT_NOTES = [
@@ -415,7 +416,8 @@ function MobileCalendarApp() {
 
 /* ─────────────────────────── 4. SETTINGS APP ─────────────────────────── */
 function MobileSettingsApp() {
-  const [darkMode, setDarkMode] = useState(true)
+  const { theme, toggleTheme } = useThemeStore()
+  const darkMode = theme === 'dark'
   const [ambientAudio, setAmbientAudio] = useState(false)
 
   return (
@@ -445,7 +447,7 @@ function MobileSettingsApp() {
             </span>
             <button
               type="button"
-              onClick={() => setDarkMode((v) => !v)}
+              onClick={toggleTheme}
               className={`w-11 h-6 rounded-full p-0.5 transition ${
                 darkMode ? 'bg-emerald-500' : 'bg-gray-600'
               }`}

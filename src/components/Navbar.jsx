@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import dayjs from 'dayjs'
 import { navIcons, navLinks } from '#constants'
 import useWindowStore from '#store/window'
 import useLocationStore from '#store/location'
 import InstallAppButton from '#components/InstallAppButton'
-import NavbarMenus from '#components/NavbarMenus'
+
+const NavbarMenus = lazy(() => import('#components/NavbarMenus'))
 
 const ICON_MENU_MAP = {
   1: 'wifi',
@@ -95,13 +96,17 @@ const Navbar = () => {
         </div>
       </nav>
 
-      <NavbarMenus
-        activeMenu={activeMenu}
-        anchorRect={anchorRect}
-        onClose={() => setActiveMenu(null)}
-        openWindow={openWindow}
-        setActiveLocation={setActiveLocation}
-      />
+      {activeMenu && (
+        <Suspense fallback={null}>
+          <NavbarMenus
+            activeMenu={activeMenu}
+            anchorRect={anchorRect}
+            onClose={() => setActiveMenu(null)}
+            openWindow={openWindow}
+            setActiveLocation={setActiveLocation}
+          />
+        </Suspense>
+      )}
     </>
   )
 }

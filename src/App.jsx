@@ -10,6 +10,7 @@ import Welcome from '#components/Welcome'
 import Dock    from '#components/Dock'
 import Home    from '#components/Home'
 import ToastNotification from '#components/ToastNotification'
+import BootLoader from '#components/BootLoader'
 
 // ── Lazy-loaded mobile & tablet themes ────────────────────────────────────────
 const IPhoneLayout = lazy(() => import('./mobile/IPhoneLayout'))
@@ -83,6 +84,7 @@ const App = () => {
 
   return (
     <main className="relative min-h-screen">
+      <BootLoader />
        <div
         className="fixed inset-0 z-0 grid overflow-hidden pointer-events-none bg-black"
         aria-hidden="true"

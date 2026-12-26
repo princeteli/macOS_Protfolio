@@ -38,6 +38,7 @@ const Home = () => {
               className="cursor-pointer"
               src="/images/folder.png"
               alt={project.name}
+              loading="lazy"
             />
             <p>{project.name}</p>
           </li>

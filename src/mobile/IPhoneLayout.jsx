@@ -1,15 +1,16 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import dayjs from 'dayjs'
 import { Wifi, Battery, Signal, ChevronLeft, X } from 'lucide-react'
-import MobileAppContent from '#components/MobileAppContent'
 import InstallAppButton from '#components/InstallAppButton'
-import MobileExtraApps from './MobileExtraApps'
 import {
   IosNotesIcon,
   IosCalendarIcon,
   IosMusicIcon,
   IosSettingsIcon,
 } from './IosAppIcons'
+
+const MobileAppContent = lazy(() => import('#components/MobileAppContent'))
+const MobileExtraApps = lazy(() => import('./MobileExtraApps'))
 
 const EXTRA_APP_IDS = new Set(['notes', 'music', 'calendar', 'settings'])
 
@@ -68,7 +69,7 @@ export default function IPhoneLayout() {
         <button
           type="button"
           onClick={() => setActiveApp('about')}
-          className="w-full text-left rounded-3xl bg-white/15 backdrop-blur-2xl border border-white/20 p-4 shadow-xl active:scale-[0.98] transition"
+          className="w-full text-left rounded-3xl bg-gradient-to-br from-white/20 via-white/12 to-indigo-500/20 backdrop-blur-2xl border border-white/25 p-4 shadow-xl active:scale-[0.98] transition"
         >
           <div className="flex items-center gap-3.5">
             <img
@@ -183,11 +184,13 @@ export default function IPhoneLayout() {
           </div>
 
           <div className="flex-1 overflow-y-auto p-4 pb-8">
-            {EXTRA_APP_IDS.has(activeApp) ? (
-              <MobileExtraApps appId={activeApp} />
-            ) : (
-              <MobileAppContent appId={activeApp} variant="iphone" />
-            )}
+            <Suspense fallback={<div className="py-12 text-center text-xs opacity-60">Loading...</div>}>
+              {EXTRA_APP_IDS.has(activeApp) ? (
+                <MobileExtraApps appId={activeApp} />
+              ) : (
+                <MobileAppContent appId={activeApp} variant="iphone" />
+              )}
+            </Suspense>
           </div>
         </div>
       )}
