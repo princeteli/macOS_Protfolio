@@ -27,6 +27,7 @@ const Contact   = lazy(() => import('#windows/Contact'))
 const Photos    = lazy(() => import('#windows/Photos'))
 const About     = lazy(() => import('#windows/About'))
 const Archive   = lazy(() => import('#windows/Archive'))
+const DockAppPlaceholder = lazy(() => import('#windows/DockAppPlaceholder'))
 
 const videos = [
   '/videos/video1.mp4',
@@ -149,6 +150,7 @@ const App = () => {
             <Photos />
             <About />
             <Archive />
+            <DockAppPlaceholder />
           </Suspense>
 
           <Home />

@@ -41,42 +41,28 @@ const navIcons = [
 ];
 
 const dockApps = [
-  {
-    id: "finder",
-    name: "Portfolio", // was "Finder"
-    icon: "finder.png",
-    canOpen: true,
-  },
-  {
-    id: "safari",
-    name: "Articles", // was "Safari"
-    icon: "safari.png",
-    canOpen: true,
-  },
-  {
-    id: "photos",
-    name: "Gallery", // was "Photos"
-    icon: "photos.png",
-    canOpen: true,
-  },
-  {
-    id: "contact",
-    name: "Contact", // or "Get in touch"
-    icon: "contact.png",
-    canOpen: true,
-  },
-  {
-    id: "terminal",
-    name: "Skills", // was "Terminal"
-    icon: "terminal.png",
-    canOpen: true,
-  },
-  {
-    id: "trash",
-    name: "Archive", // was "Trash"
-    icon: "trash.png",
-    canOpen: true,
-  },
+  { id: "finder",     name: "Portfolio",  icon: "finder.png",   canOpen: true },
+  { id: "launchpad",  name: "Launchpad",  customIcon: true,     windowKey: "dockapp", canOpen: true },
+  { id: "safari",     name: "Articles",   icon: "safari.png",   canOpen: true },
+  { id: "photos",     name: "Gallery",    icon: "photos.png",   canOpen: true },
+  { id: "contact",    name: "Contact",    icon: "contact.png",  canOpen: true },
+  { id: "terminal",   name: "Skills",     icon: "terminal.png", canOpen: true },
+  { id: "settings",   name: "Settings",   customIcon: true,     windowKey: "dockapp", canOpen: true },
+  { id: "calculator", name: "Calculator", customIcon: true,     windowKey: "dockapp", canOpen: true },
+  { id: "notes",      name: "Notes",      customIcon: true,     windowKey: "dockapp", canOpen: true },
+  { id: "phone",      name: "Phone",      customIcon: true,     windowKey: "dockapp", canOpen: true },
+  { id: "messages",   name: "Messages",   customIcon: true,     windowKey: "dockapp", canOpen: true },
+  { id: "tv",         name: "Apple TV",   customIcon: true,     windowKey: "dockapp", canOpen: true },
+  { id: "appstore",   name: "App Store",  customIcon: true,     windowKey: "dockapp", canOpen: true },
+  { id: "calendar",   name: "Calendar",   customIcon: true,     windowKey: "dockapp", canOpen: true },
+  { id: "weather",    name: "Weather",    customIcon: true,     windowKey: "dockapp", canOpen: true },
+  { id: "vscode",     name: "VS Code",    customIcon: true,     windowKey: "dockapp", canOpen: true },
+  { id: "postman",    name: "Postman",    customIcon: true,     windowKey: "dockapp", canOpen: true },
+  { id: "maps",       name: "Maps",       customIcon: true,     windowKey: "dockapp", canOpen: true },
+  { id: "dictionary", name: "Dictionary", customIcon: true,     windowKey: "dockapp", canOpen: true },
+  { id: "telegram",   name: "Telegram",   customIcon: true,     windowKey: "dockapp", canOpen: true },
+  { id: "music",      name: "Music",      customIcon: true,     windowKey: "dockapp", canOpen: true },
+  { id: "trash",      name: "Archive",    icon: "trash.png",    canOpen: true },
 ];
 
 const blogPosts = [
@@ -535,6 +521,7 @@ const WINDOW_CONFIG = {
   txtfile: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
   imgfile: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
   trash:   { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
+  dockapp: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
 };
 
 export { INITIAL_Z_INDEX, WINDOW_CONFIG };

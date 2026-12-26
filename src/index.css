@@ -106,7 +106,7 @@ body {
     }
 
     .dock-icon {
-      @apply size-14 3xl:size-20 cursor-pointer;
+      @apply size-10 xl:size-11 2xl:size-12 cursor-pointer;
 
       img {
         @apply object-cover object-center;
@@ -519,6 +519,10 @@ body {
   color: var(--win-text);
 }
 
+#dockapp {
+  @apply w-sm absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
+}
+
 #finder,
 #safari,
 #photos,
@@ -526,7 +530,8 @@ body {
 #contact,
 #txtfile,
 #imgfile,
-#about {
+#about,
+#dockapp {
   background-color: var(--win-bg);
   background-image: var(--win-gradient);
   color: var(--win-text);

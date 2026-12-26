@@ -1,16 +1,19 @@
 import { dockApps } from '#constants'
 import { Tooltip } from 'react-tooltip'
 
-import React, { useRef } from 'react'
+import React, { useRef, useState } from 'react'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import useWindowStore from '#store/window'
+import DockCustomIcon from '#components/DockAppIcons'
+import LaunchpadOverlay from '#components/LaunchpadOverlay'
 
 
 //  dork bottom me icons appes show karne ki liye 
 const Dock = () => {
   //   open window / clossw indow impoet kiya 
   const { openWindow, closeWindow, windows } = useWindowStore()
+  const [launchpadOpen, setLaunchpadOpen] = useState(false)
 
   const dockRef = useRef(null)
 
@@ -75,17 +78,32 @@ const Dock = () => {
   const toggleApp = (app) => {
     if (!app.canOpen) return
 
-    const window = windows[app.id]
+    if (app.id === 'launchpad') {
+      setLaunchpadOpen((prev) => !prev)
+      return
+    }
 
-    if (!window) {
-      console.error(`window is not finr ${app.id}`)
+    const targetKey = app.windowKey || app.id
+    const windowState = windows[targetKey]
+
+    if (!windowState) {
+      console.error(`window is not finr ${targetKey}`)
       return;
     }
 
-    if (window.isOpen) {
-      closeWindow(app.id)
+    if (app.windowKey) {
+      if (windowState.isOpen && windowState.data?.id === app.id) {
+        closeWindow(targetKey)
+      } else {
+        openWindow(targetKey, { id: app.id, name: app.name })
+      }
+      return
+    }
+
+    if (windowState.isOpen) {
+      closeWindow(targetKey)
     } else {
-      openWindow(app.id)
+      openWindow(targetKey)
     }
   }
 
@@ -96,33 +114,45 @@ const Dock = () => {
       <div ref={dockRef} className='dock-container'>
 
         {
-          dockApps.map(({ id, name, icon, canOpen }) => (
-            <div
-              key={id} className='relative flex justify-center'>
-              <button
-                type='button'
-                className='dock-icon'
-                aria-label={name}
-                data-tooltip-id="dock-tooltip"
-
-                data-tooltip-content={name}
-                data-tooltip-delay-show={150}
-                disabled={!canOpen}
-                onClick={() => toggleApp({ id, canOpen })}
-              >
-
-                <img
-                  src={`/images/${icon}`}
-                  alt={name} loading='lazy'
-                  className={canOpen ? "" : "opacity-60"} />
-
-              </button>
-            </div>
+          dockApps.map(({ id, name, icon, customIcon, windowKey, canOpen }) => (
+            <React.Fragment key={id}>
+              {id === 'trash' && (
+                <div className='w-px h-8 bg-white/25 mx-1 self-center shrink-0' aria-hidden="true" />
+              )}
+              <div className='relative flex justify-center'>
+                <button
+                  type='button'
+                  className='dock-icon'
+                  aria-label={name}
+                  data-tooltip-id="dock-tooltip"
+                  data-tooltip-content={name}
+                  data-tooltip-delay-show={150}
+                  disabled={!canOpen}
+                  onClick={() => toggleApp({ id, name, windowKey, canOpen })}
+                >
+                  {customIcon ? (
+                    <DockCustomIcon id={id} />
+                  ) : (
+                    <img
+                      src={`/images/${icon}`}
+                      alt={name}
+                      loading='lazy'
+                      className={canOpen ? "" : "opacity-60"}
+                    />
+                  )}
+                </button>
+              </div>
+            </React.Fragment>
           ))
         }
 
         <Tooltip id='dock-tooltip' place='top' className='tooltip' />
       </div>
+
+      <LaunchpadOverlay
+        isOpen={launchpadOpen}
+        onClose={() => setLaunchpadOpen(false)}
+      />
     </section>
   )
 }
