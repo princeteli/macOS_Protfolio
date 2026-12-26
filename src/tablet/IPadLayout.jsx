@@ -3,18 +3,21 @@ import dayjs from 'dayjs'
 import { Wifi, Battery, X, ExternalLink, Sun, Moon } from 'lucide-react'
 import { locations } from '#constants'
 import InstallAppButton from '#components/InstallAppButton'
+import DockCustomIcon from '#components/DockAppIcons'
 import useThemeStore from '#store/theme'
 
 const MobileAppContent = lazy(() => import('#components/MobileAppContent'))
+const CalculatorApp = lazy(() => import('../windows/Calculator'))
 
 const IPAD_APPS = [
-  { id: 'finder',   name: 'Projects', icon: '/images/finder.png' },
-  { id: 'terminal', name: 'Skills',   icon: '/images/terminal.png' },
-  { id: 'about',    name: 'About Me', icon: '/images/safari.png' },
-  { id: 'resume',   name: 'Resume',   icon: '/images/pdf.png' },
-  { id: 'photos',   name: 'Gallery',  icon: '/images/photos.png' },
-  { id: 'contact',  name: 'Contact',  icon: '/images/contact.png' },
-  { id: 'trash',    name: 'Archive',  icon: '/images/trash.png' },
+  { id: 'finder',     name: 'Projects',   icon: '/images/finder.png' },
+  { id: 'terminal',   name: 'Skills',     icon: '/images/terminal.png' },
+  { id: 'about',      name: 'About Me',   icon: '/images/safari.png' },
+  { id: 'resume',     name: 'Resume',     icon: '/images/pdf.png' },
+  { id: 'photos',     name: 'Gallery',    icon: '/images/photos.png' },
+  { id: 'contact',    name: 'Contact',    icon: '/images/contact.png' },
+  { id: 'trash',      name: 'Archive',    icon: '/images/trash.png' },
+  { id: 'calculator', name: 'Calculator', customIcon: true },
 ]
 
 const featuredProjects = locations.work?.children ?? []
@@ -131,7 +134,11 @@ export default function IPadLayout() {
               className="flex flex-col items-center gap-2 group active:scale-95 transition"
             >
               <div className="w-18 h-18 rounded-[22px] bg-white/20 backdrop-blur-xl border border-white/25 p-2.5 shadow-xl group-hover:scale-105 transition flex items-center justify-center">
-                <img src={app.icon} alt={app.name} className="w-12 h-12 object-contain" />
+                {app.customIcon ? (
+                  <DockCustomIcon id={app.id} />
+                ) : (
+                  <img src={app.icon} alt={app.name} className="w-12 h-12 object-contain" />
+                )}
               </div>
               <span className="text-xs font-medium text-white drop-shadow">{app.name}</span>
             </button>
@@ -195,7 +202,13 @@ export default function IPadLayout() {
 
             <div className="flex-1 overflow-y-auto p-6">
               <Suspense fallback={<div className="py-12 text-center text-xs text-gray-400">Loading...</div>}>
-                <MobileAppContent appId={activeApp} variant="ipad" />
+                {activeApp === 'calculator' ? (
+                  <div className="h-full max-w-sm mx-auto rounded-2xl overflow-hidden flex flex-col">
+                    <CalculatorApp />
+                  </div>
+                ) : (
+                  <MobileAppContent appId={activeApp} variant="ipad" />
+                )}
               </Suspense>
             </div>
           </div>

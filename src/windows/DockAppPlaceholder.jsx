@@ -21,7 +21,9 @@ const DockAppPlaceholder = () => {
 
       {id === 'calculator' ? (
         <Suspense fallback={<div className="p-8 text-center text-xs opacity-60">Loading...</div>}>
-          <CalculatorApp />
+          <div className="flex-1 min-h-0 flex flex-col">
+            <CalculatorApp />
+          </div>
         </Suspense>
       ) : (
         <div className="p-8 flex flex-col items-center justify-center text-center gap-4 min-h-65">

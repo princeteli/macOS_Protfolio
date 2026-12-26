@@ -9,23 +9,27 @@ import {
   IosSettingsIcon,
 } from './IosAppIcons'
 
+import DockCustomIcon from '#components/DockAppIcons'
+
 const MobileAppContent = lazy(() => import('#components/MobileAppContent'))
 const MobileExtraApps = lazy(() => import('./MobileExtraApps'))
+const CalculatorApp = lazy(() => import('../windows/Calculator'))
 
-const EXTRA_APP_IDS = new Set(['notes', 'music', 'calendar', 'settings'])
+const EXTRA_APP_IDS = new Set(['notes', 'music', 'calendar', 'settings', 'calculator'])
 
 const IPHONE_APPS = [
-  { id: 'finder',   name: 'Projects', icon: '/images/finder.png' },
-  { id: 'terminal', name: 'Skills',   icon: '/images/terminal.png' },
-  { id: 'about',    name: 'About Me', icon: '/images/safari.png' },
-  { id: 'resume',   name: 'Resume',   icon: '/images/pdf.png' },
-  { id: 'photos',   name: 'Gallery',  icon: '/images/photos.png' },
-  { id: 'contact',  name: 'Contact',  icon: '/images/contact.png' },
-  { id: 'trash',    name: 'Archive',  icon: '/images/trash.png' },
-  { id: 'notes',    name: 'Notes',    CustomIcon: IosNotesIcon },
-  { id: 'calendar', name: 'Calendar', CustomIcon: IosCalendarIcon },
-  { id: 'music',    name: 'Music',    CustomIcon: IosMusicIcon },
-  { id: 'settings', name: 'Settings', CustomIcon: IosSettingsIcon },
+  { id: 'finder',     name: 'Projects',   icon: '/images/finder.png' },
+  { id: 'terminal',   name: 'Skills',     icon: '/images/terminal.png' },
+  { id: 'about',      name: 'About Me',   icon: '/images/safari.png' },
+  { id: 'resume',     name: 'Resume',     icon: '/images/pdf.png' },
+  { id: 'photos',     name: 'Gallery',    icon: '/images/photos.png' },
+  { id: 'contact',    name: 'Contact',    icon: '/images/contact.png' },
+  { id: 'trash',      name: 'Archive',    icon: '/images/trash.png' },
+  { id: 'notes',      name: 'Notes',      CustomIcon: IosNotesIcon },
+  { id: 'calendar',   name: 'Calendar',   CustomIcon: IosCalendarIcon },
+  { id: 'music',      name: 'Music',      CustomIcon: IosMusicIcon },
+  { id: 'settings',   name: 'Settings',   CustomIcon: IosSettingsIcon },
+  { id: 'calculator', name: 'Calculator', CustomIcon: () => <DockCustomIcon id="calculator" /> },
 ]
 
 const DOCK_APPS = [
@@ -185,7 +189,11 @@ export default function IPhoneLayout() {
 
           <div className="flex-1 overflow-y-auto p-4 pb-8">
             <Suspense fallback={<div className="py-12 text-center text-xs opacity-60">Loading...</div>}>
-              {EXTRA_APP_IDS.has(activeApp) ? (
+              {activeApp === 'calculator' ? (
+                <div className="h-full max-w-sm mx-auto flex flex-col">
+                  <CalculatorApp />
+                </div>
+              ) : EXTRA_APP_IDS.has(activeApp) ? (
                 <MobileExtraApps appId={activeApp} />
               ) : (
                 <MobileAppContent appId={activeApp} variant="iphone" />
