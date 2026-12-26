@@ -42,7 +42,7 @@ export default function LaunchpadOverlay({ isOpen, onClose }) {
   return createPortal(
     <div
       onClick={onClose}
-      className="fixed inset-0 z-[9990] bg-gradient-to-br from-[#1b1444]/85 via-[#2b1055]/80 to-[#0f172a]/85 backdrop-blur-3xl flex flex-col items-center pt-12 pb-16 px-8 overflow-y-auto select-none animate-[fadeIn_0.2s_ease-out]"
+      className="fixed inset-0 z-9990 bg-linear-to-br from-[#1b1444]/85 via-[#2b1055]/80 to-[#0f172a]/85 backdrop-blur-3xl flex flex-col items-center pt-12 pb-16 px-8 overflow-y-auto select-none animate-[fadeIn_0.2s_ease-out]"
     >
       {/* Search Bar */}
       <div

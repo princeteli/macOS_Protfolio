@@ -16,7 +16,7 @@ const DockAppPlaceholder = () => {
         <h2 className="font-bold text-sm text-center flex-1">{name}</h2>
       </div>
 
-      <div className="p-8 flex flex-col items-center justify-center text-center gap-4 min-h-[260px]">
+      <div className="p-8 flex flex-col items-center justify-center text-center gap-4 min-h-65">
         <div className="w-16 h-16">
           <DockCustomIcon id={id} />
         </div>

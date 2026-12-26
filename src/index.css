@@ -102,7 +102,7 @@ body {
     }
 
     .tooltip {
-      @apply !py-1 !px-3 !w-fit !text-center !text-xs !rounded-md !bg-blue-200 !text-blue-900 !shadow-2xl;
+      @apply py-1! px-3! w-fit! text-center! text-xs! rounded-md! bg-blue-200! text-blue-900! shadow-2xl!;
     }
 
     .dock-icon {
@@ -345,7 +345,7 @@ body {
   }
 
   #finder {
-    @apply absolute w-3xl h-[520px] max-h-[85vh] left-40 top-20 bg-[#1c1e26] text-gray-100 border border-white/10 shadow-2xl drop-shadow-2xl overflow-hidden rounded-xl flex flex-col;
+    @apply absolute w-3xl h-130 max-h-[85vh] left-40 top-20 bg-[#1c1e26] text-gray-100 border border-white/10 shadow-2xl drop-shadow-2xl overflow-hidden rounded-xl flex flex-col;
 
     .window-body {
       @apply h-full flex flex-col;
@@ -353,7 +353,7 @@ body {
     }
 
     .sidebar {
-      @apply w-48 bg-[#16181e] border-r border-white/10 flex flex-col p-5 space-y-3 overflow-y-auto flex-shrink-0;
+      @apply w-48 bg-[#16181e] border-r border-white/10 flex flex-col p-5 space-y-3 overflow-y-auto shrink-0;
 
       h3 {
         @apply text-xs font-medium text-gray-400 mb-1;
@@ -410,7 +410,7 @@ body {
         }
 
         p {
-          @apply text-xs text-center font-medium text-gray-200 break-words line-clamp-2 w-full leading-tight;
+          @apply text-xs text-center font-medium text-gray-200 wrap-break-word line-clamp-2 w-full leading-tight;
         }
       }
     }
