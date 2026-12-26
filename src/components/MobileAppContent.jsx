@@ -62,10 +62,26 @@ const ProjectsView = ({ isTablet }) => {
               <FileText size={14} />
               {txtFile.name}
             </div>
-            <div className="space-y-2 text-sm text-gray-700 leading-relaxed">
-              {txtFile.description?.map((para, idx) => (
-                <p key={idx}>{para}</p>
-              ))}
+            <div className="space-y-2.5 text-sm text-gray-700 leading-relaxed">
+              {txtFile.description?.map((para, idx) => {
+                const isHeading = /^(1\.|2\.|3\.)\s/.test(para)
+                if (isHeading) {
+                  const badgeColor = para.startsWith('1.')
+                    ? 'text-rose-700 bg-rose-100 border-rose-200'
+                    : para.startsWith('2.')
+                    ? 'text-emerald-700 bg-emerald-100 border-emerald-200'
+                    : 'text-blue-700 bg-blue-100 border-blue-200'
+                  return (
+                    <h4
+                      key={idx}
+                      className={`inline-block px-2.5 py-1 rounded-md border text-[11px] font-bold tracking-wider uppercase mt-1 ${badgeColor}`}
+                    >
+                      {para}
+                    </h4>
+                  )
+                }
+                return <p key={idx}>{para}</p>
+              })}
             </div>
           </div>
         )}
@@ -295,7 +311,7 @@ const ResumeView = () => {
   return (
     <div ref={containerRef} className="space-y-3">
       <a
-        href="files/prince_teli_resume.pdf"
+        href="files/My_Resume.pdf"
         download
         className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-medium shadow-sm"
       >
@@ -303,7 +319,11 @@ const ResumeView = () => {
         Download Resume PDF
       </a>
       <div className="rounded-xl overflow-hidden border border-gray-200 bg-gray-50 flex justify-center">
-        <Document file="files/prince_teli_resume.pdf">
+        <Document
+          file="files/My_Resume.pdf"
+          externalLinkTarget="_blank"
+          externalLinkRel="noopener noreferrer"
+        >
           <Page pageNumber={1} width={width} renderAnnotationLayer renderTextLayer />
         </Document>
       </div>

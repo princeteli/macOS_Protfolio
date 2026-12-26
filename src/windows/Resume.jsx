@@ -23,7 +23,7 @@ const Resume = () => {
         <h2>Resume.pdf</h2>
 
         <a
-          href="files/prince_teli_resume.pdf"
+          href="files/My_Resume.pdf"
           download
           className='cursor-pointer'
           title='Download Prince Resume'
@@ -32,7 +32,11 @@ const Resume = () => {
         </a>
       </div>
 
-      <Document file="files/prince_teli_resume.pdf">
+      <Document
+        file="files/My_Resume.pdf"
+        externalLinkTarget="_blank"
+        externalLinkRel="noopener noreferrer"
+      >
         <Page pageNumber={1}
           renderAnnotationLayer
           renderTextLayer />

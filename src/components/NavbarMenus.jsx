@@ -90,7 +90,7 @@ export default function NavbarMenus({
 
   const handleCopyResume = async () => {
     try {
-      await navigator.clipboard.writeText(`${window.location.origin}/files/prince_teli_resume.pdf`)
+      await navigator.clipboard.writeText(`${window.location.origin}/files/My_Resume.pdf`)
       setCopiedResume(true)
       setTimeout(() => setCopiedResume(false), 1800)
     } catch {
@@ -204,7 +204,7 @@ export default function NavbarMenus({
               <span className="flex items-center gap-2"><FileText size={14} /> View Interactive Resume</span>
             </button>
             <a
-              href="/files/prince_teli_resume.pdf"
+              href="/files/My_Resume.pdf"
               download
               onClick={onClose}
               className={menuItemCls}

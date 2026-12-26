@@ -42,12 +42,30 @@ const Text = () => {
         ) : null}
 
         {Array.isArray(description) && description.length > 0 ? (
-          <div className="space-y-3 leading-relaxed text-base text-gray-300">
-            {description.map((para, idx) => (
-              <p key={idx}>
-                {para}
-              </p>
-            ))}
+          <div className="space-y-3 leading-relaxed text-sm text-gray-300">
+            {description.map((para, idx) => {
+              const isHeading = /^(1\.|2\.|3\.)\s/.test(para)
+              if (isHeading) {
+                const badgeColor = para.startsWith('1.')
+                  ? 'text-rose-400 border-rose-400/30 bg-rose-500/10'
+                  : para.startsWith('2.')
+                  ? 'text-emerald-400 border-emerald-400/30 bg-emerald-500/10'
+                  : 'text-sky-400 border-sky-400/30 bg-sky-500/10'
+                return (
+                  <h4
+                    key={idx}
+                    className={`inline-block px-2.5 py-1 rounded-md border text-xs font-bold tracking-wider uppercase mt-2 ${badgeColor}`}
+                  >
+                    {para}
+                  </h4>
+                )
+              }
+              return (
+                <p key={idx} className="text-gray-300">
+                  {para}
+                </p>
+              )
+            })}
           </div>
         ) : null}
 

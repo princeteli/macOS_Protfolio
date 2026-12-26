@@ -19,7 +19,7 @@ export default defineConfig({
         'icons/pwa-192x192.png',
         'icons/pwa-512x512.png',
         'icons/pwa-maskable-512x512.png',
-        'files/prince_teli_resume.pdf',
+        'files/My_Resume.pdf',
       ],
       manifest: {
         name: 'Prince Teli Portfolio',
