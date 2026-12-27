@@ -95,10 +95,15 @@ body {
   }
 
   #dock {
-    @apply absolute bottom-5 left-1/2 -translate-x-1/2 z-50 select-none max-sm:hidden;
+    @apply absolute bottom-4 left-1/2 -translate-x-1/2 z-50 select-none max-sm:hidden max-w-[96vw];
 
     .dock-container {
-      @apply bg-white/20 backdrop-blur-md justify-between rounded-2xl p-1.5 flex items-end gap-1.5;
+      @apply bg-white/20 backdrop-blur-md justify-start rounded-2xl px-3 pt-2.5 pb-3 flex items-end gap-2.5 overflow-x-auto;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
     }
 
     .tooltip {
@@ -106,10 +111,10 @@ body {
     }
 
     .dock-icon {
-      @apply size-10 xl:size-11 2xl:size-12 cursor-pointer;
+      @apply size-14 lg:size-16 xl:size-18 2xl:size-20 shrink-0 cursor-pointer flex items-center justify-center;
 
       img {
-        @apply object-cover object-center;
+        @apply object-contain object-center;
       }
     }
   }

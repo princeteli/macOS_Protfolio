@@ -114,36 +114,53 @@ const Dock = () => {
       <div ref={dockRef} className='dock-container'>
 
         {
-          dockApps.map(({ id, name, icon, customIcon, windowKey, canOpen }) => (
-            <React.Fragment key={id}>
-              {id === 'trash' && (
-                <div className='w-px h-8 bg-white/25 mx-1 self-center shrink-0' aria-hidden="true" />
-              )}
-              <div className='relative flex justify-center'>
-                <button
-                  type='button'
-                  className='dock-icon'
-                  aria-label={name}
-                  data-tooltip-id="dock-tooltip"
-                  data-tooltip-content={name}
-                  data-tooltip-delay-show={150}
-                  disabled={!canOpen}
-                  onClick={() => toggleApp({ id, name, windowKey, canOpen })}
-                >
-                  {customIcon ? (
-                    <DockCustomIcon id={id} />
-                  ) : (
-                    <img
-                      src={`/images/${icon}`}
-                      alt={name}
-                      loading='lazy'
-                      className={canOpen ? "" : "opacity-60"}
+          dockApps.map(({ id, name, icon, customIcon, windowKey, canOpen }) => {
+            const isOpen =
+              id === 'launchpad'
+                ? launchpadOpen
+                : windowKey
+                ? Boolean(windows[windowKey]?.isOpen && windows[windowKey]?.data?.id === id)
+                : Boolean(windows[id]?.isOpen)
+
+            return (
+              <React.Fragment key={id}>
+                {id === 'trash' && (
+                  <div className='w-px h-9 bg-white/25 mx-1 self-center shrink-0' aria-hidden="true" />
+                )}
+                <div className='relative flex flex-col items-center justify-center'>
+                  <button
+                    type='button'
+                    className='dock-icon'
+                    aria-label={name}
+                    data-tooltip-id="dock-tooltip"
+                    data-tooltip-content={name}
+                    data-tooltip-delay-show={150}
+                    disabled={!canOpen}
+                    onClick={() => toggleApp({ id, name, windowKey, canOpen })}
+                  >
+                    {customIcon ? (
+                      <div className='w-full h-full p-1'>
+                        <DockCustomIcon id={id} />
+                      </div>
+                    ) : (
+                      <img
+                        src={`/images/${icon}`}
+                        alt={name}
+                        loading='lazy'
+                        className={`w-full h-full object-contain scale-[1.08] ${canOpen ? "" : "opacity-60"}`}
+                      />
+                    )}
+                  </button>
+                  {isOpen && (
+                    <span
+                      className='w-1.5 h-1.5 rounded-full bg-gray-300/90 mt-1 shadow-xs'
+                      aria-hidden="true"
                     />
                   )}
-                </button>
-              </div>
-            </React.Fragment>
-          ))
+                </div>
+              </React.Fragment>
+            )
+          })
         }
 
         <Tooltip id='dock-tooltip' place='top' className='tooltip' />
