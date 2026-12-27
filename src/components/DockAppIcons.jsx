@@ -1,164 +1,373 @@
 import dayjs from 'dayjs'
 
+/**
+ * Custom macOS-accurate squircle SVG/JSX icons for Dock, Launchpad, and Mobile Home Screen.
+ */
 export default function DockCustomIcon({ id }) {
+  const dayName = dayjs().format('ddd').toUpperCase()
+  const dayNum = dayjs().format('D')
+
   switch (id) {
     case 'launchpad':
       return (
-        <svg viewBox="0 0 60 60" className="w-full h-full rounded-[14px] shadow">
-          <rect width="60" height="60" rx="14" fill="#f1f5f9" />
-          {[
-            ['#ef4444', 12, 12], ['#f59e0b', 25, 12], ['#10b981', 38, 12],
-            ['#3b82f6', 12, 25], ['#8b5cf6', 25, 25], ['#ec4899', 38, 25],
-            ['#06b6d4', 12, 38], ['#6366f1', 25, 38], ['#84cc16', 38, 38],
-          ].map(([fill, x, y], i) => (
-            <rect key={i} x={x} y={y} width="10" height="10" rx="2.5" fill={fill} />
-          ))}
+        <svg viewBox='0 0 100 100' className='w-full h-full drop-shadow-sm'>
+          <defs>
+            <linearGradient id='lpBg' x1='0' y1='0' x2='0' y2='1'>
+              <stop offset='0%' stopColor='#a3acb8' stopOpacity='0.92' />
+              <stop offset='100%' stopColor='#5e6773' stopOpacity='0.95' />
+            </linearGradient>
+          </defs>
+          <rect
+            x='2'
+            y='2'
+            width='96'
+            height='96'
+            rx='22'
+            fill='url(#lpBg)'
+            stroke='rgba(255,255,255,0.35)'
+            strokeWidth='1.5'
+          />
+          <rect x='19' y='19' width='16' height='16' rx='3.5' fill='#38bdf8' />
+          <rect x='42' y='19' width='16' height='16' rx='3.5' fill='#4ade80' />
+          <rect x='65' y='19' width='16' height='16' rx='3.5' fill='#facc15' />
+          <rect x='19' y='42' width='16' height='16' rx='3.5' fill='#60a5fa' />
+          <rect x='42' y='42' width='16' height='16' rx='3.5' fill='#fb7185' />
+          <rect x='65' y='42' width='16' height='16' rx='3.5' fill='#fb923c' />
+          <rect x='19' y='65' width='16' height='16' rx='3.5' fill='#a78bfa' />
+          <rect x='42' y='65' width='16' height='16' rx='3.5' fill='#f472b6' />
+          <rect x='65' y='65' width='16' height='16' rx='3.5' fill='#ef4444' />
         </svg>
       )
+
     case 'settings':
       return (
-        <svg viewBox="0 0 60 60" className="w-full h-full rounded-[14px] shadow">
-          <rect width="60" height="60" rx="14" fill="#cbd5e1" />
-          <circle cx="30" cy="30" r="20" fill="#334155" />
-          <circle cx="30" cy="30" r="16" fill="none" stroke="#cbd5e1" strokeWidth="2.5" strokeDasharray="4 3" />
-          <circle cx="30" cy="30" r="11" fill="none" stroke="#94a3b8" strokeWidth="2" />
-          <circle cx="30" cy="30" r="5" fill="#e2e8f0" />
+        <svg viewBox='0 0 100 100' className='w-full h-full drop-shadow-sm'>
+          <defs>
+            <linearGradient id='setBg' x1='0' y1='0' x2='0' y2='1'>
+              <stop offset='0%' stopColor='#d4d7dc' />
+              <stop offset='100%' stopColor='#8b919a' />
+            </linearGradient>
+            <linearGradient id='setRing' x1='0' y1='0' x2='0' y2='1'>
+              <stop offset='0%' stopColor='#3b4048' />
+              <stop offset='100%' stopColor='#1f2328' />
+            </linearGradient>
+          </defs>
+          <rect x='2' y='2' width='96' height='96' rx='22' fill='url(#setBg)' />
+          <circle cx='50' cy='50' r='36' fill='#4b5563' stroke='#e5e7eb' strokeWidth='2' />
+          <circle cx='50' cy='50' r='30' fill='none' stroke='url(#setRing)' strokeWidth='5' />
+          <circle cx='50' cy='50' r='20' fill='none' stroke='#d1d5db' strokeWidth='3' />
+          <circle cx='50' cy='50' r='9' fill='#9ca3af' stroke='#374151' strokeWidth='2' />
+          {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
+            <line
+              key={deg}
+              x1='50'
+              y1='50'
+              x2={50 + 30 * Math.cos((deg * Math.PI) / 180)}
+              y2={50 + 30 * Math.sin((deg * Math.PI) / 180)}
+              stroke='#1f2937'
+              strokeWidth='3'
+              strokeLinecap='round'
+            />
+          ))}
+          <circle cx='50' cy='50' r='7' fill='#e5e7eb' />
         </svg>
       )
+
     case 'calculator':
       return (
-        <svg viewBox="0 0 60 60" className="w-full h-full rounded-[14px] shadow">
-          <rect width="60" height="60" rx="14" fill="#1e293b" />
-          <rect x="9" y="9" width="42" height="12" rx="3" fill="#475569" />
-          <circle cx="15" cy="30" r="4" fill="#94a3b8" />
-          <circle cx="25" cy="30" r="4" fill="#94a3b8" />
-          <circle cx="35" cy="30" r="4" fill="#94a3b8" />
-          <circle cx="45" cy="30" r="4" fill="#f97316" />
-          <circle cx="15" cy="40" r="4" fill="#94a3b8" />
-          <circle cx="25" cy="40" r="4" fill="#94a3b8" />
-          <circle cx="35" cy="40" r="4" fill="#94a3b8" />
-          <circle cx="45" cy="40" r="4" fill="#f97316" />
-          <rect x="11" y="46" width="18" height="7" rx="3.5" fill="#94a3b8" />
-          <circle cx="35" cy="49.5" r="3.5" fill="#94a3b8" />
-          <circle cx="45" cy="49.5" r="3.5" fill="#f97316" />
+        <svg viewBox='0 0 100 100' className='w-full h-full drop-shadow-sm'>
+          <defs>
+            <linearGradient id='calcOuter' x1='0' y1='0' x2='0' y2='1'>
+              <stop offset='0%' stopColor='#f3f4f6' />
+              <stop offset='100%' stopColor='#d1d5db' />
+            </linearGradient>
+            <linearGradient id='calcBody' x1='0' y1='0' x2='0' y2='1'>
+              <stop offset='0%' stopColor='#374151' />
+              <stop offset='100%' stopColor='#111827' />
+            </linearGradient>
+          </defs>
+          <rect x='2' y='2' width='96' height='96' rx='22' fill='url(#calcOuter)' />
+          <rect x='17' y='12' width='66' height='76' rx='12' fill='url(#calcBody)' />
+          <rect x='23' y='18' width='54' height='16' rx='4' fill='#4b5563' />
+          {/* Row 1 */}
+          <rect x='23' y='40' width='11' height='11' rx='2.5' fill='#9ca3af' />
+          <rect x='37' y='40' width='11' height='11' rx='2.5' fill='#9ca3af' />
+          <rect x='51' y='40' width='11' height='11' rx='2.5' fill='#9ca3af' />
+          <rect x='66' y='40' width='11' height='11' rx='2.5' fill='#f59e0b' />
+          {/* Row 2 */}
+          <rect x='23' y='55' width='11' height='11' rx='2.5' fill='#6b7280' />
+          <rect x='37' y='55' width='11' height='11' rx='2.5' fill='#6b7280' />
+          <rect x='51' y='55' width='11' height='11' rx='2.5' fill='#6b7280' />
+          <rect x='66' y='55' width='11' height='11' rx='2.5' fill='#f59e0b' />
+          {/* Row 3 */}
+          <rect x='23' y='70' width='25' height='11' rx='2.5' fill='#6b7280' />
+          <rect x='51' y='70' width='11' height='11' rx='2.5' fill='#6b7280' />
+          <rect x='66' y='70' width='11' height='11' rx='2.5' fill='#f59e0b' />
         </svg>
       )
+
     case 'notes':
       return (
-        <svg viewBox="0 0 60 60" className="w-full h-full rounded-[14px] shadow">
-          <rect width="60" height="60" rx="14" fill="#ffffff" />
-          <path d="M0 14C0 6.268 6.268 0 14 0h32c7.732 0 14 6.268 14 14v5H0v-5z" fill="#f5c518" />
-          <rect y="20" width="60" height="1.5" fill="#cbd5e1" />
-          <rect y="30" width="60" height="1.2" fill="#e2e8f0" />
-          <rect y="40" width="60" height="1.2" fill="#e2e8f0" />
-          <rect y="50" width="60" height="1.2" fill="#e2e8f0" />
+        <svg viewBox='0 0 100 100' className='w-full h-full drop-shadow-sm'>
+          <defs>
+            <linearGradient id='notesTop' x1='0' y1='0' x2='0' y2='1'>
+              <stop offset='0%' stopColor='#fde047' />
+              <stop offset='100%' stopColor='#f59e0b' />
+            </linearGradient>
+          </defs>
+          <rect x='2' y='2' width='96' height='96' rx='22' fill='#ffffff' />
+          <path d='M2 24 C2 11 11 2 24 2 L76 2 C89 2 98 11 98 24 L98 29 L2 29 Z' fill='url(#notesTop)' />
+          <line x1='2' y1='32' x2='98' y2='32' stroke='#d1d5db' strokeWidth='1.5' strokeDasharray='3 3' />
+          <line x1='2' y1='52' x2='98' y2='52' stroke='#e5e7eb' strokeWidth='1.8' />
+          <line x1='2' y1='70' x2='98' y2='70' stroke='#e5e7eb' strokeWidth='1.8' />
+          <line x1='2' y1='86' x2='98' y2='86' stroke='#e5e7eb' strokeWidth='1.8' />
         </svg>
       )
+
     case 'phone':
       return (
-        <svg viewBox="0 0 60 60" className="w-full h-full rounded-[14px] shadow">
-          <rect width="60" height="60" rx="14" fill="#22c55e" />
+        <svg viewBox='0 0 100 100' className='w-full h-full drop-shadow-sm'>
+          <defs>
+            <linearGradient id='phoneBg' x1='0' y1='0' x2='0' y2='1'>
+              <stop offset='0%' stopColor='#6ee7b7' />
+              <stop offset='30%' stopColor='#4ade80' />
+              <stop offset='100%' stopColor='#16a34a' />
+            </linearGradient>
+          </defs>
+          <rect x='2' y='2' width='96' height='96' rx='22' fill='url(#phoneBg)' />
           <path
-            d="M21 15c1.5 0 3 1.2 3.8 3l1.5 3.6c.5 1.2.2 2.6-.8 3.4l-2.3 1.8c1.7 3.3 4.4 6 7.7 7.7l1.8-2.3c.8-1 2.2-1.3 3.4-.8l3.6 1.5c1.8.8 3 2.3 3 3.8v3.3c0 2.2-1.8 4-4 4C24.5 44 16 35.5 16 21c0-2.2 1.8-4 4-4h1z"
-            fill="#ffffff"
+            d='M35 24 C32 24 26 29 25 35 C23 46 31 61 42 71 C53 81 67 84 74 79 C78 76 80 71 78 67 L70 59 C68 57 65 57 63 59 L58 63 C52 60 44 53 41 47 L45 42 C47 40 47 37 45 35 L38 26 C37 25 36 24 35 24 Z'
+            fill='#ffffff'
           />
         </svg>
       )
+
     case 'messages':
       return (
-        <svg viewBox="0 0 60 60" className="w-full h-full rounded-[14px] shadow">
-          <rect width="60" height="60" rx="14" fill="#4ade80" />
-          <ellipse cx="30" cy="28" rx="18" ry="14" fill="#ffffff" />
-          <path d="M18 37l-4 9 10-4z" fill="#ffffff" />
+        <svg viewBox='0 0 100 100' className='w-full h-full drop-shadow-sm'>
+          <defs>
+            <linearGradient id='msgBg' x1='0' y1='0' x2='0' y2='1'>
+              <stop offset='0%' stopColor='#6ee7b7' />
+              <stop offset='35%' stopColor='#4ade80' />
+              <stop offset='100%' stopColor='#16a34a' />
+            </linearGradient>
+          </defs>
+          <rect x='2' y='2' width='96' height='96' rx='22' fill='url(#msgBg)' />
+          <path
+            d='M50 22 C31 22 17 34 17 49 C17 57 21 64 28 69 L24 80 L38 74 C42 75 46 76 50 76 C69 76 83 64 83 49 C83 34 69 22 50 22 Z'
+            fill='#ffffff'
+          />
         </svg>
       )
+
     case 'tv':
       return (
-        <svg viewBox="0 0 60 60" className="w-full h-full rounded-[14px] shadow">
-          <rect width="60" height="60" rx="14" fill="#18181b" />
-          <text x="30" y="36" textAnchor="middle" fill="#ffffff" fontSize="18" fontWeight="700" fontFamily="sans-serif">
+        <svg viewBox='0 0 100 100' className='w-full h-full drop-shadow-sm'>
+          <defs>
+            <linearGradient id='tvBg' x1='0' y1='0' x2='0' y2='1'>
+              <stop offset='0%' stopColor='#2d3138' />
+              <stop offset='100%' stopColor='#09090b' />
+            </linearGradient>
+          </defs>
+          <rect x='2' y='2' width='96' height='96' rx='22' fill='url(#tvBg)' />
+          <path
+            d='M35 39 C34 39 32 40 31 41 C30 40 28 39 27 39 C23 39 20 43 20 48 C20 55 24 62 28 62 C29 62 30 61 31 61 C32 61 33 62 35 62 C38 62 42 56 42 51 C39 50 38 46 41 44 C40 41 37 39 35 39 Z M31 38 C33 38 35 35 34 33 C32 33 30 36 31 38 Z'
+            fill='#ffffff'
+          />
+          <text
+            x='45'
+            y='61'
+            fill='#ffffff'
+            fontSize='32'
+            fontWeight='700'
+            fontFamily='-apple-system, BlinkMacSystemFont, sans-serif'
+          >
             tv
           </text>
         </svg>
       )
+
     case 'appstore':
       return (
-        <svg viewBox="0 0 60 60" className="w-full h-full rounded-[14px] shadow">
-          <rect width="60" height="60" rx="14" fill="#0ea5e9" />
-          <path d="M30 14L17 41M30 14l13 27M14 34h32" stroke="#ffffff" strokeWidth="4.5" strokeLinecap="round" />
-        </svg>
-      )
-    case 'calendar': {
-      const now = dayjs()
-      return (
-        <div className="w-full h-full rounded-[14px] bg-white shadow flex flex-col items-center justify-center leading-none select-none overflow-hidden">
-          <span className="text-[9px] font-bold uppercase tracking-wider text-rose-500">
-            {now.format('ddd')}
-          </span>
-          <span className="text-[22px] font-bold text-slate-900 -mt-0.5">
-            {now.format('D')}
-          </span>
-        </div>
-      )
-    }
-    case 'weather':
-      return (
-        <svg viewBox="0 0 60 60" className="w-full h-full rounded-[14px] shadow">
-          <rect width="60" height="60" rx="14" fill="#38bdf8" />
-          <circle cx="38" cy="22" r="9" fill="#facc15" />
-          <path d="M18 42h22a8 8 0 0 0 1-15.9A11 11 0 0 0 19.5 29 7 7 0 0 0 18 42z" fill="#ffffff" />
-        </svg>
-      )
-    case 'vscode':
-      return (
-        <svg viewBox="0 0 60 60" className="w-full h-full rounded-[14px] shadow">
-          <rect width="60" height="60" rx="14" fill="#ffffff" />
-          <path d="M42 13l-18 17 18 17 6-3V16l-6-3zM14 23l6-4 14 11-14 11-6-4 9-7-9-7z" fill="#007acc" />
-        </svg>
-      )
-    case 'postman':
-      return (
-        <svg viewBox="0 0 60 60" className="w-full h-full rounded-[14px] shadow">
-          <rect width="60" height="60" rx="14" fill="#ff6c37" />
-          <circle cx="30" cy="30" r="15" fill="#ffffff" opacity="0.2" />
-          <path d="M22 38l16-16M32 22h6v6" stroke="#ffffff" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      )
-    case 'maps':
-      return (
-        <svg viewBox="0 0 60 60" className="w-full h-full rounded-[14px] shadow">
-          <rect width="60" height="60" rx="14" fill="#bbf7d0" />
-          <path d="M0 24h60v12H0z" fill="#60a5fa" />
-          <circle cx="30" cy="30" r="12" fill="#2563eb" stroke="#ffffff" strokeWidth="3" />
-          <path d="M30 23l5 12-5-3-5 3z" fill="#ffffff" />
-        </svg>
-      )
-    case 'dictionary':
-      return (
-        <svg viewBox="0 0 60 60" className="w-full h-full rounded-[14px] shadow">
-          <rect width="60" height="60" rx="14" fill="#cbd5e1" />
-          <text x="30" y="37" textAnchor="middle" fill="#1e293b" fontSize="22" fontWeight="700" fontFamily="serif">
-            Aa
-          </text>
-        </svg>
-      )
-    case 'telegram':
-      return (
-        <svg viewBox="0 0 60 60" className="w-full h-full rounded-[14px] shadow">
-          <rect width="60" height="60" rx="14" fill="#229ed9" />
-          <path d="M44 17L15 29l9 3 14-9-10 11 11 8 5-25z" fill="#ffffff" />
-        </svg>
-      )
-    case 'music':
-      return (
-        <svg viewBox="0 0 60 60" className="w-full h-full rounded-[14px] shadow">
-          <rect width="60" height="60" rx="14" fill="#fa243c" />
+        <svg viewBox='0 0 100 100' className='w-full h-full drop-shadow-sm'>
+          <defs>
+            <linearGradient id='appBg' x1='0' y1='0' x2='0' y2='1'>
+              <stop offset='0%' stopColor='#38bdf8' />
+              <stop offset='100%' stopColor='#1d4ed8' />
+            </linearGradient>
+          </defs>
+          <rect x='2' y='2' width='96' height='96' rx='22' fill='url(#appBg)' />
           <path
-            d="M40 16l-16 3.5v17c-1-.4-2-.5-3-.3-2.5.4-4 2.2-3.7 4.2.3 2 2.5 3.3 5 2.8 2.2-.4 3.7-2 3.7-3.9V25l12-2.6v11.5c-1-.4-2-.5-3-.3-2.5.4-4 2.2-3.7 4.2.3 2 2.5 3.3 5 2.8 2.2-.4 3.7-2 3.7-3.9V16z"
-            fill="#ffffff"
+            d='M50 23 L29 68 M50 23 L71 68 M24 58 L76 58'
+            stroke='#ffffff'
+            strokeWidth='7.5'
+            strokeLinecap='round'
+            strokeLinejoin='round'
+            fill='none'
           />
         </svg>
       )
+
+    case 'calendar':
+      return (
+        <svg viewBox='0 0 100 100' className='w-full h-full drop-shadow-sm'>
+          <rect x='2' y='2' width='96' height='96' rx='22' fill='#ffffff' />
+          <path d='M2 24 C2 11 11 2 24 2 L76 2 C89 2 98 11 98 24 L98 31 L2 31 Z' fill='#ef4444' />
+          <text
+            x='50'
+            y='23'
+            textAnchor='middle'
+            fill='#ffffff'
+            fontSize='17'
+            fontWeight='700'
+            fontFamily='-apple-system, BlinkMacSystemFont, sans-serif'
+            letterSpacing='1'
+          >
+            {dayName}
+          </text>
+          <text
+            x='50'
+            y='81'
+            textAnchor='middle'
+            fill='#111827'
+            fontSize='48'
+            fontWeight='700'
+            fontFamily='-apple-system, BlinkMacSystemFont, sans-serif'
+          >
+            {dayNum}
+          </text>
+        </svg>
+      )
+
+    case 'weather':
+      return (
+        <svg viewBox='0 0 100 100' className='w-full h-full drop-shadow-sm'>
+          <defs>
+            <linearGradient id='wxBg' x1='0' y1='0' x2='0' y2='1'>
+              <stop offset='0%' stopColor='#1d4ed8' />
+              <stop offset='100%' stopColor='#38bdf8' />
+            </linearGradient>
+            <linearGradient id='wxSun' x1='0' y1='0' x2='0' y2='1'>
+              <stop offset='0%' stopColor='#fde047' />
+              <stop offset='100%' stopColor='#f59e0b' />
+            </linearGradient>
+          </defs>
+          <rect x='2' y='2' width='96' height='96' rx='22' fill='url(#wxBg)' />
+          <circle cx='61' cy='38' r='17' fill='url(#wxSun)' />
+          <path
+            d='M33 70 C24 70 18 64 18 56 C18 49 23 43 30 42 C33 34 41 29 50 30 C60 31 67 39 67 49 C74 50 79 55 79 61 C79 66 74 70 68 70 Z'
+            fill='#ffffff'
+            fillOpacity='0.96'
+          />
+        </svg>
+      )
+
+    case 'vscode':
+      return (
+        <svg viewBox='0 0 100 100' className='w-full h-full drop-shadow-sm'>
+          <rect x='2' y='2' width='96' height='96' rx='22' fill='#ffffff' />
+          <path d='M68 20 L80 26 L80 74 L68 80 L38 52 L24 63 L18 58 L30 50 L18 42 L24 37 L38 48 Z' fill='#007acc' />
+          <path d='M68 20 L68 80 L80 74 L80 26 Z' fill='#1f9cf0' />
+        </svg>
+      )
+
+    case 'postman':
+      return (
+        <svg viewBox='0 0 100 100' className='w-full h-full drop-shadow-sm'>
+          <defs>
+            <linearGradient id='pmBg' x1='0' y1='0' x2='0' y2='1'>
+              <stop offset='0%' stopColor='#fb923c' />
+              <stop offset='100%' stopColor='#ea580c' />
+            </linearGradient>
+          </defs>
+          <rect x='2' y='2' width='96' height='96' rx='22' fill='url(#pmBg)' />
+          <circle cx='53' cy='46' r='22' fill='#ffffff' fillOpacity='0.18' />
+          <circle cx='57' cy='38' r='8' fill='#ffffff' />
+          <path d='M33 68 L52 44 L61 52 L40 73 Z' fill='#ffffff' />
+          <path d='M52 44 L68 35 L62 50 Z' fill='#fed7aa' />
+        </svg>
+      )
+
+    case 'maps':
+      return (
+        <svg viewBox='0 0 100 100' className='w-full h-full drop-shadow-sm'>
+          <rect x='2' y='2' width='96' height='96' rx='22' fill='#86efac' />
+          <path d='M2 24 C2 11 11 2 24 2 L54 2 L38 98 L24 98 C11 98 2 89 2 76 Z' fill='#fef08a' />
+          <path d='M48 2 L98 2 L98 52 L54 52 Z' fill='#bfdbfe' />
+          <path d='M16 12 L84 88' stroke='#ffffff' strokeWidth='11' strokeLinecap='round' />
+          <path d='M2 62 L98 34' stroke='#f472b6' strokeWidth='9' strokeLinecap='round' />
+          <circle cx='46' cy='58' r='16' fill='#2563eb' stroke='#ffffff' strokeWidth='3.5' />
+          <path d='M46 47 L53 66 L46 62 L39 66 Z' fill='#ffffff' />
+        </svg>
+      )
+
+    case 'dictionary':
+      return (
+        <svg viewBox='0 0 100 100' className='w-full h-full drop-shadow-sm'>
+          <defs>
+            <linearGradient id='fbBg' x1='0' y1='0' x2='0' y2='1'>
+              <stop offset='0%' stopColor='#e5e7eb' />
+              <stop offset='100%' stopColor='#9ca3af' />
+            </linearGradient>
+          </defs>
+          <rect x='2' y='2' width='96' height='96' rx='22' fill='url(#fbBg)' />
+          <rect x='84' y='14' width='8' height='14' rx='2' fill='#4b5563' />
+          <rect x='84' y='32' width='8' height='14' rx='2' fill='#6b7280' />
+          <rect x='84' y='50' width='8' height='14' rx='2' fill='#4b5563' />
+          <rect x='84' y='68' width='8' height='14' rx='2' fill='#6b7280' />
+          <text x='32' y='44' textAnchor='middle' fill='#4b5563' fontSize='24' fontWeight='700' fontFamily='Georgia, serif'>
+            A
+          </text>
+          <text x='62' y='44' textAnchor='middle' fill='#111827' fontSize='24' fontWeight='700' fontFamily='sans-serif'>
+            A
+          </text>
+          <text x='32' y='74' textAnchor='middle' fill='#111827' fontSize='24' fontWeight='700' fontFamily='sans-serif'>
+            A
+          </text>
+          <text x='62' y='74' textAnchor='middle' fill='#4b5563' fontSize='24' fontStyle='italic' fontFamily='Georgia, serif'>
+            a
+          </text>
+        </svg>
+      )
+
+    case 'telegram':
+      return (
+        <svg viewBox='0 0 100 100' className='w-full h-full drop-shadow-sm'>
+          <defs>
+            <linearGradient id='tgBg' x1='0' y1='0' x2='0' y2='1'>
+              <stop offset='0%' stopColor='#38bdf8' />
+              <stop offset='100%' stopColor='#0284c7' />
+            </linearGradient>
+          </defs>
+          <rect x='2' y='2' width='96' height='96' rx='22' fill='url(#tgBg)' />
+          <path d='M76 26 L21 48 L39 55 L68 34 L45 59 L66 74 Z' fill='#ffffff' />
+          <path d='M39 55 L44 72 L51 63 L45 59 Z' fill='#bae6fd' />
+        </svg>
+      )
+
+    case 'music':
+      return (
+        <svg viewBox='0 0 100 100' className='w-full h-full drop-shadow-sm'>
+          <defs>
+            <linearGradient id='musBg' x1='0' y1='0' x2='0' y2='1'>
+              <stop offset='0%' stopColor='#fb5c74' />
+              <stop offset='100%' stopColor='#fa243c' />
+            </linearGradient>
+          </defs>
+          <rect x='2' y='2' width='96' height='96' rx='22' fill='url(#musBg)' />
+          <path
+            d='M41 66 L41 31 L71 24 L71 59 M41 39 L71 32'
+            stroke='#ffffff'
+            strokeWidth='6.5'
+            strokeLinecap='round'
+            strokeLinejoin='round'
+            fill='none'
+          />
+          <circle cx='33' cy='67' r='9' fill='#ffffff' />
+          <circle cx='63' cy='60' r='9' fill='#ffffff' />
+        </svg>
+      )
+
     default:
       return null
   }
