@@ -7,6 +7,7 @@ import DockCustomIcon from '#components/DockAppIcons'
 const CalculatorApp = lazy(() => import('./Calculator'))
 const NotesApp = lazy(() => import('./NotesApp'))
 const PhoneApp = lazy(() => import('./PhoneApp'))
+const MessagesApp = lazy(() => import('./MessagesApp'))
 
 const DockAppPlaceholder = () => {
   const { windows } = useWindowStore()
@@ -18,7 +19,9 @@ const DockAppPlaceholder = () => {
     <div className="flex flex-col h-full">
       <div id="window-header" data-drag-handle>
         <WindowControls target="dockapp" />
-        <h2 className="font-bold text-sm text-center flex-1">{id === 'phone' ? 'FaceTime' : name}</h2>
+        <h2 className="font-bold text-sm text-center flex-1">
+          {id === 'phone' ? 'FaceTime' : id === 'messages' ? 'Prince Teli' : name}
+        </h2>
       </div>
 
       {id === 'calculator' ? (
@@ -34,6 +37,10 @@ const DockAppPlaceholder = () => {
       ) : id === 'phone' ? (
         <Suspense fallback={<div className="p-8 text-center text-xs opacity-60">Loading...</div>}>
           <PhoneApp />
+        </Suspense>
+      ) : id === 'messages' ? (
+        <Suspense fallback={<div className="p-8 text-center text-xs opacity-60">Loading...</div>}>
+          <MessagesApp />
         </Suspense>
       ) : (
         <div className="p-8 flex flex-col items-center justify-center text-center gap-4 min-h-65">
