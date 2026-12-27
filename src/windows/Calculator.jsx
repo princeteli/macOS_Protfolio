@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import useThemeStore from '#store/theme'
 
 const compute = (a, b, op) => {
   switch (op) {
@@ -26,6 +27,8 @@ export default function CalculatorApp() {
   const [prevVal, setPrevVal] = useState(null)
   const [operator, setOperator] = useState(null)
   const [waitingNext, setWaitingNext] = useState(false)
+  const { theme } = useThemeStore()
+  const isDark = theme === 'dark'
 
   const inputDigit = useCallback(
     (digit) => {
@@ -119,12 +122,20 @@ export default function CalculatorApp() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [inputDigit, inputDot, handleOperator, handleEquals, clearAll])
 
-  const grayBtn = 'h-full min-h-11 sm:min-h-12 rounded-full bg-[#a5a5a5] hover:brightness-110 active:brightness-90 text-black text-lg sm:text-xl font-medium cursor-pointer transition'
-  const darkBtn = 'h-full min-h-11 sm:min-h-12 rounded-full bg-[#333336] hover:bg-[#48484c] active:bg-[#5c5c60] text-white text-lg sm:text-xl font-medium cursor-pointer transition'
+  const grayBtn = `h-full min-h-11 sm:min-h-12 rounded-full text-lg sm:text-xl font-medium cursor-pointer transition ${
+    isDark
+      ? 'bg-[#a5a5a5] hover:brightness-110 active:brightness-90 text-black'
+      : 'bg-[#d4d4d8] hover:brightness-95 active:brightness-90 text-slate-900'
+  }`
+  const darkBtn = `h-full min-h-11 sm:min-h-12 rounded-full text-lg sm:text-xl font-medium cursor-pointer transition ${
+    isDark
+      ? 'bg-[#333336] hover:bg-[#48484c] active:bg-[#5c5c60] text-white'
+      : 'bg-white hover:bg-slate-50 active:bg-slate-200 text-slate-900 border border-slate-200/90 shadow-xs'
+  }`
   const opBtn = (op) =>
     `h-full min-h-11 sm:min-h-12 rounded-full text-xl sm:text-2xl font-medium cursor-pointer transition ${
       operator === op && waitingNext
-        ? 'bg-white text-[#ff9f0a]'
+        ? 'bg-white text-[#ff9f0a] ring-1 ring-[#ff9f0a]'
         : 'bg-[#ff9f0a] hover:brightness-110 active:brightness-90 text-white'
     }`
 
@@ -132,7 +143,11 @@ export default function CalculatorApp() {
     display.length > 9 ? 'text-2xl sm:text-3xl' : display.length > 6 ? 'text-3xl sm:text-4xl' : 'text-5xl sm:text-6xl'
 
   return (
-    <div className="bg-[#1c1c1e] text-white p-4 pt-5 select-none flex flex-col flex-1 h-full min-h-0">
+    <div
+      className={`p-4 pt-5 select-none flex flex-col flex-1 h-full min-h-0 transition-colors ${
+        isDark ? 'bg-[#1c1c1e] text-white' : 'bg-[#f3f4f6] text-slate-900'
+      }`}
+    >
       {/* Display */}
       <div className="min-h-16 flex-shrink-0 flex items-end justify-end px-2 pb-3 overflow-hidden">
         <span className={`font-light tracking-tight leading-none ${fontSize}`}>

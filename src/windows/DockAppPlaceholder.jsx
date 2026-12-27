@@ -5,6 +5,7 @@ import useWindowStore from '#store/window'
 import DockCustomIcon from '#components/DockAppIcons'
 
 const CalculatorApp = lazy(() => import('./Calculator'))
+const NotesApp = lazy(() => import('./NotesApp'))
 
 const DockAppPlaceholder = () => {
   const { windows } = useWindowStore()
@@ -21,9 +22,13 @@ const DockAppPlaceholder = () => {
 
       {id === 'calculator' ? (
         <Suspense fallback={<div className="p-8 text-center text-xs opacity-60">Loading...</div>}>
-          <div className="flex-1 min-h-0 flex flex-col">
+          <div className="w-80 flex-1 min-h-0 flex flex-col">
             <CalculatorApp />
           </div>
+        </Suspense>
+      ) : id === 'notes' ? (
+        <Suspense fallback={<div className="p-8 text-center text-xs opacity-60">Loading...</div>}>
+          <NotesApp />
         </Suspense>
       ) : (
         <div className="p-8 flex flex-col items-center justify-center text-center gap-4 min-h-65">
