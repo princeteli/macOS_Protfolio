@@ -36,34 +36,31 @@ const Dock = () => {
         const center = iconLeft - left + width / 2
 
         const distance = Math.abs(mouseX - center)
-        const intensity = Math.exp(-(distance ** 2.5) / 2000)
-
+        const intensity = Math.exp(-(distance ** 2) / 5500)
 
         gsap.to(icon, {
-          scale: 1 + 0.25 * intensity,
-
-          y: -15 * intensity,
-          duration: 0.2,
-          ease: "power1.out"
+          scale: 1 + 0.42 * intensity,
+          y: -18 * intensity,
+          transformOrigin: 'bottom center',
+          duration: 0.18,
+          ease: 'power2.out',
+          overwrite: 'auto',
         })
       })
     }
 
-
     const handleMouseMove = (e) => {
       const { left } = dock.getBoundingClientRect();
-
       animateIcons(e.clientX - left)
-
     }
 
     const resetIcons = () => icons.forEach((icon) => gsap.to(icon, {
       scale: 1,
       y: 0,
-      duration: 0.3,
-      ease: "power1.out"
-    })
-    )
+      duration: 0.25,
+      ease: 'power2.out',
+      overwrite: 'auto',
+    }))
     dock.addEventListener('mousemove', handleMouseMove)
     dock.addEventListener('mouseleave', resetIcons)
 
@@ -163,13 +160,13 @@ const Dock = () => {
           })
         }
 
-        <Tooltip id='dock-tooltip' place='top' className='tooltip' />
+        <LaunchpadOverlay
+          isOpen={launchpadOpen}
+          onClose={() => setLaunchpadOpen(false)}
+        />
       </div>
 
-      <LaunchpadOverlay
-        isOpen={launchpadOpen}
-        onClose={() => setLaunchpadOpen(false)}
-      />
+      <Tooltip id='dock-tooltip' place='top' offset={16} className='tooltip' />
     </section>
   )
 }
