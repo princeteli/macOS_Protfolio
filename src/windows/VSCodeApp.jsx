@@ -229,6 +229,58 @@ const DEFAULT_EXTENSIONS = [
   { id: 'eslint', name: 'ESLint', ver: 'v2.4', desc: 'Integrates ESLint into VS Code', author: 'Microsoft', enabled: false },
 ]
 
+const KEYWORDS = new Set([
+  'import', 'from', 'export', 'default', 'function', 'return', 'const', 'let',
+  'var', 'if', 'else', 'for', 'while', 'true', 'false', 'null', 'undefined',
+  'new', 'async', 'await', 'try', 'catch',
+])
+
+const TOKEN_RE = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/|'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|`(?:\\.|[^`\\])*`|\b\d+(?:\.\d+)?\b|\b[A-Za-z_]\w*\b|<\/?[A-Za-z][\w.]*|\/>|>)/g
+
+function renderHighlightedCode(code, isDark) {
+  const parts = []
+  let lastIndex = 0
+  let match
+
+  TOKEN_RE.lastIndex = 0
+  while ((match = TOKEN_RE.exec(code)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push(code.slice(lastIndex, match.index))
+    }
+    const token = match[0]
+    let cls = ''
+    if (token.startsWith('//') || token.startsWith('/*')) {
+      cls = isDark ? 'text-emerald-400/75 italic' : 'text-emerald-700/75 italic'
+    } else if (token.startsWith("'") || token.startsWith('"') || token.startsWith('`')) {
+      cls = isDark ? 'text-amber-300' : 'text-amber-700'
+    } else if (/^\d/.test(token)) {
+      cls = isDark ? 'text-orange-300' : 'text-orange-600'
+    } else if (token.startsWith('<') || token === '/>' || token === '>') {
+      cls = isDark ? 'text-sky-400' : 'text-sky-600'
+    } else if (KEYWORDS.has(token)) {
+      cls = isDark ? 'text-purple-400 font-medium' : 'text-blue-700 font-medium'
+    } else if (/^[A-Z]/.test(token)) {
+      cls = isDark ? 'text-teal-300' : 'text-teal-700'
+    }
+
+    parts.push(
+      cls ? (
+        <span key={match.index} className={cls}>
+          {token}
+        </span>
+      ) : (
+        token
+      )
+    )
+    lastIndex = TOKEN_RE.lastIndex
+  }
+
+  if (lastIndex < code.length) {
+    parts.push(code.slice(lastIndex))
+  }
+  return parts
+}
+
 export default function VSCodeApp({ compact = false, fillWindow = false }) {
   const { theme, toggleTheme } = useThemeStore()
   const isDark = theme === 'dark'
@@ -900,10 +952,10 @@ export default function VSCodeApp({ compact = false, fillWindow = false }) {
             </div>
           )}
 
-          {/* Code Editor */}
+          {/* Code Editor with Syntax Highlighting */}
           <div className="flex-1 flex min-h-0 overflow-auto font-mono text-xs sm:text-[13px]">
             {activeFile ? (
-              <>
+              <div className="flex min-w-full min-h-full">
                 <div
                   className={`py-3 px-3 text-right select-none opacity-45 shrink-0 ${
                     isDark ? 'bg-[#1e1e1e]' : 'bg-white'
@@ -915,15 +967,26 @@ export default function VSCodeApp({ compact = false, fillWindow = false }) {
                     </div>
                   ))}
                 </div>
-                <textarea
-                  value={activeFile.content}
-                  onChange={(e) => handleEditContent(e.target.value)}
-                  spellCheck={false}
-                  className={`flex-1 py-3 pr-4 bg-transparent outline-none resize-none leading-6 min-w-0 ${
-                    isDark ? 'text-sky-200' : 'text-slate-800'
-                  }`}
-                />
-              </>
+                <div className="relative flex-1 min-w-0">
+                  <pre
+                    aria-hidden="true"
+                    className={`pointer-events-none py-3 pr-4 whitespace-pre-wrap wrap-break-word leading-6 m-0 min-h-full ${
+                      isDark ? 'text-gray-200' : 'text-slate-800'
+                    }`}
+                  >
+                    {renderHighlightedCode(activeFile.content, isDark)}
+                    {'\n'}
+                  </pre>
+                  <textarea
+                    value={activeFile.content}
+                    onChange={(e) => handleEditContent(e.target.value)}
+                    spellCheck={false}
+                    className={`absolute inset-0 w-full h-full py-3 pr-4 bg-transparent text-transparent outline-none resize-none leading-6 overflow-hidden ${
+                      isDark ? 'caret-white selection:bg-blue-500/35' : 'caret-slate-900 selection:bg-blue-500/25'
+                    }`}
+                  />
+                </div>
+              </div>
             ) : (
               <div className="flex-1 flex items-center justify-center opacity-50 text-xs">
                 Select a file from Explorer
