@@ -197,7 +197,7 @@ const DynamicIsland = () => {
   return (
     <div
       ref={containerRef}
-      className='fixed top-0 left-1/2 -translate-x-1/2 z-[1300] flex flex-col items-center'
+      className='fixed top-0 left-1/2 -translate-x-1/2 z-1300 flex flex-col items-center'
     >
       {/* Collapsed Notch Pill (centered inside Navbar at top-0) */}
       {mode === 'collapsed' && (
@@ -467,7 +467,7 @@ const DynamicIsland = () => {
         <div
           className={
             camFullscreen
-              ? 'fixed inset-0 z-[2000] bg-black flex flex-col justify-between'
+              ? 'fixed inset-0 z-2000 bg-black flex flex-col justify-between'
               : 'mt-1.5 w-[min(92vw,540px)] rounded-3xl bg-[#09090b] border border-white/15 shadow-2xl overflow-hidden text-white'
           }
         >

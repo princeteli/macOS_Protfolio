@@ -86,7 +86,7 @@ const Navbar = () => {
 
   return (
     <>
-      <nav className="relative z-[1200]">
+      <nav className="relative z-1200">
         <div>
           <button
             type="button"

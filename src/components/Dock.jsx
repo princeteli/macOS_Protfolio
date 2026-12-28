@@ -155,7 +155,7 @@ const Dock = () => {
                     onClick={() => toggleApp({ id, name, windowKey, canOpen })}
                   >
                     {customIcon ? (
-                      <div className='w-full h-full p-[3px]'>
+                      <div className='w-full h-full p-0.75'>
                         <DockCustomIcon id={id} />
                       </div>
                     ) : (

@@ -82,14 +82,18 @@ export default function IPhoneLayout() {
   const [activeApp, setActiveApp] = useState(null)
   const [time, setTime] = useState(() => dayjs().format('h:mm'))
   const [page, setPage] = useState(0)
+  const [swipeOffset, setSwipeOffset] = useState(0)
+  const [isSwiping, setIsSwiping] = useState(false)
   const [appOrder, setAppOrder] = useState(getInitialOrder)
   const [editMode, setEditMode] = useState(false)
   const [selectedId, setSelectedId] = useState(null)
   const [draggedId, setDraggedId] = useState(null)
+  const [hoverTargetId, setHoverTargetId] = useState(null)
 
   const holdTimerRef = useRef(null)
-  const swipeStartXRef = useRef(null)
-  const swipeDeltaXRef = useRef(0)
+  const justEnteredEditRef = useRef(false)
+  const swipeStartRef = useRef(null)
+  const swipeDeltaRef = useRef(0)
 
   useEffect(() => {
     const id = setInterval(() => setTime(dayjs().format('h:mm')), 15000)
@@ -127,44 +131,78 @@ export default function IPhoneLayout() {
     })
   }
 
-  const startHold = () => {
+  const startHold = (appId) => {
     clearTimeout(holdTimerRef.current)
+    justEnteredEditRef.current = false
     holdTimerRef.current = setTimeout(() => {
+      justEnteredEditRef.current = true
       setEditMode(true)
-    }, 450)
+      setDraggedId(appId)
+      if (navigator.vibrate) {
+        try { navigator.vibrate(25) } catch { /* ignore */ }
+      }
+    }, 380)
   }
 
   const cancelHold = () => {
     clearTimeout(holdTimerRef.current)
   }
 
-  const handleTouchStart = (e) => {
-    if (editMode && draggedId) return
-    swipeStartXRef.current = e.touches[0].clientX
-    swipeDeltaXRef.current = 0
+  const beginSwipe = (x, y) => {
+    swipeStartRef.current = { x, y }
+    swipeDeltaRef.current = 0
+    setIsSwiping(true)
   }
 
-  const handleTouchMove = (e) => {
-    if (swipeStartXRef.current === null) return
-    swipeDeltaXRef.current = e.touches[0].clientX - swipeStartXRef.current
-    if (Math.abs(swipeDeltaXRef.current) > 12) {
+  const moveSwipe = (x, y) => {
+    if (!swipeStartRef.current) return
+    const dx = x - swipeStartRef.current.x
+    const dy = y - swipeStartRef.current.y
+    if (Math.abs(dx) > 10 || Math.abs(dy) > 10) {
       cancelHold()
     }
+    if (editMode && draggedId) {
+      const el = document.elementFromPoint(x, y)?.closest?.('[data-app-id]')
+      const targetId = el?.getAttribute('data-app-id') || null
+      setHoverTargetId(targetId && targetId !== draggedId ? targetId : null)
+      return
+    }
+    swipeDeltaRef.current = dx
+    setSwipeOffset(dx)
   }
 
-  const handleTouchEnd = () => {
-    if (swipeStartXRef.current === null) return
-    const dx = swipeDeltaXRef.current
-    if (dx < -45 && page < pages.length - 1) {
+  const endSwipe = () => {
+    cancelHold()
+    if (editMode && draggedId) {
+      if (hoverTargetId && hoverTargetId !== draggedId) {
+        swapApps(draggedId, hoverTargetId)
+      }
+      setDraggedId(null)
+      setHoverTargetId(null)
+      swipeStartRef.current = null
+      swipeDeltaRef.current = 0
+      setIsSwiping(false)
+      setSwipeOffset(0)
+      return
+    }
+    if (!swipeStartRef.current) return
+    const dx = swipeDeltaRef.current
+    if (dx < -35 && page < pages.length - 1) {
       setPage((p) => p + 1)
-    } else if (dx > 45 && page > 0) {
+    } else if (dx > 35 && page > 0) {
       setPage((p) => p - 1)
     }
-    swipeStartXRef.current = null
-    swipeDeltaXRef.current = 0
+    swipeStartRef.current = null
+    swipeDeltaRef.current = 0
+    setIsSwiping(false)
+    setSwipeOffset(0)
   }
 
   const handleIconClick = (appId) => {
+    if (justEnteredEditRef.current) {
+      justEnteredEditRef.current = false
+      return
+    }
     if (editMode) {
       if (!selectedId) {
         setSelectedId(appId)
@@ -183,25 +221,27 @@ export default function IPhoneLayout() {
 
   const renderAppIcon = (app) => {
     const CustomIcon = app.CustomIcon
-    const isSelected = editMode && selectedId === app.id
+    const isSelected = editMode && (selectedId === app.id || draggedId === app.id)
+    const isDropTarget = editMode && hoverTargetId === app.id
     return (
       <button
         key={app.id}
         type="button"
-        draggable={editMode}
-        onDragStart={() => setDraggedId(app.id)}
-        onDragOver={(e) => {
-          if (editMode) e.preventDefault()
-        }}
-        onDrop={() => {
-          if (editMode && draggedId) {
-            swapApps(draggedId, app.id)
-            setDraggedId(null)
+        data-app-id={app.id}
+        style={{ WebkitTouchCallout: 'none', WebkitUserSelect: 'none', userSelect: 'none' }}
+        onTouchStart={() => {
+          if (editMode) {
+            setDraggedId(app.id)
+          } else {
+            startHold(app.id)
           }
         }}
-        onPointerDown={startHold}
-        onPointerUp={cancelHold}
-        onPointerCancel={cancelHold}
+        onTouchEnd={() => cancelHold()}
+        onMouseDown={() => {
+          if (!editMode) startHold(app.id)
+        }}
+        onMouseUp={() => cancelHold()}
+        onMouseLeave={() => cancelHold()}
         onContextMenu={(e) => {
           e.preventDefault()
           setEditMode(true)
@@ -209,21 +249,25 @@ export default function IPhoneLayout() {
         onClick={() => handleIconClick(app.id)}
         className={`flex flex-col items-center gap-1.5 transition ${
           editMode
-            ? `animate-[pulse_0.9s_ease-in-out_infinite] ${isSelected ? 'scale-110' : ''}`
+            ? `animate-[pulse_0.9s_ease-in-out_infinite] ${isSelected ? 'scale-110' : ''} ${isDropTarget ? 'scale-95 opacity-80' : ''}`
             : 'active:scale-90'
         }`}
       >
         <div
-          className={`relative ${
-            isSelected ? 'ring-2 ring-sky-400 ring-offset-2 ring-offset-transparent rounded-[18px]' : ''
+          className={`relative rounded-[18px] ${
+            isSelected
+              ? 'ring-2 ring-sky-400 ring-offset-2 ring-offset-transparent'
+              : isDropTarget
+              ? 'ring-2 ring-emerald-400 ring-offset-2 ring-offset-transparent'
+              : ''
           }`}
         >
           {CustomIcon ? (
-            <div className="w-15 h-15 rounded-[16px] overflow-hidden shadow-lg">
+            <div className="w-15 h-15 rounded-2xl overflow-hidden shadow-lg pointer-events-none">
               <CustomIcon />
             </div>
           ) : (
-            <div className="w-15 h-15 rounded-[18px] bg-white/20 backdrop-blur-xl border border-white/25 p-2 shadow-lg flex items-center justify-center">
+            <div className="w-15 h-15 rounded-[18px] bg-white/20 backdrop-blur-xl border border-white/25 p-2 shadow-lg flex items-center justify-center pointer-events-none">
               <img
                 src={app.icon}
                 alt={app.name}
@@ -233,7 +277,7 @@ export default function IPhoneLayout() {
             </div>
           )}
         </div>
-        <span className="text-[11px] font-medium text-white drop-shadow text-center leading-tight">
+        <span className="text-[11px] font-medium text-white drop-shadow text-center leading-tight pointer-events-none">
           {app.name}
         </span>
       </button>
@@ -256,6 +300,8 @@ export default function IPhoneLayout() {
             onClick={() => {
               setEditMode(false)
               setSelectedId(null)
+              setDraggedId(null)
+              setHoverTargetId(null)
             }}
             className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/25 backdrop-blur-md text-[11px] font-semibold text-white"
           >
@@ -274,20 +320,30 @@ export default function IPhoneLayout() {
         <div className="mx-5 mt-1 rounded-full bg-black/45 backdrop-blur-md border border-white/15 px-3 py-1 text-center text-[11px] text-white/90">
           {selectedId
             ? 'Tap another icon (even on another screen) to swap'
-            : 'Edit Mode: Tap two icons or drag to swap · Swipe for next screen'}
+            : 'Edit Mode: Drag onto another icon or tap two icons to swap'}
         </div>
       )}
 
       {/* ── iOS 3-Screen Swipeable Home Screen ── */}
       <div
         className="flex-1 overflow-hidden relative"
-        onTouchStart={handleTouchStart}
-        onTouchMove={handleTouchMove}
-        onTouchEnd={handleTouchEnd}
+        style={{ touchAction: 'pan-y' }}
+        onTouchStart={(e) => beginSwipe(e.touches[0].clientX, e.touches[0].clientY)}
+        onTouchMove={(e) => moveSwipe(e.touches[0].clientX, e.touches[0].clientY)}
+        onTouchEnd={endSwipe}
+        onTouchCancel={endSwipe}
+        onMouseDown={(e) => beginSwipe(e.clientX, e.clientY)}
+        onMouseMove={(e) => {
+          if (swipeStartRef.current) moveSwipe(e.clientX, e.clientY)
+        }}
+        onMouseUp={endSwipe}
+        onMouseLeave={() => {
+          if (swipeStartRef.current) endSwipe()
+        }}
       >
         <div
-          className="flex h-full transition-transform duration-300 ease-out"
-          style={{ transform: `translateX(-${page * 100}%)` }}
+          className={`flex h-full ${isSwiping ? '' : 'transition-transform duration-300 ease-out'}`}
+          style={{ transform: `translateX(calc(-${page * 100}% + ${swipeOffset}px))` }}
         >
           {/* Screen 1 */}
           <div className="w-full shrink-0 h-full px-5 pt-2 pb-2 flex flex-col justify-between overflow-hidden">

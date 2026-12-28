@@ -104,7 +104,7 @@ export default function NavbarMenus({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[9998]"
+      className="fixed inset-0 z-9998"
       onClick={onClose}
     >
       <div
@@ -362,7 +362,7 @@ export default function NavbarMenus({
 
         {/* ── Profile / Apple Account Popover ── */}
         {activeMenu === 'profile' && (
-          <div className="w-[380px] p-1.5 flex gap-3">
+          <div className="w-95 p-1.5 flex gap-3">
             {/* Sidebar */}
             <div className="w-28 border-r border-white/10 pr-2 space-y-1">
               <p className="px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
@@ -574,7 +574,7 @@ export default function NavbarMenus({
             {/* Portfolio Background Status */}
             <div className="rounded-xl bg-white/10 p-2.5 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
+                <span className="w-8 h-8 rounded-lg bg-linear-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
                   <SlidersHorizontal size={14} />
                 </span>
                 <div>

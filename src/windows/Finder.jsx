@@ -59,7 +59,7 @@ const Finder = () => {
 
   return (
     <div className='relative flex flex-col h-full w-full select-none'>
-      <div id='window-header' data-drag-handle className='flex-shrink-0'>
+      <div id='window-header' data-drag-handle className='shrink-0'>
         <WindowControls target="finder" />
         <Search className='icon' />
       </div>
