@@ -29,23 +29,15 @@ const About     = lazy(() => import('#windows/About'))
 const Archive   = lazy(() => import('#windows/Archive'))
 const DockAppPlaceholder = lazy(() => import('#windows/DockAppPlaceholder'))
 
-const videos = [
-  '/videos/video1.mp4',
-  '/videos/video2.mp4',
-  '/videos/video3.mp4',
-  '/videos/video4.mp4',
-  '/videos/video5.mp4',
-
-]
+const BG_VIDEO_SRC = '/videos/bg-video.mp4'
 
 const App = () => {
 
   gsap.registerPlugin(Draggable)
 
   const device = useDeviceType()
-  const [currentVideo, setCurrentVideo] = useState(0);
   const [soundOn, setSoundOn] = useState(false);
-  const videoRefs = useRef([]);
+  const videoRef = useRef(null);
   const audioRef = useRef(null);
 
   const toggleSound = () => {
@@ -63,25 +55,17 @@ const App = () => {
   };
 
   useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
     if (device === 'mobile') {
-      videoRefs.current.forEach((v) => {
-        if (v) v.pause();
-      });
+      video.pause();
       return;
     }
 
-    const current = videoRefs.current[currentVideo];
-
-    if (current) {
-      current.currentTime = 0;
-      const p = current.play();
-      if (p && p.catch) p.catch(() => {});
-    }
-
-    videoRefs.current.forEach((v, i) => {
-      if (v && i !== currentVideo) v.pause();
-    });
-  }, [currentVideo, device]);
+    const p = video.play();
+    if (p && p.catch) p.catch(() => {});
+  }, [device]);
 
   return (
     <main className="relative min-h-screen">
@@ -98,25 +82,18 @@ const App = () => {
           />
         )}
 
-        {videos.map((src, index) => {
-          const nextIndex = (currentVideo + 1) % videos.length;
-          const shouldLoad = device !== 'mobile' && (index === currentVideo || index === nextIndex);
-
-          return (
-            <video
-              key={src}
-              ref={(el) => (videoRefs.current[index] = el)}
-              src={src}
-              muted
-              playsInline
-              preload={shouldLoad ? "auto" : "metadata"}
-              onEnded={() => setCurrentVideo((index + 1) % videos.length)}
-              className={`absolute inset-0 h-full w-full object-cover scale-[1.12] origin-top-left transition-opacity duration-300 ${
-                device !== 'mobile' && index === currentVideo ? "opacity-100" : "opacity-0"
-              }`}
-            />
-          );
-        })}
+        {device !== 'mobile' && (
+          <video
+            ref={videoRef}
+            src={BG_VIDEO_SRC}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            className="absolute inset-0 h-full w-full object-cover scale-[1.14] origin-top-left"
+          />
+        )}
       </div>
 
    
