@@ -8,6 +8,7 @@ const CalculatorApp = lazy(() => import('./Calculator'))
 const NotesApp = lazy(() => import('./NotesApp'))
 const PhoneApp = lazy(() => import('./PhoneApp'))
 const MessagesApp = lazy(() => import('./MessagesApp'))
+const CalendarApp = lazy(() => import('./CalendarApp'))
 
 const DockAppPlaceholder = () => {
   const { windows } = useWindowStore()
@@ -41,6 +42,10 @@ const DockAppPlaceholder = () => {
       ) : id === 'messages' ? (
         <Suspense fallback={<div className="p-8 text-center text-xs opacity-60">Loading...</div>}>
           <MessagesApp />
+        </Suspense>
+      ) : id === 'calendar' ? (
+        <Suspense fallback={<div className="p-8 text-center text-xs opacity-60">Loading...</div>}>
+          <CalendarApp fillWindow={Boolean(windows?.dockapp?.maximized || windows?.dockapp?.width)} />
         </Suspense>
       ) : (
         <div className="p-8 flex flex-col items-center justify-center text-center gap-4 min-h-65">

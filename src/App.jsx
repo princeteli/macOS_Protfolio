@@ -142,8 +142,7 @@ const App = () => {
           className="fixed bottom-5 right-5 z-40 flex items-center gap-2 px-3.5 py-2 rounded-full bg-black/55 hover:bg-black/75 backdrop-blur-xl border border-white/15 text-white/90 text-xs font-medium shadow-xl cursor-pointer transition select-none"
           aria-label={soundOn ? 'Mute background sound' : 'Play background sound'}
         >
-          {soundOn ? <Volume2 size={14} className="text-emerald-400" /> : <VolumeX size={14} />}
-          <span>{soundOn ? 'Sound On' : 'Click for sound'}</span>
+          {soundOn ? <Volume2 size={14} className="text-emerald-400" /> : <VolumeX size={14} />} 
         </button>
       )}
 

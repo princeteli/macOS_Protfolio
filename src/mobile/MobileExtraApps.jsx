@@ -19,6 +19,7 @@ import {
 } from 'lucide-react'
 import { notifyEmailSent } from '#components/ToastNotification'
 import useThemeStore from '#store/theme'
+import CalendarApp from '../windows/CalendarApp'
 
 /* ─────────────────────────── 1. NOTES APP ─────────────────────────── */
 const DEFAULT_NOTES = [
@@ -353,63 +354,9 @@ function MobileMusicApp() {
 
 /* ─────────────────────────── 3. CALENDAR APP ─────────────────────────── */
 function MobileCalendarApp() {
-  const today = useMemo(() => dayjs(), [])
-  const startOfMonth = today.startOf('month')
-  const daysInMonth = today.daysInMonth()
-  const startDayOffset = startOfMonth.day() // 0 = Sun
-  const cells = Array.from({ length: startDayOffset + daysInMonth }, (_, i) =>
-    i < startDayOffset ? null : i - startDayOffset + 1
-  )
-
   return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <h3 className="text-lg font-bold text-white">{today.format('MMMM YYYY')}</h3>
-        <span className="text-xs font-semibold text-rose-400 uppercase">Today</span>
-      </div>
-
-      <div className="rounded-3xl bg-white/5 border border-white/10 p-3.5">
-        <div className="grid grid-cols-7 text-center text-[11px] font-semibold text-gray-400 pb-2">
-          {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, idx) => (
-            <span key={idx}>{d}</span>
-          ))}
-        </div>
-        <div className="grid grid-cols-7 gap-y-1.5 text-center text-xs">
-          {cells.map((day, idx) => {
-            const isToday = day === today.date()
-            return (
-              <div key={idx} className="flex items-center justify-center h-8">
-                {day && (
-                  <span
-                    className={`w-7 h-7 rounded-full flex items-center justify-center font-medium ${
-                      isToday ? 'bg-rose-500 text-white font-bold' : 'text-gray-200'
-                    }`}
-                  >
-                    {day}
-                  </span>
-                )}
-              </div>
-            )
-          })}
-        </div>
-      </div>
-
-      <div className="rounded-3xl bg-white/8 border border-white/10 p-4 space-y-3">
-        <div className="flex items-center gap-2 text-xs font-semibold text-blue-400">
-          <CalendarIcon size={15} />
-          <span>Developer Availability</span>
-        </div>
-        <p className="text-xs text-gray-300 leading-relaxed">
-          Open to Full-Stack engineering roles, freelance projects, and interactive UI/UX collaborations.
-        </p>
-        <a
-          href="mailto:princeteli240@gmail.com?subject=Schedule%20a%20Call"
-          onClick={() => notifyEmailSent('princeteli240@gmail.com')}
-          className="w-full py-2.5 px-4 rounded-xl bg-blue-600 text-white text-xs font-semibold inline-flex items-center justify-center gap-2"
-        >
-          <Mail size={14} /> Schedule a Call via Email
-        </a>
-      </div>
+    <div className="-mx-2 h-[calc(100dvh-160px)] min-h-[540px]">
+      <CalendarApp compact />
     </div>
   )
 }
