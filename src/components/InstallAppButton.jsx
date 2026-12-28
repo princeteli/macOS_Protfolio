@@ -1,5 +1,5 @@
 import { createPortal } from 'react-dom'
-import { Download, Share, PlusSquare, X, Smartphone } from 'lucide-react'
+import { Download, Share, PlusSquare, X, Smartphone, Monitor } from 'lucide-react'
 import usePWAInstall from '../hooks/usePWAInstall'
 
 export default function InstallAppButton({ variant = 'navbar' }) {
@@ -36,11 +36,13 @@ export default function InstallAppButton({ variant = 'navbar' }) {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0">
-                  <Smartphone size={18} />
+                  {variant === 'navbar' ? <Monitor size={18} /> : <Smartphone size={18} />}
                 </div>
                 <div>
                   <h3 className="text-sm font-bold">Install Prince Portfolio</h3>
-                  <p className="text-[11px] text-slate-500">Add to your home screen</p>
+                  <p className="text-[11px] text-slate-500">
+                    {variant === 'navbar' ? 'Install as a desktop app' : 'Add to your home screen'}
+                  </p>
                 </div>
               </div>
               <button
@@ -75,6 +77,22 @@ export default function InstallAppButton({ variant = 'navbar' }) {
               <div className="space-y-2 text-xs text-slate-700 bg-slate-50 rounded-2xl p-3.5 border border-slate-200/80 leading-relaxed">
                 {canNativePrompt ? (
                   <p>Click below or use your browser&apos;s install icon to add this app.</p>
+                ) : variant === 'navbar' ? (
+                  <>
+                    <p>
+                      Click the <strong>Install</strong> icon (<strong>⊕</strong>) on the right side
+                      of your browser&apos;s address bar to install on PC.
+                    </p>
+                    <p>
+                      Or open the browser menu (<strong>⋮</strong>) →{' '}
+                      <strong>Cast, save, and share</strong> →{' '}
+                      <strong>Install Prince Teli Portfolio…</strong>
+                    </p>
+                    <p className="text-[11px] text-slate-500">
+                      If you see <strong>Open in app</strong> in the address bar, it is already
+                      installed on this PC.
+                    </p>
+                  </>
                 ) : (
                   <>
                     <p>

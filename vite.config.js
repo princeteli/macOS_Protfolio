@@ -13,6 +13,9 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
+      devOptions: {
+        enabled: true,
+      },
       includeAssets: [
         'macbook.png',
         'icons/apple-touch-icon.png',
@@ -22,6 +25,7 @@ export default defineConfig({
         'files/My_Resume.pdf',
       ],
       manifest: {
+        id: '/',
         name: 'Prince Teli Portfolio',
         short_name: 'Prince Portfolio',
         description: 'Interactive macOS, iPadOS & iOS Portfolio of Prince Teli — Full-Stack Web Developer',
@@ -29,6 +33,7 @@ export default defineConfig({
         scope: '/',
         display: 'standalone',
         orientation: 'any',
+        prefer_related_applications: false,
         theme_color: '#0f172a',
         background_color: '#0f172a',
         categories: ['portfolio', 'developer', 'technology'],
