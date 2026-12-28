@@ -22,6 +22,7 @@ import useThemeStore from '#store/theme'
 import CalendarApp from '../windows/CalendarApp'
 import WeatherApp from '../windows/WeatherApp'
 import PostmanApp from '../windows/PostmanApp'
+import FontBookApp from '../windows/FontBookApp'
 
 /* ─────────────────────────── 1. NOTES APP ─────────────────────────── */
 const DEFAULT_NOTES = [
@@ -471,6 +472,12 @@ export default function MobileExtraApps({ appId }) {
       return (
         <div className="-mx-2 h-[calc(100dvh-160px)] min-h-[540px]">
           <PostmanApp compact />
+        </div>
+      )
+    case 'dictionary':
+      return (
+        <div className="-mx-2 h-[calc(100dvh-160px)] min-h-[540px]">
+          <FontBookApp compact />
         </div>
       )
     case 'settings':

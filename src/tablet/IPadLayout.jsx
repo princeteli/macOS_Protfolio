@@ -11,6 +11,7 @@ const CalculatorApp = lazy(() => import('../windows/Calculator'))
 const CalendarApp = lazy(() => import('../windows/CalendarApp'))
 const WeatherApp = lazy(() => import('../windows/WeatherApp'))
 const PostmanApp = lazy(() => import('../windows/PostmanApp'))
+const FontBookApp = lazy(() => import('../windows/FontBookApp'))
 
 const IPAD_APPS = [
   { id: 'finder',     name: 'Projects',   icon: '/images/finder.png' },
@@ -24,6 +25,7 @@ const IPAD_APPS = [
   { id: 'calendar',   name: 'Calendar',   customIcon: true },
   { id: 'weather',    name: 'Weather',    customIcon: true },
   { id: 'postman',    name: 'Postman',    customIcon: true },
+  { id: 'dictionary', name: 'Font Book',  customIcon: true },
 ]
 
 const featuredProjects = locations.work?.children ?? []
@@ -223,6 +225,10 @@ export default function IPadLayout() {
                 ) : activeApp === 'postman' ? (
                   <div className="h-full rounded-2xl overflow-hidden flex flex-col">
                     <PostmanApp compact />
+                  </div>
+                ) : activeApp === 'dictionary' ? (
+                  <div className="h-full rounded-2xl overflow-hidden flex flex-col">
+                    <FontBookApp compact />
                   </div>
                 ) : (
                   <MobileAppContent appId={activeApp} variant="ipad" />
