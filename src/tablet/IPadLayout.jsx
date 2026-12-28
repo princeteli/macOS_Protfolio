@@ -14,6 +14,7 @@ const PostmanApp = lazy(() => import('../windows/PostmanApp'))
 const FontBookApp = lazy(() => import('../windows/FontBookApp'))
 const MapsApp = lazy(() => import('../windows/MapsApp'))
 const MusicApp = lazy(() => import('../windows/MusicApp'))
+const TelegramApp = lazy(() => import('../windows/TelegramApp'))
 
 const IPAD_APPS = [
   { id: 'finder',     name: 'Projects',   icon: '/images/finder.png' },
@@ -30,6 +31,7 @@ const IPAD_APPS = [
   { id: 'dictionary', name: 'Font Book',  customIcon: true },
   { id: 'maps',       name: 'Maps',       customIcon: true },
   { id: 'music',      name: 'Music',      customIcon: true },
+  { id: 'telegram',   name: 'Telegram',   customIcon: true },
 ]
 
 const featuredProjects = locations.work?.children ?? []
@@ -241,6 +243,10 @@ export default function IPadLayout() {
                 ) : activeApp === 'music' ? (
                   <div className="h-full rounded-2xl overflow-hidden flex flex-col">
                     <MusicApp compact />
+                  </div>
+                ) : activeApp === 'telegram' ? (
+                  <div className="h-full rounded-2xl overflow-hidden flex flex-col">
+                    <TelegramApp compact />
                   </div>
                 ) : (
                   <MobileAppContent appId={activeApp} variant="ipad" />

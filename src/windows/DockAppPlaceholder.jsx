@@ -15,6 +15,7 @@ const PostmanApp = lazy(() => import('./PostmanApp'))
 const FontBookApp = lazy(() => import('./FontBookApp'))
 const MapsApp = lazy(() => import('./MapsApp'))
 const MusicApp = lazy(() => import('./MusicApp'))
+const TelegramApp = lazy(() => import('./TelegramApp'))
 
 const createDockAppWindow = (windowKey, defaultName) => {
   const DockAppInner = () => {
@@ -75,6 +76,10 @@ const createDockAppWindow = (windowKey, defaultName) => {
         ) : id === 'music' ? (
           <Suspense fallback={<div className="p-8 text-center text-xs opacity-60">Loading...</div>}>
             <MusicApp fillWindow={fillWindow} />
+          </Suspense>
+        ) : id === 'telegram' ? (
+          <Suspense fallback={<div className="p-8 text-center text-xs opacity-60">Loading...</div>}>
+            <TelegramApp fillWindow={fillWindow} />
           </Suspense>
         ) : (
           <div className="p-8 flex flex-col items-center justify-center text-center gap-4 min-h-65">

@@ -25,6 +25,7 @@ import PostmanApp from '../windows/PostmanApp'
 import FontBookApp from '../windows/FontBookApp'
 import MapsApp from '../windows/MapsApp'
 const MusicApp = lazy(() => import('../windows/MusicApp'))
+const TelegramApp = lazy(() => import('../windows/TelegramApp'))
 
 /* ─────────────────────────── 1. NOTES APP ─────────────────────────── */
 const DEFAULT_NOTES = [
@@ -493,6 +494,14 @@ export default function MobileExtraApps({ appId }) {
         <div className="-mx-2 h-[calc(100dvh-160px)] min-h-135">
           <MapsApp compact />
         </div>
+      )
+    case 'telegram':
+      return (
+        <Suspense fallback={<div className="py-12 text-center text-xs text-gray-400">Loading Telegram...</div>}>
+          <div className="-mx-2 h-[calc(100dvh-160px)] min-h-135">
+            <TelegramApp compact />
+          </div>
+        </Suspense>
       )
     case 'settings':
       return <MobileSettingsApp />
