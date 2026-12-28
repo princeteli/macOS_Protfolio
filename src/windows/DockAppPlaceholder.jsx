@@ -16,6 +16,7 @@ const FontBookApp = lazy(() => import('./FontBookApp'))
 const MapsApp = lazy(() => import('./MapsApp'))
 const MusicApp = lazy(() => import('./MusicApp'))
 const TelegramApp = lazy(() => import('./TelegramApp'))
+const VSCodeApp = lazy(() => import('./VSCodeApp'))
 
 const createDockAppWindow = (windowKey, defaultName) => {
   const DockAppInner = () => {
@@ -80,6 +81,10 @@ const createDockAppWindow = (windowKey, defaultName) => {
         ) : id === 'telegram' ? (
           <Suspense fallback={<div className="p-8 text-center text-xs opacity-60">Loading...</div>}>
             <TelegramApp fillWindow={fillWindow} />
+          </Suspense>
+        ) : id === 'vscode' ? (
+          <Suspense fallback={<div className="p-8 text-center text-xs opacity-60">Loading...</div>}>
+            <VSCodeApp fillWindow={fillWindow} />
           </Suspense>
         ) : (
           <div className="p-8 flex flex-col items-center justify-center text-center gap-4 min-h-65">
