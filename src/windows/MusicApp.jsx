@@ -23,6 +23,7 @@ import {
   X,
 } from 'lucide-react'
 import useThemeStore from '#store/theme'
+import useMusicStore from '#store/music'
 
 const STORAGE_LIKES_KEY = 'prince_macos_music_likes_v1'
 const STORAGE_RECENT_KEY = 'prince_macos_music_recent_v1'
@@ -201,6 +202,23 @@ export default function MusicApp({ compact = false, fillWindow = false }) {
 
   const [eqBars, setEqBars] = useState([22, 35, 18, 42, 28, 48, 30, 24])
   const audioRef = useRef(null)
+  const audioCtxRef = useRef(null)
+  const analyserRef = useRef(null)
+  const sourceRef = useRef(null)
+  const setGlobalPlaying = useMusicStore((s) => s.setIsPlaying)
+  const setGlobalBars = useMusicStore((s) => s.setBars)
+  const resetGlobalBars = useMusicStore((s) => s.resetBars)
+
+  useEffect(() => {
+    setGlobalPlaying(isPlaying)
+  }, [isPlaying, setGlobalPlaying])
+
+  useEffect(() => {
+    return () => {
+      setGlobalPlaying(false)
+      resetGlobalBars()
+    }
+  }, [setGlobalPlaying, resetGlobalBars])
 
   useEffect(() => {
     try {
@@ -218,19 +236,85 @@ export default function MusicApp({ compact = false, fillWindow = false }) {
     }
   }, [recentIds])
 
-  // Animate sidebar visualizer bars only while playing
+  // Real-time Web Audio API frequency analyser synced to current song's vibe
   useEffect(() => {
     if (!isPlaying) {
       setEqBars([18, 18, 18, 18, 18, 18, 18, 18])
+      resetGlobalBars()
       return
     }
-    const id = setInterval(() => {
-      setEqBars(
-        Array.from({ length: 8 }, () => Math.floor(20 + Math.random() * 75))
-      )
-    }, 180)
-    return () => clearInterval(id)
-  }, [isPlaying])
+
+    const audioEl = audioRef.current
+    if (audioEl && !analyserRef.current) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext
+        if (AudioCtx) {
+          const ctx = new AudioCtx()
+          const analyser = ctx.createAnalyser()
+          analyser.fftSize = 256
+          analyser.smoothingTimeConstant = 0.78
+          const source = ctx.createMediaElementSource(audioEl)
+          source.connect(analyser)
+          analyser.connect(ctx.destination)
+          audioCtxRef.current = ctx
+          analyserRef.current = analyser
+          sourceRef.current = source
+        }
+      } catch {
+        // Fallback to procedural animation if Web Audio API is unavailable
+      }
+    }
+
+    if (audioCtxRef.current?.state === 'suspended') {
+      audioCtxRef.current.resume().catch(() => {})
+    }
+
+    let rafId
+    const dataArray = analyserRef.current
+      ? new Uint8Array(analyserRef.current.frequencyBinCount)
+      : null
+
+    const tick = () => {
+      if (analyserRef.current && dataArray) {
+        analyserRef.current.getByteFrequencyData(dataArray)
+        const hasSignal = dataArray.some((v) => v > 2)
+
+        if (hasSignal) {
+          const dockBars = Array.from({ length: 64 }, (_, i) => {
+            const distFromCenter = Math.abs(i - 31.5) / 31.5 // 0 at center, 1 at edges
+            const binIdx = Math.min(dataArray.length - 1, Math.floor(distFromCenter * 44))
+            const val = dataArray[binIdx] / 255
+            return Math.max(8, Math.min(100, Math.round(10 + Math.pow(val, 0.85) * 90)))
+          })
+          setGlobalBars(dockBars)
+
+          const mini = Array.from({ length: 8 }, (_, b) => {
+            const dist = Math.abs(b - 3.5) / 3.5
+            const start = Math.floor(dist * 32)
+            let sum = 0
+            for (let j = 0; j < 6; j++) sum += dataArray[start + j] || 0
+            const avg = sum / (6 * 255)
+            return Math.max(15, Math.min(100, Math.round(15 + avg * 85)))
+          })
+          setEqBars(mini)
+        }
+      } else {
+        const t = Date.now() / 180
+        setGlobalBars(
+          Array.from({ length: 64 }, (_, i) => {
+            const distFromCenter = Math.abs(i - 31.5) / 31.5
+            return Math.round(14 + Math.abs(Math.sin(t - distFromCenter * 5.5)) * 75)
+          })
+        )
+        setEqBars(Array.from({ length: 8 }, () => Math.floor(20 + Math.random() * 75)))
+      }
+
+      rafId = requestAnimationFrame(tick)
+    }
+
+    rafId = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(rafId)
+  }, [isPlaying, resetGlobalBars, setGlobalBars])
 
   // Sync volume & mute to audio element
   useEffect(() => {

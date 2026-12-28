@@ -5,6 +5,7 @@ import React, { useRef, useState } from 'react'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import useWindowStore from '#store/window'
+import useMusicStore from '#store/music'
 import DockCustomIcon from '#components/DockAppIcons'
 import LaunchpadOverlay from '#components/LaunchpadOverlay'
 
@@ -13,6 +14,8 @@ import LaunchpadOverlay from '#components/LaunchpadOverlay'
 const Dock = () => {
   //   open window / clossw indow impoet kiya 
   const { openWindow, closeWindow, windows } = useWindowStore()
+  const isMusicPlaying = useMusicStore((s) => s.isPlaying)
+  const waveBars = useMusicStore((s) => s.bars)
   const [launchpadOpen, setLaunchpadOpen] = useState(false)
 
   const dockRef = useRef(null)
@@ -107,6 +110,22 @@ const Dock = () => {
 
   return (
     <section id='dock'>
+
+      {/* Audio Visualizer Waveform above Dock synced to song frequencies */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none fixed bottom-28 left-1/2 -translate-x-1/2 w-[min(86vw,960px)] h-30 flex items-end justify-between gap-1 px-2 transition-all duration-300 ${
+          isMusicPlaying ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
+        }`}
+      >
+        {waveBars.map((h, i) => (
+          <span
+            key={i}
+            className="flex-1 rounded-full bg-white/30 transition-[height] duration-75"
+            style={{ height: `${h}%` }}
+          />
+        ))}
+      </div>
 
       <div ref={dockRef} className='dock-container'>
 
