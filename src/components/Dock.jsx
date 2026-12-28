@@ -114,7 +114,7 @@ const Dock = () => {
       {/* Audio Visualizer Waveform above Dock synced to song frequencies */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none fixed bottom-28 left-1/2 -translate-x-1/2 w-[min(86vw,960px)] h-30 flex items-end justify-between gap-1 px-2 transition-all duration-300 ${
+        className={`pointer-events-none fixed bottom-22 left-1/2 -translate-x-1/2 w-[min(86vw,960px)] h-30 flex items-end justify-between gap-1 px-2 transition-all duration-300 ${
           isMusicPlaying ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
         }`}
       >

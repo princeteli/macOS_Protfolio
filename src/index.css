@@ -98,7 +98,7 @@ body {
     @apply absolute bottom-4 left-1/2 -translate-x-1/2 z-50 select-none max-sm:hidden;
 
     .dock-container {
-      @apply bg-white/20 backdrop-blur-md justify-center rounded-2xl px-5 pt-3 pb-3 flex items-end gap-3 overflow-visible;
+      @apply bg-white/20 backdrop-blur-md justify-center rounded-2xl px-3.5 py-2 flex items-end gap-2 overflow-visible;
     }
 
     .tooltip {
@@ -106,7 +106,7 @@ body {
     }
 
     .dock-icon {
-      @apply size-11 lg:size-12 xl:size-14 2xl:size-16 shrink-0 cursor-pointer flex items-center justify-center;
+      @apply size-9 lg:size-10 xl:size-11 2xl:size-12 shrink-0 cursor-pointer flex items-center justify-center;
 
       img {
         @apply object-contain object-center;
