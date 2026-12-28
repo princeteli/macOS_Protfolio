@@ -4,6 +4,7 @@ import { navIcons, navLinks } from '#constants'
 import useWindowStore from '#store/window'
 import useLocationStore from '#store/location'
 import InstallAppButton from '#components/InstallAppButton'
+import DynamicIsland from '#components/DynamicIsland'
 
 const NavbarMenus = lazy(() => import('#components/NavbarMenus'))
 
@@ -85,7 +86,7 @@ const Navbar = () => {
 
   return (
     <>
-      <nav>
+      <nav className="relative z-[1200]">
         <div>
           <button
             type="button"
@@ -133,6 +134,8 @@ const Navbar = () => {
           </time>
         </div>
       </nav>
+
+      <DynamicIsland />
 
       {activeMenu && (
         <Suspense fallback={null}>
