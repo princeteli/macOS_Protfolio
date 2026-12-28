@@ -23,6 +23,7 @@ import CalendarApp from '../windows/CalendarApp'
 import WeatherApp from '../windows/WeatherApp'
 import PostmanApp from '../windows/PostmanApp'
 import FontBookApp from '../windows/FontBookApp'
+import MapsApp from '../windows/MapsApp'
 
 /* ─────────────────────────── 1. NOTES APP ─────────────────────────── */
 const DEFAULT_NOTES = [
@@ -478,6 +479,12 @@ export default function MobileExtraApps({ appId }) {
       return (
         <div className="-mx-2 h-[calc(100dvh-160px)] min-h-[540px]">
           <FontBookApp compact />
+        </div>
+      )
+    case 'maps':
+      return (
+        <div className="-mx-2 h-[calc(100dvh-160px)] min-h-[540px]">
+          <MapsApp compact />
         </div>
       )
     case 'settings':
