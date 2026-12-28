@@ -1,11 +1,61 @@
 import dayjs from 'dayjs'
 
-/**
- * Custom macOS-accurate squircle SVG/JSX icons for Dock, Launchpad, and Mobile Home Screen.
- */
+const CUSTOM_ICON_IMAGES = {
+  settings: {
+    src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Settings_%28iOS%29.png/500px-Settings_%28iOS%29.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail',
+    scale: 'scale-[1.12]',
+  },
+  calculator: {
+    src: '/images/icons/calculator.png',
+    scale: 'scale-[1.04]',
+  },
+  notes: {
+    src: '/images/icons/notes.png',
+    scale: 'scale-[1.08]',
+  },
+  phone: {
+    src: '/images/icons/phone.png',
+    scale: 'scale-[1.08]',
+  },
+  tv: {
+    src: '/images/icons/tv.png',
+    scale: 'scale-[1.08]',
+  },
+  postman: {
+    src: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcVOyhLYe-t0CXnzwfiCuVOF8k1ZfskssKfcGygQr1jw&s=10',
+    scale: 'scale-[1.06]',
+  },
+  maps: {
+    src: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZdPJw_jCvIWZQ8ZRlCwkDOT5bGTpJdJb5k-ypLiHblg&s=10',
+    scale: 'scale-[1.16]',
+  },
+  dictionary: {
+    src: '/images/icons/dictionary.png',
+    scale: 'scale-[1.08]',
+  },
+  music: {
+    src: '/images/icons/music.png',
+    scale: 'scale-[1.08]',
+  },
+}
+
 export default function DockCustomIcon({ id }) {
   const dayName = dayjs().format('ddd').toUpperCase()
   const dayNum = dayjs().format('D')
+
+  if (CUSTOM_ICON_IMAGES[id]) {
+    const { src, scale } = CUSTOM_ICON_IMAGES[id]
+    return (
+      <div className='w-full h-full rounded-[22%] overflow-hidden shadow-sm'>
+        <img
+          src={src}
+          alt={id}
+          className={`w-full h-full object-cover ${scale}`}
+          draggable={false}
+        />
+      </div>
+    )
+  }
 
   switch (id) {
     case 'launchpad':
