@@ -524,7 +524,22 @@ body {
   color: var(--win-text);
 }
 
-#dockapp {
+#dockapp,
+#settings,
+#calculator,
+#notes,
+#phone,
+#messages,
+#tv,
+#appstore,
+#calendar,
+#weather,
+#vscode,
+#postman,
+#maps,
+#dictionary,
+#telegram,
+#music {
   @apply w-fit min-w-80 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
 }
 
@@ -536,7 +551,22 @@ body {
 #txtfile,
 #imgfile,
 #about,
-#dockapp {
+#dockapp,
+#settings,
+#calculator,
+#notes,
+#phone,
+#messages,
+#tv,
+#appstore,
+#calendar,
+#weather,
+#vscode,
+#postman,
+#maps,
+#dictionary,
+#telegram,
+#music {
   background-color: var(--win-bg);
   background-image: var(--win-gradient);
   color: var(--win-text);
