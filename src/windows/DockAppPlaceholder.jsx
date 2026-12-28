@@ -13,6 +13,7 @@ const WeatherApp = lazy(() => import('./WeatherApp'))
 const PostmanApp = lazy(() => import('./PostmanApp'))
 const FontBookApp = lazy(() => import('./FontBookApp'))
 const MapsApp = lazy(() => import('./MapsApp'))
+const MusicApp = lazy(() => import('./MusicApp'))
 
 const DockAppPlaceholder = () => {
   const { windows } = useWindowStore()
@@ -66,6 +67,10 @@ const DockAppPlaceholder = () => {
       ) : id === 'maps' ? (
         <Suspense fallback={<div className="p-8 text-center text-xs opacity-60">Loading...</div>}>
           <MapsApp fillWindow={Boolean(windows?.dockapp?.maximized || windows?.dockapp?.width)} />
+        </Suspense>
+      ) : id === 'music' ? (
+        <Suspense fallback={<div className="p-8 text-center text-xs opacity-60">Loading...</div>}>
+          <MusicApp fillWindow={Boolean(windows?.dockapp?.maximized || windows?.dockapp?.width)} />
         </Suspense>
       ) : (
         <div className="p-8 flex flex-col items-center justify-center text-center gap-4 min-h-65">

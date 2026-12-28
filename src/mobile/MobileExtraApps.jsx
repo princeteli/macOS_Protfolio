@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import dayjs from 'dayjs'
 import {
   ChevronLeft,
@@ -24,6 +24,7 @@ import WeatherApp from '../windows/WeatherApp'
 import PostmanApp from '../windows/PostmanApp'
 import FontBookApp from '../windows/FontBookApp'
 import MapsApp from '../windows/MapsApp'
+const MusicApp = lazy(() => import('../windows/MusicApp'))
 
 /* ─────────────────────────── 1. NOTES APP ─────────────────────────── */
 const DEFAULT_NOTES = [
@@ -460,7 +461,13 @@ export default function MobileExtraApps({ appId }) {
     case 'notes':
       return <MobileNotesApp />
     case 'music':
-      return <MobileMusicApp />
+      return (
+        <Suspense fallback={<div className="py-12 text-center text-xs text-gray-400">Loading Music...</div>}>
+          <div className="-mx-2 h-[calc(100dvh-160px)] min-h-[540px]">
+            <MusicApp compact />
+          </div>
+        </Suspense>
+      )
     case 'calendar':
       return <MobileCalendarApp />
     case 'weather':
