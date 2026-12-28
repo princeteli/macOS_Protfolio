@@ -27,6 +27,7 @@ import MapsApp from '../windows/MapsApp'
 const MusicApp = lazy(() => import('../windows/MusicApp'))
 const TelegramApp = lazy(() => import('../windows/TelegramApp'))
 const VSCodeApp = lazy(() => import('../windows/VSCodeApp'))
+const AppStoreApp = lazy(() => import('../windows/AppStoreApp'))
 
 /* ─────────────────────────── 1. NOTES APP ─────────────────────────── */
 const DEFAULT_NOTES = [
@@ -509,6 +510,14 @@ export default function MobileExtraApps({ appId }) {
         <Suspense fallback={<div className="py-12 text-center text-xs text-gray-400">Loading VS Code...</div>}>
           <div className="-mx-2 h-[calc(100dvh-160px)] min-h-135">
             <VSCodeApp compact />
+          </div>
+        </Suspense>
+      )
+    case 'appstore':
+      return (
+        <Suspense fallback={<div className="py-12 text-center text-xs text-gray-400">Loading App Store...</div>}>
+          <div className="-mx-2 h-[calc(100dvh-160px)] min-h-135">
+            <AppStoreApp compact />
           </div>
         </Suspense>
       )
