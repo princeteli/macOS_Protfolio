@@ -321,10 +321,10 @@ export default function CalendarApp({ compact = false, fillWindow = false }) {
     <div
       className={`relative flex flex-col select-none transition-colors overflow-hidden ${
         compact
-          ? 'w-full h-full min-h-[540px] rounded-2xl'
+          ? 'w-full h-full min-h-135 rounded-2xl'
           : fillWindow
           ? 'w-full flex-1 min-h-0'
-          : 'w-[920px] max-w-[94vw] h-[580px] max-h-[80vh]'
+          : 'w-230 max-w-[94vw] h-145 max-h-[80vh]'
       } ${isDark ? 'bg-[#1c1e26] text-gray-100' : 'bg-white text-slate-900'}`}
     >
       {/* ── Top Calendar Toolbar ── */}
@@ -368,7 +368,7 @@ export default function CalendarApp({ compact = false, fillWindow = false }) {
           >
             <ChevronLeft size={20} />
           </button>
-          <h2 className="text-lg sm:text-2xl font-bold tracking-tight min-w-[150px] sm:min-w-[190px] text-center">
+          <h2 className="text-lg sm:text-2xl font-bold tracking-tight min-w-37.5 sm:min-w-47.5 text-center">
             {currentMonth.format('MMMM YYYY')}
           </h2>
           <button
@@ -588,11 +588,11 @@ export default function CalendarApp({ compact = false, fillWindow = false }) {
                 <div
                   key={cell.dateStr}
                   onClick={() => openNewEventModal(cell.dateStr)}
-                  className={`group relative border-b border-r p-1.5 sm:p-2 flex flex-col gap-1 min-h-[76px] sm:min-h-[84px] transition cursor-pointer ${
+                  className={`group relative border-b border-r p-1.5 sm:p-2 flex flex-col gap-1 min-h-19 sm:min-h-21 transition cursor-pointer ${
                     isDark
                       ? `border-white/10 ${
                           cell.isCurrentMonth
-                            ? 'bg-[#1c1e26] hover:bg-white/[0.04]'
+                            ? 'bg-[#1c1e26] hover:bg-white/4'
                             : 'bg-[#161820]/70 text-gray-500'
                         }`
                       : `border-slate-200 ${
