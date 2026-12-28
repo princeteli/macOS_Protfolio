@@ -13,12 +13,50 @@ const ICON_MENU_MAP = {
   4: 'control-center',
 }
 
+const APP_DISPLAY_NAMES = {
+  finder: 'Finder',
+  contact: 'Contacts',
+  resume: 'Resume',
+  about: 'About Me',
+  safari: 'Safari',
+  photos: 'Photos',
+  terminal: 'Terminal',
+  txtfile: 'TextEdit',
+  imgfile: 'Preview',
+  trash: 'Trash',
+  settings: 'Settings',
+  calculator: 'Calculator',
+  notes: 'Notes',
+  phone: 'FaceCall',
+  messages: 'Messages',
+  tv: 'Apple TV',
+  appstore: 'App Store',
+  calendar: 'Calendar',
+  weather: 'Weather',
+  vscode: 'VS Code',
+  postman: 'Postman',
+  maps: 'Maps',
+  dictionary: 'Font Book',
+  telegram: 'Telegram',
+  music: 'Music',
+}
+
 const Navbar = () => {
-  const { openWindow } = useWindowStore()
+  const { windows, openWindow } = useWindowStore()
   const { setActiveLocation } = useLocationStore()
   const [activeMenu, setActiveMenu] = useState(null)
   const [anchorRect, setAnchorRect] = useState(null)
   const [now, setNow] = useState(() => dayjs())
+
+  const activeWindowEntry = Object.entries(windows)
+    .filter(([, win]) => win?.isOpen && !win?.minimized)
+    .sort((a, b) => (b[1].zIndex ?? 0) - (a[1].zIndex ?? 0))[0]
+
+  const activeAppTitle = activeWindowEntry
+    ? APP_DISPLAY_NAMES[activeWindowEntry[0]] ||
+      activeWindowEntry[1]?.data?.name ||
+      'Prince PortFolio'
+    : 'Prince PortFolio'
 
   useEffect(() => {
     const id = setInterval(() => setNow(dayjs()), 15000)
@@ -55,7 +93,7 @@ const Navbar = () => {
             className="flex items-center gap-2 cursor-pointer hover:opacity-80 transition"
           >
             <img src="/images/logo.svg" alt="Apple Menu" />
-            <p className="font-bold">Prince PortFolio</p>
+            <p className="font-bold">{activeAppTitle}</p>
           </button>
 
           <ul>
