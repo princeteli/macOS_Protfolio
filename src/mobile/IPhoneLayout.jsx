@@ -15,7 +15,7 @@ const MobileAppContent = lazy(() => import('#components/MobileAppContent'))
 const MobileExtraApps = lazy(() => import('./MobileExtraApps'))
 const CalculatorApp = lazy(() => import('../windows/Calculator'))
 
-const EXTRA_APP_IDS = new Set(['notes', 'music', 'calendar', 'weather', 'settings', 'calculator'])
+const EXTRA_APP_IDS = new Set(['notes', 'music', 'calendar', 'weather', 'postman', 'settings', 'calculator'])
 
 const IPHONE_APPS = [
   { id: 'finder',     name: 'Projects',   icon: '/images/finder.png' },
@@ -28,6 +28,7 @@ const IPHONE_APPS = [
   { id: 'notes',      name: 'Notes',      CustomIcon: IosNotesIcon },
   { id: 'calendar',   name: 'Calendar',   CustomIcon: IosCalendarIcon },
   { id: 'weather',    name: 'Weather',    CustomIcon: () => <DockCustomIcon id="weather" /> },
+  { id: 'postman',    name: 'Postman',    CustomIcon: () => <DockCustomIcon id="postman" /> },
   { id: 'music',      name: 'Music',      CustomIcon: IosMusicIcon },
   { id: 'settings',   name: 'Settings',   CustomIcon: IosSettingsIcon },
   { id: 'calculator', name: 'Calculator', CustomIcon: () => <DockCustomIcon id="calculator" /> },

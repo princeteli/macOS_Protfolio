@@ -21,6 +21,7 @@ import { notifyEmailSent } from '#components/ToastNotification'
 import useThemeStore from '#store/theme'
 import CalendarApp from '../windows/CalendarApp'
 import WeatherApp from '../windows/WeatherApp'
+import PostmanApp from '../windows/PostmanApp'
 
 /* ─────────────────────────── 1. NOTES APP ─────────────────────────── */
 const DEFAULT_NOTES = [
@@ -464,6 +465,12 @@ export default function MobileExtraApps({ appId }) {
       return (
         <div className="-mx-2 h-[calc(100dvh-160px)] min-h-[540px]">
           <WeatherApp compact />
+        </div>
+      )
+    case 'postman':
+      return (
+        <div className="-mx-2 h-[calc(100dvh-160px)] min-h-[540px]">
+          <PostmanApp compact />
         </div>
       )
     case 'settings':
