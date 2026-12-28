@@ -1004,7 +1004,7 @@ export default function PostmanApp({ compact = false, fillWindow = false }) {
                 </div>
               ) : (
                 <pre
-                  className={`whitespace-pre-wrap break-words leading-relaxed ${
+                  className={`whitespace-pre-wrap wrap-break-word leading-relaxed ${
                     statusOk
                       ? isDark
                         ? 'text-emerald-300'

@@ -279,7 +279,7 @@ function MobileMusicApp() {
     <div className="space-y-5">
       {/* Album + Title */}
       <div className="flex items-center gap-3.5">
-        <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-rose-500 via-fuchsia-600 to-indigo-600 flex items-center justify-center shadow-lg text-lg font-black">
+        <div className="w-14 h-14 rounded-2xl bg-linear-to-br from-rose-500 via-fuchsia-600 to-indigo-600 flex items-center justify-center shadow-lg text-lg font-black">
           ♪
         </div>
         <div className="min-w-0">
@@ -289,7 +289,7 @@ function MobileMusicApp() {
       </div>
 
       {/* Synced Lyrics Card */}
-      <div className="rounded-3xl bg-gradient-to-b from-indigo-950/80 to-slate-900/90 border border-white/10 p-4 space-y-2.5 max-h-60 overflow-y-auto">
+      <div className="rounded-3xl bg-linear-to-b from-indigo-950/80 to-slate-900/90 border border-white/10 p-4 space-y-2.5 max-h-60 overflow-y-auto">
         {track.lyrics.map((line, i) => (
           <p
             key={i}
@@ -360,7 +360,7 @@ function MobileMusicApp() {
 /* ─────────────────────────── 3. CALENDAR APP ─────────────────────────── */
 function MobileCalendarApp() {
   return (
-    <div className="-mx-2 h-[calc(100dvh-160px)] min-h-[540px]">
+    <div className="-mx-2 h-[calc(100dvh-160px)] min-h-135">
       <CalendarApp compact />
     </div>
   )
@@ -463,7 +463,7 @@ export default function MobileExtraApps({ appId }) {
     case 'music':
       return (
         <Suspense fallback={<div className="py-12 text-center text-xs text-gray-400">Loading Music...</div>}>
-          <div className="-mx-2 h-[calc(100dvh-160px)] min-h-[540px]">
+          <div className="-mx-2 h-[calc(100dvh-160px)] min-h-135">
             <MusicApp compact />
           </div>
         </Suspense>
@@ -472,25 +472,25 @@ export default function MobileExtraApps({ appId }) {
       return <MobileCalendarApp />
     case 'weather':
       return (
-        <div className="-mx-2 h-[calc(100dvh-160px)] min-h-[540px]">
+        <div className="-mx-2 h-[calc(100dvh-160px)] min-h-135">
           <WeatherApp compact />
         </div>
       )
     case 'postman':
       return (
-        <div className="-mx-2 h-[calc(100dvh-160px)] min-h-[540px]">
+        <div className="-mx-2 h-[calc(100dvh-160px)] min-h-135">
           <PostmanApp compact />
         </div>
       )
     case 'dictionary':
       return (
-        <div className="-mx-2 h-[calc(100dvh-160px)] min-h-[540px]">
+        <div className="-mx-2 h-[calc(100dvh-160px)] min-h-135">
           <FontBookApp compact />
         </div>
       )
     case 'maps':
       return (
-        <div className="-mx-2 h-[calc(100dvh-160px)] min-h-[540px]">
+        <div className="-mx-2 h-[calc(100dvh-160px)] min-h-135">
           <MapsApp compact />
         </div>
       )
