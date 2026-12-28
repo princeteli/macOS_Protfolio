@@ -7,7 +7,7 @@ const CUSTOM_ICON_IMAGES = {
   },
   calculator: {
     src: '/images/icons/calculator.png',
-    scale: 'scale-[1.04]',
+    scale: 'scale-[1.08]',
   },
   notes: {
     src: '/images/icons/notes.png',
@@ -21,9 +21,17 @@ const CUSTOM_ICON_IMAGES = {
     src: '/images/icons/tv.png',
     scale: 'scale-[1.08]',
   },
+  appstore: {
+    src: '/images/icons/appstore.png',
+    scale: 'scale-[1.08]',
+  },
+  vscode: {
+    src: '/images/icons/vscode.png',
+    scale: 'scale-[1.08]',
+  },
   postman: {
-    src: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcVOyhLYe-t0CXnzwfiCuVOF8k1ZfskssKfcGygQr1jw&s=10',
-    scale: 'scale-[1.06]',
+    src: '/images/icons/postman.png',
+    scale: 'scale-[1.08]',
   },
   maps: {
     src: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZdPJw_jCvIWZQ8ZRlCwkDOT5bGTpJdJb5k-ypLiHblg&s=10',
