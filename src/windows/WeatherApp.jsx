@@ -404,10 +404,10 @@ export default function WeatherApp({ compact = false, fillWindow = false }) {
     <div
       className={`relative flex select-none overflow-hidden transition-colors ${
         compact
-          ? 'w-full h-full min-h-[540px] rounded-2xl'
+          ? 'w-full h-full min-h-135 rounded-2xl'
           : fillWindow
           ? 'w-full flex-1 min-h-0'
-          : 'w-[940px] max-w-[94vw] h-[590px] max-h-[82vh]'
+          : 'w-235 max-w-[94vw] h-147.5 max-h-[82vh]'
       } ${isDark ? 'bg-[#161820] text-gray-100' : 'bg-[#f1f4f8] text-slate-900'}`}
     >
       {/* Mobile Sidebar Backdrop */}
@@ -574,7 +574,7 @@ export default function WeatherApp({ compact = false, fillWindow = false }) {
       </aside>
 
       {/* ── Right Weather Detail Panel ── */}
-      <div className={`relative flex-1 min-w-0 overflow-y-auto bg-gradient-to-b ${skyGradient} text-white`}>
+      <div className={`relative flex-1 min-w-0 overflow-y-auto bg-linear-to-b ${skyGradient} text-white`}>
         {/* Subtle atmospheric overlay */}
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.18),transparent_55%)]" />
 
@@ -659,7 +659,7 @@ export default function WeatherApp({ compact = false, fillWindow = false }) {
             </p>
             <div className="flex items-center gap-5 overflow-x-auto pb-1">
               {hourlyItems.map((h, idx) => (
-                <div key={idx} className="flex flex-col items-center gap-2 shrink-0 min-w-[50px]">
+                <div key={idx} className="flex flex-col items-center gap-2 shrink-0 min-w-12.5">
                   <span className="text-xs sm:text-sm font-semibold">{h.label}</span>
                   <WeatherIcon icon={h.icon} size={22} />
                   <div className="text-center">
@@ -691,9 +691,9 @@ export default function WeatherApp({ compact = false, fillWindow = false }) {
                       <div>{unitMode === 'F' ? `${toF(d.minC)}°F` : `${d.minC}°C`}</div>
                       {unitMode === 'Both' && <div className="text-[11px] opacity-75">{toF(d.minC)}°F</div>}
                     </div>
-                    <div className="flex-1 h-1.5 rounded-full bg-white/15 relative overflow-hidden min-w-[60px]">
+                    <div className="flex-1 h-1.5 rounded-full bg-white/15 relative overflow-hidden min-w-15">
                       <div
-                        className="absolute inset-y-0 rounded-full bg-gradient-to-r from-sky-300 via-amber-300 to-orange-400"
+                        className="absolute inset-y-0 rounded-full bg-linear-to-r from-sky-300 via-amber-300 to-orange-400"
                         style={{ left: `${d.leftPct}%`, width: `${d.widthPct}%` }}
                       />
                     </div>
@@ -715,7 +715,7 @@ export default function WeatherApp({ compact = false, fillWindow = false }) {
                   <div className="text-3xl sm:text-4xl font-semibold">{uvValue}</div>
                   <div className="text-base font-medium mt-0.5">{getUvLabel(uvValue)}</div>
                 </div>
-                <div className="h-2 rounded-full bg-gradient-to-r from-emerald-400 via-amber-400 to-purple-500 relative">
+                <div className="h-2 rounded-full bg-linear-to-r from-emerald-400 via-amber-400 to-purple-500 relative">
                   <span
                     className="absolute top-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-white shadow border border-slate-300"
                     style={{ left: `calc(${Math.min(100, (uvValue / 11) * 100)}% - 7px)` }}
@@ -779,7 +779,7 @@ export default function WeatherApp({ compact = false, fillWindow = false }) {
                   <div className="text-3xl sm:text-4xl font-semibold">{aqiVal}</div>
                   <div className="text-base font-medium mt-0.5">{getAqiLabel(aqiVal)}</div>
                 </div>
-                <div className="h-2 rounded-full bg-gradient-to-r from-emerald-400 via-yellow-400 to-red-500 relative">
+                <div className="h-2 rounded-full bg-linear-to-r from-emerald-400 via-yellow-400 to-red-500 relative">
                   <span
                     className="absolute top-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-white shadow border border-slate-300"
                     style={{ left: `calc(${Math.min(100, (aqiVal / 200) * 100)}% - 7px)` }}
