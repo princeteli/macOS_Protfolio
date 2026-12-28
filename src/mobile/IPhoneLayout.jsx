@@ -15,7 +15,7 @@ const MobileAppContent = lazy(() => import('#components/MobileAppContent'))
 const MobileExtraApps = lazy(() => import('./MobileExtraApps'))
 const CalculatorApp = lazy(() => import('../windows/Calculator'))
 
-const EXTRA_APP_IDS = new Set(['notes', 'music', 'calendar', 'weather', 'postman', 'dictionary', 'maps', 'telegram', 'vscode', 'appstore', 'settings', 'calculator'])
+const EXTRA_APP_IDS = new Set(['notes', 'music', 'calendar', 'weather', 'postman', 'dictionary', 'maps', 'telegram', 'vscode', 'appstore', 'tv', 'settings', 'calculator'])
 
 const IPHONE_APPS = [
   { id: 'finder',     name: 'Projects',   icon: '/images/finder.png' },
@@ -34,6 +34,7 @@ const IPHONE_APPS = [
   { id: 'telegram',   name: 'Telegram',   CustomIcon: () => <DockCustomIcon id="telegram" /> },
   { id: 'vscode',     name: 'VS Code',    CustomIcon: () => <DockCustomIcon id="vscode" /> },
   { id: 'appstore',   name: 'App Store',  CustomIcon: () => <DockCustomIcon id="appstore" /> },
+  { id: 'tv',         name: 'Apple TV',   CustomIcon: () => <DockCustomIcon id="tv" /> },
   { id: 'music',      name: 'Music',      CustomIcon: IosMusicIcon },
   { id: 'settings',   name: 'Settings',   CustomIcon: IosSettingsIcon },
   { id: 'calculator', name: 'Calculator', CustomIcon: () => <DockCustomIcon id="calculator" /> },

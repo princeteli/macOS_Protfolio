@@ -28,6 +28,7 @@ const MusicApp = lazy(() => import('../windows/MusicApp'))
 const TelegramApp = lazy(() => import('../windows/TelegramApp'))
 const VSCodeApp = lazy(() => import('../windows/VSCodeApp'))
 const AppStoreApp = lazy(() => import('../windows/AppStoreApp'))
+const AppleTVApp = lazy(() => import('../windows/AppleTVApp'))
 
 /* ─────────────────────────── 1. NOTES APP ─────────────────────────── */
 const DEFAULT_NOTES = [
@@ -518,6 +519,14 @@ export default function MobileExtraApps({ appId }) {
         <Suspense fallback={<div className="py-12 text-center text-xs text-gray-400">Loading App Store...</div>}>
           <div className="-mx-2 h-[calc(100dvh-160px)] min-h-135">
             <AppStoreApp compact />
+          </div>
+        </Suspense>
+      )
+    case 'tv':
+      return (
+        <Suspense fallback={<div className="py-12 text-center text-xs text-gray-400">Loading Apple TV...</div>}>
+          <div className="-mx-2 h-[calc(100dvh-160px)] min-h-135">
+            <AppleTVApp compact />
           </div>
         </Suspense>
       )

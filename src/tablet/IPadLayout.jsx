@@ -17,6 +17,7 @@ const MusicApp = lazy(() => import('../windows/MusicApp'))
 const TelegramApp = lazy(() => import('../windows/TelegramApp'))
 const VSCodeApp = lazy(() => import('../windows/VSCodeApp'))
 const AppStoreApp = lazy(() => import('../windows/AppStoreApp'))
+const AppleTVApp = lazy(() => import('../windows/AppleTVApp'))
 
 const IPAD_APPS = [
   { id: 'finder',     name: 'Projects',   icon: '/images/finder.png' },
@@ -36,6 +37,7 @@ const IPAD_APPS = [
   { id: 'telegram',   name: 'Telegram',   customIcon: true },
   { id: 'vscode',     name: 'VS Code',    customIcon: true },
   { id: 'appstore',   name: 'App Store',  customIcon: true },
+  { id: 'tv',         name: 'Apple TV',   customIcon: true },
 ]
 
 const featuredProjects = locations.work?.children ?? []
@@ -259,6 +261,10 @@ export default function IPadLayout() {
                 ) : activeApp === 'appstore' ? (
                   <div className="h-full rounded-2xl overflow-hidden flex flex-col">
                     <AppStoreApp compact />
+                  </div>
+                ) : activeApp === 'tv' ? (
+                  <div className="h-full rounded-2xl overflow-hidden flex flex-col">
+                    <AppleTVApp compact />
                   </div>
                 ) : (
                   <MobileAppContent appId={activeApp} variant="ipad" />

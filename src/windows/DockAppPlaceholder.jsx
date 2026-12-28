@@ -18,6 +18,7 @@ const MusicApp = lazy(() => import('./MusicApp'))
 const TelegramApp = lazy(() => import('./TelegramApp'))
 const VSCodeApp = lazy(() => import('./VSCodeApp'))
 const AppStoreApp = lazy(() => import('./AppStoreApp'))
+const AppleTVApp = lazy(() => import('./AppleTVApp'))
 
 const createDockAppWindow = (windowKey, defaultName) => {
   const DockAppInner = () => {
@@ -90,6 +91,10 @@ const createDockAppWindow = (windowKey, defaultName) => {
         ) : id === 'appstore' ? (
           <Suspense fallback={<div className="p-8 text-center text-xs opacity-60">Loading...</div>}>
             <AppStoreApp fillWindow={fillWindow} />
+          </Suspense>
+        ) : id === 'tv' ? (
+          <Suspense fallback={<div className="p-8 text-center text-xs opacity-60">Loading...</div>}>
+            <AppleTVApp fillWindow={fillWindow} />
           </Suspense>
         ) : (
           <div className="p-8 flex flex-col items-center justify-center text-center gap-4 min-h-65">
