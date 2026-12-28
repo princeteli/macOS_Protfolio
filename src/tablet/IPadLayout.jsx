@@ -19,27 +19,35 @@ const VSCodeApp = lazy(() => import('../windows/VSCodeApp'))
 const AppStoreApp = lazy(() => import('../windows/AppStoreApp'))
 const AppleTVApp = lazy(() => import('../windows/AppleTVApp'))
 const SettingsApp = lazy(() => import('../windows/SettingsApp'))
+const NotesApp = lazy(() => import('../windows/NotesApp'))
+const PhoneApp = lazy(() => import('../windows/PhoneApp'))
+const MessagesApp = lazy(() => import('../windows/MessagesApp'))
+const SafariApp = lazy(() => import('../windows/Safari'))
 
 const IPAD_APPS = [
   { id: 'finder',     name: 'Projects',   icon: '/images/finder.png' },
+  { id: 'safari',     name: 'Articles',   icon: '/images/safari.png' },
   { id: 'terminal',   name: 'Skills',     icon: '/images/terminal.png' },
   { id: 'about',      name: 'About Me',   icon: '/images/safari.png' },
   { id: 'resume',     name: 'Resume',     icon: '/images/pdf.png' },
   { id: 'photos',     name: 'Gallery',    icon: '/images/photos.png' },
   { id: 'contact',    name: 'Contact',    icon: '/images/contact.png' },
   { id: 'trash',      name: 'Archive',    icon: '/images/trash.png' },
+  { id: 'settings',   name: 'Settings',   customIcon: true },
   { id: 'calculator', name: 'Calculator', customIcon: true },
+  { id: 'notes',      name: 'Notes',      customIcon: true },
+  { id: 'phone',      name: 'FaceCall',   customIcon: true },
+  { id: 'messages',   name: 'Messages',   customIcon: true },
+  { id: 'tv',         name: 'Apple TV',   customIcon: true },
+  { id: 'appstore',   name: 'App Store',  customIcon: true },
   { id: 'calendar',   name: 'Calendar',   customIcon: true },
   { id: 'weather',    name: 'Weather',    customIcon: true },
-  { id: 'postman',    name: 'Postman',    customIcon: true },
-  { id: 'dictionary', name: 'Font Book',  customIcon: true },
-  { id: 'maps',       name: 'Maps',       customIcon: true },
-  { id: 'music',      name: 'Music',      customIcon: true },
-  { id: 'telegram',   name: 'Telegram',   customIcon: true },
   { id: 'vscode',     name: 'VS Code',    customIcon: true },
-  { id: 'appstore',   name: 'App Store',  customIcon: true },
-  { id: 'tv',         name: 'Apple TV',   customIcon: true },
-  { id: 'settings',   name: 'Settings',   customIcon: true },
+  { id: 'postman',    name: 'Postman',    customIcon: true },
+  { id: 'maps',       name: 'Maps',       customIcon: true },
+  { id: 'dictionary', name: 'Font Book',  customIcon: true },
+  { id: 'telegram',   name: 'Telegram',   customIcon: true },
+  { id: 'music',      name: 'Music',      customIcon: true },
 ]
 
 const featuredProjects = locations.work?.children ?? []
@@ -155,7 +163,7 @@ export default function IPadLayout() {
               onClick={() => setActiveApp(app.id)}
               className="flex flex-col items-center gap-2 group active:scale-95 transition"
             >
-              <div className="w-18 h-18 rounded-[22px] bg-white/20 backdrop-blur-xl border border-white/25 p-2.5 shadow-xl group-hover:scale-105 transition flex items-center justify-center">
+              <div className={`w-18 h-18 rounded-[22px] bg-white/20 backdrop-blur-xl border border-white/25 ${app.customIcon ? 'p-1.5' : 'p-2.5'} shadow-xl group-hover:scale-105 transition flex items-center justify-center`}>
                 {app.customIcon ? (
                   <DockCustomIcon id={app.id} />
                 ) : (
@@ -271,6 +279,22 @@ export default function IPadLayout() {
                 ) : activeApp === 'settings' ? (
                   <div className="h-full rounded-2xl overflow-hidden flex flex-col">
                     <SettingsApp compact />
+                  </div>
+                ) : activeApp === 'notes' ? (
+                  <div className="h-full rounded-2xl overflow-hidden flex flex-col">
+                    <NotesApp compact />
+                  </div>
+                ) : activeApp === 'phone' ? (
+                  <div className="h-full rounded-2xl overflow-hidden flex flex-col">
+                    <PhoneApp compact />
+                  </div>
+                ) : activeApp === 'messages' ? (
+                  <div className="h-full rounded-2xl overflow-hidden flex flex-col">
+                    <MessagesApp compact />
+                  </div>
+                ) : activeApp === 'safari' ? (
+                  <div className="h-full rounded-2xl overflow-y-auto flex flex-col">
+                    <SafariApp />
                   </div>
                 ) : (
                   <MobileAppContent appId={activeApp} variant="ipad" />

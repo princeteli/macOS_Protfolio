@@ -2,12 +2,6 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import dayjs from 'dayjs'
 import { Wifi, Battery, Signal, ChevronLeft, X } from 'lucide-react'
 import InstallAppButton from '#components/InstallAppButton'
-import {
-  IosNotesIcon,
-  IosCalendarIcon,
-  IosMusicIcon,
-  IosSettingsIcon,
-} from './IosAppIcons'
 
 import DockCustomIcon from '#components/DockAppIcons'
 
@@ -15,29 +9,49 @@ const MobileAppContent = lazy(() => import('#components/MobileAppContent'))
 const MobileExtraApps = lazy(() => import('./MobileExtraApps'))
 const CalculatorApp = lazy(() => import('../windows/Calculator'))
 
-const EXTRA_APP_IDS = new Set(['notes', 'music', 'calendar', 'weather', 'postman', 'dictionary', 'maps', 'telegram', 'vscode', 'appstore', 'tv', 'settings', 'calculator'])
+const EXTRA_APP_IDS = new Set([
+  'safari',
+  'notes',
+  'phone',
+  'messages',
+  'music',
+  'calendar',
+  'weather',
+  'postman',
+  'dictionary',
+  'maps',
+  'telegram',
+  'vscode',
+  'appstore',
+  'tv',
+  'settings',
+  'calculator',
+])
 
 const IPHONE_APPS = [
   { id: 'finder',     name: 'Projects',   icon: '/images/finder.png' },
+  { id: 'safari',     name: 'Articles',   icon: '/images/safari.png' },
   { id: 'terminal',   name: 'Skills',     icon: '/images/terminal.png' },
   { id: 'about',      name: 'About Me',   icon: '/images/safari.png' },
   { id: 'resume',     name: 'Resume',     icon: '/images/pdf.png' },
   { id: 'photos',     name: 'Gallery',    icon: '/images/photos.png' },
   { id: 'contact',    name: 'Contact',    icon: '/images/contact.png' },
   { id: 'trash',      name: 'Archive',    icon: '/images/trash.png' },
-  { id: 'notes',      name: 'Notes',      CustomIcon: IosNotesIcon },
-  { id: 'calendar',   name: 'Calendar',   CustomIcon: IosCalendarIcon },
-  { id: 'weather',    name: 'Weather',    CustomIcon: () => <DockCustomIcon id="weather" /> },
-  { id: 'postman',    name: 'Postman',    CustomIcon: () => <DockCustomIcon id="postman" /> },
-  { id: 'dictionary', name: 'Font Book',  CustomIcon: () => <DockCustomIcon id="dictionary" /> },
-  { id: 'maps',       name: 'Maps',       CustomIcon: () => <DockCustomIcon id="maps" /> },
-  { id: 'telegram',   name: 'Telegram',   CustomIcon: () => <DockCustomIcon id="telegram" /> },
-  { id: 'vscode',     name: 'VS Code',    CustomIcon: () => <DockCustomIcon id="vscode" /> },
-  { id: 'appstore',   name: 'App Store',  CustomIcon: () => <DockCustomIcon id="appstore" /> },
-  { id: 'tv',         name: 'Apple TV',   CustomIcon: () => <DockCustomIcon id="tv" /> },
-  { id: 'music',      name: 'Music',      CustomIcon: IosMusicIcon },
-  { id: 'settings',   name: 'Settings',   CustomIcon: IosSettingsIcon },
+  { id: 'settings',   name: 'Settings',   CustomIcon: () => <DockCustomIcon id="settings" /> },
   { id: 'calculator', name: 'Calculator', CustomIcon: () => <DockCustomIcon id="calculator" /> },
+  { id: 'notes',      name: 'Notes',      CustomIcon: () => <DockCustomIcon id="notes" /> },
+  { id: 'phone',      name: 'FaceCall',   CustomIcon: () => <DockCustomIcon id="phone" /> },
+  { id: 'messages',   name: 'Messages',   CustomIcon: () => <DockCustomIcon id="messages" /> },
+  { id: 'tv',         name: 'Apple TV',   CustomIcon: () => <DockCustomIcon id="tv" /> },
+  { id: 'appstore',   name: 'App Store',  CustomIcon: () => <DockCustomIcon id="appstore" /> },
+  { id: 'calendar',   name: 'Calendar',   CustomIcon: () => <DockCustomIcon id="calendar" /> },
+  { id: 'weather',    name: 'Weather',    CustomIcon: () => <DockCustomIcon id="weather" /> },
+  { id: 'vscode',     name: 'VS Code',    CustomIcon: () => <DockCustomIcon id="vscode" /> },
+  { id: 'postman',    name: 'Postman',    CustomIcon: () => <DockCustomIcon id="postman" /> },
+  { id: 'maps',       name: 'Maps',       CustomIcon: () => <DockCustomIcon id="maps" /> },
+  { id: 'dictionary', name: 'Font Book',  CustomIcon: () => <DockCustomIcon id="dictionary" /> },
+  { id: 'telegram',   name: 'Telegram',   CustomIcon: () => <DockCustomIcon id="telegram" /> },
+  { id: 'music',      name: 'Music',      CustomIcon: () => <DockCustomIcon id="music" /> },
 ]
 
 const DOCK_APPS = [

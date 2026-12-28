@@ -29,6 +29,9 @@ const TelegramApp = lazy(() => import('../windows/TelegramApp'))
 const VSCodeApp = lazy(() => import('../windows/VSCodeApp'))
 const AppStoreApp = lazy(() => import('../windows/AppStoreApp'))
 const AppleTVApp = lazy(() => import('../windows/AppleTVApp'))
+const PhoneApp = lazy(() => import('../windows/PhoneApp'))
+const MessagesApp = lazy(() => import('../windows/MessagesApp'))
+const SafariApp = lazy(() => import('../windows/Safari'))
 
 /* ─────────────────────────── 1. NOTES APP ─────────────────────────── */
 const DEFAULT_NOTES = [
@@ -527,6 +530,30 @@ export default function MobileExtraApps({ appId }) {
         <Suspense fallback={<div className="py-12 text-center text-xs text-gray-400">Loading Apple TV...</div>}>
           <div className="-mx-2 h-[calc(100dvh-160px)] min-h-135">
             <AppleTVApp compact />
+          </div>
+        </Suspense>
+      )
+    case 'phone':
+      return (
+        <Suspense fallback={<div className="py-12 text-center text-xs text-gray-400">Loading FaceCall...</div>}>
+          <div className="-mx-2 h-[calc(100dvh-160px)] min-h-135">
+            <PhoneApp compact />
+          </div>
+        </Suspense>
+      )
+    case 'messages':
+      return (
+        <Suspense fallback={<div className="py-12 text-center text-xs text-gray-400">Loading Messages...</div>}>
+          <div className="-mx-2 h-[calc(100dvh-160px)] min-h-135">
+            <MessagesApp compact />
+          </div>
+        </Suspense>
+      )
+    case 'safari':
+      return (
+        <Suspense fallback={<div className="py-12 text-center text-xs text-gray-400">Loading Articles...</div>}>
+          <div className="-mx-2 h-[calc(100dvh-160px)] min-h-135 bg-white text-gray-900 rounded-2xl overflow-y-auto">
+            <SafariApp />
           </div>
         </Suspense>
       )
