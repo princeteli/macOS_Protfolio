@@ -101,8 +101,8 @@ const Navbar = () => {
               <li
                 key={id}
                 onClick={(e) => toggleMenu(type, e)}
-                className={`cursor-pointer px-2 py-0.5 rounded-md transition ${
-                  activeMenu === type ? 'bg-black/15 text-black' : 'hover:text-white'
+                className={`cursor-pointer text-sm font-bold px-2 py-0.5 rounded-md transition ${
+                  activeMenu === type ? 'bg-black/15 text-black' : 'hover:text-white/50'
                 }`}
               >
                 {name}
