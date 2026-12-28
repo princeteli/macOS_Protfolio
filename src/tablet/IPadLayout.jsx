@@ -9,6 +9,7 @@ import useThemeStore from '#store/theme'
 const MobileAppContent = lazy(() => import('#components/MobileAppContent'))
 const CalculatorApp = lazy(() => import('../windows/Calculator'))
 const CalendarApp = lazy(() => import('../windows/CalendarApp'))
+const WeatherApp = lazy(() => import('../windows/WeatherApp'))
 
 const IPAD_APPS = [
   { id: 'finder',     name: 'Projects',   icon: '/images/finder.png' },
@@ -20,6 +21,7 @@ const IPAD_APPS = [
   { id: 'trash',      name: 'Archive',    icon: '/images/trash.png' },
   { id: 'calculator', name: 'Calculator', customIcon: true },
   { id: 'calendar',   name: 'Calendar',   customIcon: true },
+  { id: 'weather',    name: 'Weather',    customIcon: true },
 ]
 
 const featuredProjects = locations.work?.children ?? []
@@ -211,6 +213,10 @@ export default function IPadLayout() {
                 ) : activeApp === 'calendar' ? (
                   <div className="h-full rounded-2xl overflow-hidden flex flex-col">
                     <CalendarApp compact />
+                  </div>
+                ) : activeApp === 'weather' ? (
+                  <div className="h-full rounded-2xl overflow-hidden flex flex-col">
+                    <WeatherApp compact />
                   </div>
                 ) : (
                   <MobileAppContent appId={activeApp} variant="ipad" />
