@@ -1,6 +1,6 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import dayjs from 'dayjs'
-import { Wifi, Battery, Signal, ChevronLeft, X } from 'lucide-react'
+import { Wifi, Battery, Signal, ChevronLeft, X, Check } from 'lucide-react'
 import InstallAppButton from '#components/InstallAppButton'
 
 import DockCustomIcon from '#components/DockAppIcons'
@@ -61,16 +61,184 @@ const DOCK_APPS = [
   { id: 'contact',  name: 'Contact',  icon: '/images/contact.png' },
 ]
 
+const STORAGE_KEY = 'ios_app_order_v1'
+
+const getInitialOrder = () => {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null')
+    if (Array.isArray(saved)) {
+      const allIds = IPHONE_APPS.map((a) => a.id)
+      const valid = saved.filter((id) => allIds.includes(id))
+      const missing = allIds.filter((id) => !valid.includes(id))
+      return [...valid, ...missing]
+    }
+  } catch {
+    // ignore
+  }
+  return IPHONE_APPS.map((a) => a.id)
+}
+
 export default function IPhoneLayout() {
   const [activeApp, setActiveApp] = useState(null)
   const [time, setTime] = useState(() => dayjs().format('h:mm'))
+  const [page, setPage] = useState(0)
+  const [appOrder, setAppOrder] = useState(getInitialOrder)
+  const [editMode, setEditMode] = useState(false)
+  const [selectedId, setSelectedId] = useState(null)
+  const [draggedId, setDraggedId] = useState(null)
+
+  const holdTimerRef = useRef(null)
+  const swipeStartXRef = useRef(null)
+  const swipeDeltaXRef = useRef(0)
 
   useEffect(() => {
     const id = setInterval(() => setTime(dayjs().format('h:mm')), 15000)
     return () => clearInterval(id)
   }, [])
 
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appOrder))
+    } catch {
+      // ignore
+    }
+  }, [appOrder])
+
+  const orderedApps = appOrder
+    .map((id) => IPHONE_APPS.find((a) => a.id === id))
+    .filter(Boolean)
+
+  // Split into 3 screens: Screen 1 = 8 apps (below widget), Screen 2 = 8 apps, Screen 3 = remaining
+  const pages = [
+    orderedApps.slice(0, 8),
+    orderedApps.slice(8, 16),
+    orderedApps.slice(16),
+  ]
+
+  const swapApps = (fromId, toId) => {
+    if (!fromId || !toId || fromId === toId) return
+    setAppOrder((prev) => {
+      const next = [...prev]
+      const i = next.indexOf(fromId)
+      const j = next.indexOf(toId)
+      if (i === -1 || j === -1) return prev
+      ;[next[i], next[j]] = [next[j], next[i]]
+      return next
+    })
+  }
+
+  const startHold = () => {
+    clearTimeout(holdTimerRef.current)
+    holdTimerRef.current = setTimeout(() => {
+      setEditMode(true)
+    }, 450)
+  }
+
+  const cancelHold = () => {
+    clearTimeout(holdTimerRef.current)
+  }
+
+  const handleTouchStart = (e) => {
+    if (editMode && draggedId) return
+    swipeStartXRef.current = e.touches[0].clientX
+    swipeDeltaXRef.current = 0
+  }
+
+  const handleTouchMove = (e) => {
+    if (swipeStartXRef.current === null) return
+    swipeDeltaXRef.current = e.touches[0].clientX - swipeStartXRef.current
+    if (Math.abs(swipeDeltaXRef.current) > 12) {
+      cancelHold()
+    }
+  }
+
+  const handleTouchEnd = () => {
+    if (swipeStartXRef.current === null) return
+    const dx = swipeDeltaXRef.current
+    if (dx < -45 && page < pages.length - 1) {
+      setPage((p) => p + 1)
+    } else if (dx > 45 && page > 0) {
+      setPage((p) => p - 1)
+    }
+    swipeStartXRef.current = null
+    swipeDeltaXRef.current = 0
+  }
+
+  const handleIconClick = (appId) => {
+    if (editMode) {
+      if (!selectedId) {
+        setSelectedId(appId)
+      } else if (selectedId === appId) {
+        setSelectedId(null)
+      } else {
+        swapApps(selectedId, appId)
+        setSelectedId(null)
+      }
+      return
+    }
+    setActiveApp(appId)
+  }
+
   const currentMeta = IPHONE_APPS.find((a) => a.id === activeApp)
+
+  const renderAppIcon = (app) => {
+    const CustomIcon = app.CustomIcon
+    const isSelected = editMode && selectedId === app.id
+    return (
+      <button
+        key={app.id}
+        type="button"
+        draggable={editMode}
+        onDragStart={() => setDraggedId(app.id)}
+        onDragOver={(e) => {
+          if (editMode) e.preventDefault()
+        }}
+        onDrop={() => {
+          if (editMode && draggedId) {
+            swapApps(draggedId, app.id)
+            setDraggedId(null)
+          }
+        }}
+        onPointerDown={startHold}
+        onPointerUp={cancelHold}
+        onPointerCancel={cancelHold}
+        onContextMenu={(e) => {
+          e.preventDefault()
+          setEditMode(true)
+        }}
+        onClick={() => handleIconClick(app.id)}
+        className={`flex flex-col items-center gap-1.5 transition ${
+          editMode
+            ? `animate-[pulse_0.9s_ease-in-out_infinite] ${isSelected ? 'scale-110' : ''}`
+            : 'active:scale-90'
+        }`}
+      >
+        <div
+          className={`relative ${
+            isSelected ? 'ring-2 ring-sky-400 ring-offset-2 ring-offset-transparent rounded-[18px]' : ''
+          }`}
+        >
+          {CustomIcon ? (
+            <div className="w-15 h-15 rounded-[16px] overflow-hidden shadow-lg">
+              <CustomIcon />
+            </div>
+          ) : (
+            <div className="w-15 h-15 rounded-[18px] bg-white/20 backdrop-blur-xl border border-white/25 p-2 shadow-lg flex items-center justify-center">
+              <img
+                src={app.icon}
+                alt={app.name}
+                className="w-11 h-11 object-contain"
+                draggable={false}
+              />
+            </div>
+          )}
+        </div>
+        <span className="text-[11px] font-medium text-white drop-shadow text-center leading-tight">
+          {app.name}
+        </span>
+      </button>
+    )
+  }
 
   return (
     <div className="relative z-10 flex flex-col justify-between h-dvh w-dvw overflow-hidden text-white select-none">
@@ -82,74 +250,110 @@ export default function IPhoneLayout() {
           <span className="w-2 h-2 rounded-full bg-emerald-400/80" />
         </div>
 
-        <div className="flex items-center gap-1.5 w-12 justify-end">
-          <Signal size={13} />
-          <Wifi size={13} />
-          <Battery size={15} />
-        </div>
+        {editMode ? (
+          <button
+            type="button"
+            onClick={() => {
+              setEditMode(false)
+              setSelectedId(null)
+            }}
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/25 backdrop-blur-md text-[11px] font-semibold text-white"
+          >
+            <Check size={12} /> Done
+          </button>
+        ) : (
+          <div className="flex items-center gap-1.5 w-12 justify-end">
+            <Signal size={13} />
+            <Wifi size={13} />
+            <Battery size={15} />
+          </div>
+        )}
       </header>
 
-      {/* ── iOS Home Screen ── */}
-      <div className="flex-1 overflow-y-auto px-5 pt-3 pb-6 space-y-6">
-        {/* iOS Profile Widget */}
-        <button
-          type="button"
-          onClick={() => setActiveApp('about')}
-          className="w-full text-left rounded-3xl bg-gradient-to-br from-white/20 via-white/12 to-indigo-500/20 backdrop-blur-2xl border border-white/25 p-4 shadow-xl active:scale-[0.98] transition"
+      {editMode && (
+        <div className="mx-5 mt-1 rounded-full bg-black/45 backdrop-blur-md border border-white/15 px-3 py-1 text-center text-[11px] text-white/90">
+          {selectedId
+            ? 'Tap another icon (even on another screen) to swap'
+            : 'Edit Mode: Tap two icons or drag to swap · Swipe for next screen'}
+        </div>
+      )}
+
+      {/* ── iOS 3-Screen Swipeable Home Screen ── */}
+      <div
+        className="flex-1 overflow-hidden relative"
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+      >
+        <div
+          className="flex h-full transition-transform duration-300 ease-out"
+          style={{ transform: `translateX(-${page * 100}%)` }}
         >
-          <div className="flex items-center gap-3.5">
-            <img
-              src="/images/myImg.png"
-              alt="Prince Teli"
-              className="w-14 h-14 rounded-2xl object-cover ring-2 ring-white/30"
-            />
-            <div className="min-w-0">
-              <p className="text-[11px] uppercase tracking-widest text-white/70 font-medium">
-                iOS Portfolio
-              </p>
-              <h1 className="text-lg font-bold text-white truncate">Prince Teli</h1>
-              <p className="text-xs text-white/80 truncate">Full-Stack Web Developer</p>
+          {/* Screen 1 */}
+          <div className="w-full shrink-0 h-full px-5 pt-2 pb-2 flex flex-col justify-between overflow-hidden">
+            <div className="space-y-3">
+              {/* iOS Profile Widget */}
+              <button
+                type="button"
+                onClick={() => !editMode && setActiveApp('about')}
+                className="w-full text-left rounded-3xl bg-linear-to-br from-white/20 via-white/12 to-indigo-500/20 backdrop-blur-2xl border border-white/25 p-3.5 shadow-xl active:scale-[0.98] transition"
+              >
+                <div className="flex items-center gap-3.5">
+                  <img
+                    src="/images/myImg.png"
+                    alt="Prince Teli"
+                    className="w-12 h-12 rounded-2xl object-cover ring-2 ring-white/30"
+                  />
+                  <div className="min-w-0">
+                    <p className="text-[10px] uppercase tracking-widest text-white/70 font-medium">
+                      iOS Portfolio
+                    </p>
+                    <h1 className="text-base font-bold text-white truncate">Prince Teli</h1>
+                    <p className="text-xs text-white/80 truncate">Full-Stack Web Developer</p>
+                  </div>
+                </div>
+              </button>
+
+              <InstallAppButton variant="iphone" />
+            </div>
+
+            <div className="grid grid-cols-4 gap-x-4 gap-y-4 my-auto">
+              {pages[0].map(renderAppIcon)}
             </div>
           </div>
-        </button>
 
-        <InstallAppButton variant="iphone" />
+          {/* Screen 2 */}
+          <div className="w-full shrink-0 h-full px-5 pt-4 pb-2 overflow-hidden">
+            <div className="grid grid-cols-4 gap-x-4 gap-y-5">
+              {pages[1].map(renderAppIcon)}
+            </div>
+          </div>
 
-        {/* 4-Column App Icon Grid */}
-        <div className="grid grid-cols-4 gap-x-4 gap-y-5">
-          {IPHONE_APPS.map((app) => {
-            const CustomIcon = app.CustomIcon
-            return (
-              <button
-                key={app.id}
-                type="button"
-                onClick={() => setActiveApp(app.id)}
-                className="flex flex-col items-center gap-1.5 active:scale-90 transition"
-              >
-                {CustomIcon ? (
-                  <div className="w-15 h-15 rounded-[16px] overflow-hidden shadow-lg">
-                    <CustomIcon />
-                  </div>
-                ) : (
-                  <div className="w-15 h-15 rounded-[18px] bg-white/20 backdrop-blur-xl border border-white/25 p-2 shadow-lg flex items-center justify-center">
-                    <img
-                      src={app.icon}
-                      alt={app.name}
-                      className="w-11 h-11 object-contain"
-                    />
-                  </div>
-                )}
-                <span className="text-[11px] font-medium text-white drop-shadow text-center leading-tight">
-                  {app.name}
-                </span>
-              </button>
-            )
-          })}
+          {/* Screen 3 */}
+          <div className="w-full shrink-0 h-full px-5 pt-4 pb-2 overflow-hidden">
+            <div className="grid grid-cols-4 gap-x-4 gap-y-5">
+              {pages[2].map(renderAppIcon)}
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* ── iOS Glass Dock + Home Indicator ── */}
-      <footer className="px-4 pb-2 pt-1 flex flex-col items-center gap-2.5">
+      {/* ── Page Dots + iOS Glass Dock + Home Indicator ── */}
+      <footer className="px-4 pb-2 pt-1 flex flex-col items-center gap-2">
+        <div className="flex items-center gap-2 py-1">
+          {pages.map((_, idx) => (
+            <button
+              key={idx}
+              type="button"
+              aria-label={`Screen ${idx + 1}`}
+              onClick={() => setPage(idx)}
+              className={`h-2 rounded-full transition-all ${
+                page === idx ? 'w-4 bg-white' : 'w-2 bg-white/40'
+              }`}
+            />
+          ))}
+        </div>
+
         <div className="w-full max-w-sm rounded-[28px] bg-white/20 backdrop-blur-2xl border border-white/25 px-4 py-2.5 flex items-center justify-around shadow-2xl">
           {DOCK_APPS.map((app) => (
             <button
