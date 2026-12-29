@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import dayjs from 'dayjs'
 import { Wifi, Battery, Signal, ChevronLeft, X, Check } from 'lucide-react'
 import InstallAppButton from '#components/InstallAppButton'
+import AppleLoadingScreen from '#components/AppleLoadingScreen'
 
 import DockCustomIcon from '#components/DockAppIcons'
 
@@ -470,7 +471,7 @@ export default function IPhoneLayout() {
           </div>
 
           <div className="flex-1 overflow-y-auto p-4 pb-8">
-            <Suspense fallback={<div className="py-12 text-center text-xs opacity-60">Loading...</div>}>
+            <Suspense fallback={<AppleLoadingScreen />}>
               {activeApp === 'calculator' ? (
                 <div className="h-full max-w-sm mx-auto flex flex-col">
                   <CalculatorApp />

@@ -3,6 +3,7 @@ import dayjs from 'dayjs'
 import { Wifi, Battery, X, ExternalLink, Sun, Moon } from 'lucide-react'
 import { locations } from '#constants'
 import InstallAppButton from '#components/InstallAppButton'
+import AppleLoadingScreen from '#components/AppleLoadingScreen'
 import DockCustomIcon from '#components/DockAppIcons'
 import useThemeStore from '#store/theme'
 
@@ -22,7 +23,9 @@ const SettingsApp = lazy(() => import('../windows/SettingsApp'))
 const NotesApp = lazy(() => import('../windows/NotesApp'))
 const PhoneApp = lazy(() => import('../windows/PhoneApp'))
 const MessagesApp = lazy(() => import('../windows/MessagesApp'))
-const SafariApp = lazy(() => import('../windows/Safari'))
+const SafariApp = lazy(() =>
+  import('../windows/Safari').then((m) => ({ default: m.SafariContent }))
+)
 
 const IPAD_APPS = [
   { id: 'finder',     name: 'Projects',   icon: '/images/finder.png' },
@@ -231,7 +234,7 @@ export default function IPadLayout() {
             </div>
 
             <div className="flex-1 overflow-y-auto p-6">
-              <Suspense fallback={<div className="py-12 text-center text-xs text-gray-400">Loading...</div>}>
+              <Suspense fallback={<AppleLoadingScreen />}>
                 {activeApp === 'calculator' ? (
                   <div className="h-full max-w-sm mx-auto rounded-2xl overflow-hidden flex flex-col">
                     <CalculatorApp />
@@ -294,7 +297,7 @@ export default function IPadLayout() {
                   </div>
                 ) : activeApp === 'safari' ? (
                   <div className="h-full rounded-2xl overflow-y-auto flex flex-col">
-                    <SafariApp />
+                    <SafariApp compact />
                   </div>
                 ) : (
                   <MobileAppContent appId={activeApp} variant="ipad" />

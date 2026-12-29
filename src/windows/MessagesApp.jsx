@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import dayjs from 'dayjs'
 import {
+  ChevronLeft,
   ExternalLink,
   Info,
   Mic,
@@ -92,7 +93,7 @@ function playRingTone(audioCtxRef) {
   }
 }
 
-export default function MessagesApp() {
+export default function MessagesApp({ compact = false }) {
   const { theme } = useThemeStore()
   const isDark = theme === 'dark'
 
@@ -107,6 +108,7 @@ export default function MessagesApp() {
   const [input, setInput] = useState('')
   const [search, setSearch] = useState('')
   const [showInfo, setShowInfo] = useState(false)
+  const [mobileChatOpen, setMobileChatOpen] = useState(false)
   const [hideAlerts, setHideAlerts] = useState(false)
 
   // Full-window call state: null | { mode: 'audio'|'video', status: 'ringing'|'connected' }
@@ -209,15 +211,19 @@ export default function MessagesApp() {
 
   return (
     <div
-      className={`relative flex w-[920px] max-w-[94vw] h-[560px] max-h-[82vh] select-none transition-colors ${
-        isDark ? 'bg-[#1c1e26] text-gray-100' : 'bg-white text-slate-900'
-      }`}
+      className={`relative flex select-none transition-colors ${
+        compact
+          ? 'w-full h-full min-h-0'
+          : 'w-230 max-w-[94vw] h-140 max-h-[82vh]'
+      } ${isDark ? 'bg-[#1c1e26] text-gray-100' : 'bg-white text-slate-900'}`}
     >
       <audio ref={callAudioRef} src="/audio/prince-call.mp3" loop preload="none" />
 
       {/* ── Left Sidebar (Only Prince Teli) ── */}
       <aside
-        className={`w-68 border-r flex flex-col shrink-0 p-3 gap-3 ${
+        className={`${
+          compact && mobileChatOpen ? 'hidden sm:flex' : 'flex'
+        } w-full sm:w-68 border-r flex-col shrink-0 p-3 gap-3 ${
           isDark ? 'bg-[#16181e] border-white/10' : 'bg-[#f8fafc] border-slate-200'
         }`}
       >
@@ -237,7 +243,11 @@ export default function MessagesApp() {
         </div>
 
         {showContact && (
-          <div className="rounded-xl bg-[#007aff] text-white p-2.5 flex items-center gap-2.5 shadow-sm">
+          <button
+            type="button"
+            onClick={() => setMobileChatOpen(true)}
+            className="w-full text-left rounded-xl bg-[#007aff] text-white p-2.5 flex items-center gap-2.5 shadow-sm cursor-pointer"
+          >
             <img
               src="/images/myImg.png"
               alt="Prince Teli"
@@ -252,21 +262,37 @@ export default function MessagesApp() {
               </div>
               <p className="text-[11px] text-white/85 truncate mt-0.5">{lastMessage}</p>
             </div>
-          </div>
+          </button>
         )}
       </aside>
 
       {/* ── Center Chat Pane ── */}
-      <section className="flex-1 flex flex-col min-w-0">
+      <section
+        className={`${
+          compact && !mobileChatOpen ? 'hidden sm:flex' : 'flex'
+        } flex-1 flex-col min-w-0`}
+      >
         {/* Chat Header */}
         <div
           className={`flex items-center justify-between px-4 py-2.5 border-b ${
             isDark ? 'border-white/10' : 'border-slate-200'
           }`}
         >
-          <div>
-            <h3 className="text-sm font-bold leading-tight">Prince Teli</h3>
-            <p className="text-[11px] font-semibold text-emerald-500">iMessage</p>
+          <div className="flex items-center gap-2">
+            {compact && (
+              <button
+                type="button"
+                onClick={() => setMobileChatOpen(false)}
+                className="sm:hidden p-1 -ml-1 rounded-lg text-blue-500 hover:bg-blue-500/10"
+                aria-label="Back to chats"
+              >
+                <ChevronLeft size={18} />
+              </button>
+            )}
+            <div>
+              <h3 className="text-sm font-bold leading-tight">Prince Teli</h3>
+              <p className="text-[11px] font-semibold text-emerald-500">iMessage</p>
+            </div>
           </div>
 
           <div className="flex items-center gap-1.5 text-blue-500">
@@ -384,10 +410,17 @@ export default function MessagesApp() {
       {/* ── Right Contact Info Drawer ── */}
       {showInfo && (
         <aside
-          className={`w-64 border-l p-4 flex flex-col gap-4 shrink-0 overflow-y-auto ${
+          className={`absolute inset-0 z-20 sm:static sm:w-64 border-l p-4 flex flex-col gap-4 shrink-0 overflow-y-auto ${
             isDark ? 'bg-[#16181e] border-white/10' : 'bg-[#f8fafc] border-slate-200'
           }`}
         >
+          <button
+            type="button"
+            onClick={() => setShowInfo(false)}
+            className="sm:hidden inline-flex items-center gap-1 text-xs font-semibold text-blue-500 self-start"
+          >
+            <ChevronLeft size={16} /> Back to Chat
+          </button>
           <div className="text-center space-y-2 pt-2">
             <img
               src="/images/myImg.png"

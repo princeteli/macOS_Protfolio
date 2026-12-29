@@ -19,11 +19,13 @@ import {
 } from 'lucide-react'
 import { notifyEmailSent } from '#components/ToastNotification'
 import useThemeStore from '#store/theme'
-import CalendarApp from '../windows/CalendarApp'
-import WeatherApp from '../windows/WeatherApp'
-import PostmanApp from '../windows/PostmanApp'
-import FontBookApp from '../windows/FontBookApp'
-import MapsApp from '../windows/MapsApp'
+import AppleLoadingScreen from '#components/AppleLoadingScreen'
+
+const CalendarApp = lazy(() => import('../windows/CalendarApp'))
+const WeatherApp = lazy(() => import('../windows/WeatherApp'))
+const PostmanApp = lazy(() => import('../windows/PostmanApp'))
+const FontBookApp = lazy(() => import('../windows/FontBookApp'))
+const MapsApp = lazy(() => import('../windows/MapsApp'))
 const MusicApp = lazy(() => import('../windows/MusicApp'))
 const TelegramApp = lazy(() => import('../windows/TelegramApp'))
 const VSCodeApp = lazy(() => import('../windows/VSCodeApp'))
@@ -31,7 +33,9 @@ const AppStoreApp = lazy(() => import('../windows/AppStoreApp'))
 const AppleTVApp = lazy(() => import('../windows/AppleTVApp'))
 const PhoneApp = lazy(() => import('../windows/PhoneApp'))
 const MessagesApp = lazy(() => import('../windows/MessagesApp'))
-const SafariApp = lazy(() => import('../windows/Safari'))
+const SafariApp = lazy(() =>
+  import('../windows/Safari').then((m) => ({ default: m.SafariContent }))
+)
 
 /* ─────────────────────────── 1. NOTES APP ─────────────────────────── */
 const DEFAULT_NOTES = [
@@ -464,102 +468,94 @@ function MobileSettingsApp() {
 }
 
 export default function MobileExtraApps({ appId }) {
-  switch (appId) {
-    case 'notes':
-      return <MobileNotesApp />
-    case 'music':
-      return (
-        <Suspense fallback={<div className="py-12 text-center text-xs text-gray-400">Loading Music...</div>}>
+  const renderApp = () => {
+    switch (appId) {
+      case 'notes':
+        return <MobileNotesApp />
+      case 'music':
+        return (
           <div className="-mx-2 h-[calc(100dvh-160px)] min-h-135">
             <MusicApp compact />
           </div>
-        </Suspense>
-      )
-    case 'calendar':
-      return <MobileCalendarApp />
-    case 'weather':
-      return (
-        <div className="-mx-2 h-[calc(100dvh-160px)] min-h-135">
-          <WeatherApp compact />
-        </div>
-      )
-    case 'postman':
-      return (
-        <div className="-mx-2 h-[calc(100dvh-160px)] min-h-135">
-          <PostmanApp compact />
-        </div>
-      )
-    case 'dictionary':
-      return (
-        <div className="-mx-2 h-[calc(100dvh-160px)] min-h-135">
-          <FontBookApp compact />
-        </div>
-      )
-    case 'maps':
-      return (
-        <div className="-mx-2 h-[calc(100dvh-160px)] min-h-135">
-          <MapsApp compact />
-        </div>
-      )
-    case 'telegram':
-      return (
-        <Suspense fallback={<div className="py-12 text-center text-xs text-gray-400">Loading Telegram...</div>}>
+        )
+      case 'calendar':
+        return (
+          <div className="-mx-2 h-[calc(100dvh-140px)] min-h-0">
+            <CalendarApp compact />
+          </div>
+        )
+      case 'weather':
+        return (
+          <div className="-mx-2 h-[calc(100dvh-160px)] min-h-135">
+            <WeatherApp compact />
+          </div>
+        )
+      case 'postman':
+        return (
+          <div className="-mx-2 h-[calc(100dvh-160px)] min-h-135">
+            <PostmanApp compact />
+          </div>
+        )
+      case 'dictionary':
+        return (
+          <div className="-mx-2 h-[calc(100dvh-160px)] min-h-135">
+            <FontBookApp compact />
+          </div>
+        )
+      case 'maps':
+        return (
+          <div className="-mx-2 h-[calc(100dvh-160px)] min-h-135">
+            <MapsApp compact />
+          </div>
+        )
+      case 'telegram':
+        return (
           <div className="-mx-2 h-[calc(100dvh-160px)] min-h-135">
             <TelegramApp compact />
           </div>
-        </Suspense>
-      )
-    case 'vscode':
-      return (
-        <Suspense fallback={<div className="py-12 text-center text-xs text-gray-400">Loading VS Code...</div>}>
+        )
+      case 'vscode':
+        return (
           <div className="-mx-2 h-[calc(100dvh-160px)] min-h-135">
             <VSCodeApp compact />
           </div>
-        </Suspense>
-      )
-    case 'appstore':
-      return (
-        <Suspense fallback={<div className="py-12 text-center text-xs text-gray-400">Loading App Store...</div>}>
+        )
+      case 'appstore':
+        return (
           <div className="-mx-2 h-[calc(100dvh-160px)] min-h-135">
             <AppStoreApp compact />
           </div>
-        </Suspense>
-      )
-    case 'tv':
-      return (
-        <Suspense fallback={<div className="py-12 text-center text-xs text-gray-400">Loading Apple TV...</div>}>
+        )
+      case 'tv':
+        return (
           <div className="-mx-2 h-[calc(100dvh-160px)] min-h-135">
             <AppleTVApp compact />
           </div>
-        </Suspense>
-      )
-    case 'phone':
-      return (
-        <Suspense fallback={<div className="py-12 text-center text-xs text-gray-400">Loading FaceCall...</div>}>
+        )
+      case 'phone':
+        return (
           <div className="-mx-2 h-[calc(100dvh-160px)] min-h-135">
             <PhoneApp compact />
           </div>
-        </Suspense>
-      )
-    case 'messages':
-      return (
-        <Suspense fallback={<div className="py-12 text-center text-xs text-gray-400">Loading Messages...</div>}>
+        )
+      case 'messages':
+        return (
           <div className="-mx-2 h-[calc(100dvh-160px)] min-h-135">
             <MessagesApp compact />
           </div>
-        </Suspense>
-      )
-    case 'safari':
-      return (
-        <Suspense fallback={<div className="py-12 text-center text-xs text-gray-400">Loading Articles...</div>}>
-          <div className="-mx-2 h-[calc(100dvh-160px)] min-h-135 bg-white text-gray-900 rounded-2xl overflow-y-auto">
-            <SafariApp />
+        )
+      case 'safari':
+        return (
+          <div className="-mx-2 h-[calc(100dvh-140px)] min-h-0 bg-white text-gray-900 rounded-2xl overflow-y-auto">
+            <SafariApp compact />
           </div>
-        </Suspense>
-      )
-    case 'settings':
-      return <MobileSettingsApp />
-    default:
-      return null
+        )
+      case 'settings':
+        return <MobileSettingsApp />
+      default:
+        return null
+    }
   }
+
+  return <Suspense fallback={<AppleLoadingScreen />}>{renderApp()}</Suspense>
 }

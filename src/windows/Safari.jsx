@@ -26,7 +26,7 @@ import {
 
 const START_TAB = { id: 'start', title: 'Start Page', type: 'start', url: 'safari://start' }
 
-const Safari = () => {
+const Safari = ({ compact = false }) => {
   const [tabs, setTabs] = useState([START_TAB])
   const [activeTabId, setActiveTabId] = useState('start')
   const [addressInput, setAddressInput] = useState('')
@@ -159,9 +159,9 @@ const Safari = () => {
   return (
     <div className="flex flex-col h-full">
       {/* ── Safari Toolbar ── */}
-      <div id="window-header" data-drag-handle className="gap-3">
-        <div className="flex items-center gap-3">
-          <WindowControls target="safari" />
+      <div id="window-header" data-drag-handle={!compact || undefined} className="gap-2 sm:gap-3 flex-wrap sm:flex-nowrap">
+        <div className="flex items-center gap-2 sm:gap-3">
+          {!compact && <WindowControls target="safari" />}
           <button type="button" className="icon cursor-pointer opacity-75 hover:opacity-100" title="Toggle Sidebar">
             <PanelLeft size={16} />
           </button>
@@ -745,4 +745,5 @@ const Safari = () => {
 
 const SafariWindow = WindowWrapper(Safari, 'safari')
 
+export { Safari as SafariContent }
 export default SafariWindow

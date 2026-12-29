@@ -76,7 +76,7 @@ function speakMessage(text) {
   }
 }
 
-export default function PhoneApp() {
+export default function PhoneApp({ compact = false }) {
   const { theme } = useThemeStore()
   const isDark = theme === 'dark'
 
@@ -237,15 +237,19 @@ export default function PhoneApp() {
 
   return (
     <div
-      className={`flex w-[920px] max-w-[94vw] h-[580px] max-h-[82vh] select-none transition-colors ${
-        isDark ? 'bg-[#1c1e26] text-gray-100' : 'bg-white text-slate-900'
-      }`}
+      className={`flex flex-col sm:flex-row select-none transition-colors ${
+        compact
+          ? 'w-full h-full min-h-0'
+          : 'w-230 max-w-[94vw] h-145 max-h-[82vh]'
+      } ${isDark ? 'bg-[#1c1e26] text-gray-100' : 'bg-white text-slate-900'}`}
     >
       <audio ref={callAudioRef} src="/audio/prince-call.mp3" loop preload="none" />
 
       {/* ── Left Sidebar (Contacts / Keypad) ── */}
       <aside
-        className={`w-80 border-r flex flex-col shrink-0 p-4 gap-4 ${
+        className={`${
+          compact && callState ? 'hidden sm:flex' : 'flex flex-1 sm:flex-none'
+        } w-full sm:w-80 border-b sm:border-b-0 sm:border-r flex-col shrink-0 p-4 gap-4 overflow-y-auto ${
           isDark ? 'bg-[#16181e] border-white/10' : 'bg-[#f8fafc] border-slate-200'
         }`}
       >
@@ -423,7 +427,11 @@ export default function PhoneApp() {
       </aside>
 
       {/* ── Right Stage Area ── */}
-      <section className="flex-1 flex flex-col items-center justify-center relative overflow-hidden">
+      <section
+        className={`${
+          compact && !callState ? 'hidden sm:flex' : 'flex'
+        } flex-1 flex-col items-center justify-center relative overflow-hidden`}
+      >
         {/* IDLE / STANDBY */}
         {!callState && (
           <div className="p-8 text-center space-y-5 max-w-md">

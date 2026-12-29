@@ -11,6 +11,8 @@ import Dock    from '#components/Dock'
 import Home    from '#components/Home'
 import ToastNotification from '#components/ToastNotification'
 import BootLoader from '#components/BootLoader'
+import AppleLoadingScreen from '#components/AppleLoadingScreen'
+import useWindowStore from '#store/window'
 
 // ── Lazy-loaded mobile & tablet themes ────────────────────────────────────────
 const IPhoneLayout = lazy(() => import('./mobile/IPhoneLayout'))
@@ -36,6 +38,7 @@ const App = () => {
   gsap.registerPlugin(Draggable)
 
   const device = useDeviceType()
+  const windows = useWindowStore((s) => s.windows)
   const [soundOn, setSoundOn] = useState(false);
   const videoRef = useRef(null);
   const audioRef = useRef(null);
@@ -115,19 +118,34 @@ const App = () => {
           <Welcome />
           <Dock />
 
-          {/* Lazy-loaded windows — loaded only when first rendered */}
-          <Suspense fallback={null}>
-            <Terminal />
-            <Safari />
-            <Resume />
-            <Finder />
-            <Text />
-            <ImageShow />
-            <Contact />
-            <Photos />
-            <About />
-            <Archive />
-            <DockAppPlaceholder />
+          {/* Lazy-loaded windows — loaded only when opened */}
+          <Suspense fallback={<AppleLoadingScreen variant="overlay" />}>
+            {windows.terminal?.isOpen && <Terminal />}
+            {windows.safari?.isOpen && <Safari />}
+            {windows.resume?.isOpen && <Resume />}
+            {windows.finder?.isOpen && <Finder />}
+            {windows.txtfile?.isOpen && <Text />}
+            {windows.imgfile?.isOpen && <ImageShow />}
+            {windows.contact?.isOpen && <Contact />}
+            {windows.photos?.isOpen && <Photos />}
+            {windows.about?.isOpen && <About />}
+            {windows.trash?.isOpen && <Archive />}
+            {Object.entries(windows).some(
+              ([k, w]) =>
+                w?.isOpen &&
+                ![
+                  'terminal',
+                  'safari',
+                  'resume',
+                  'finder',
+                  'txtfile',
+                  'imgfile',
+                  'contact',
+                  'photos',
+                  'about',
+                  'trash',
+                ].includes(k)
+            ) && <DockAppPlaceholder />}
           </Suspense>
 
           <Home />

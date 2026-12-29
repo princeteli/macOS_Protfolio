@@ -321,7 +321,7 @@ export default function CalendarApp({ compact = false, fillWindow = false }) {
     <div
       className={`relative flex flex-col select-none transition-colors overflow-hidden ${
         compact
-          ? 'w-full h-full min-h-135 rounded-2xl'
+          ? 'w-full h-full min-h-0 rounded-2xl'
           : fillWindow
           ? 'w-full flex-1 min-h-0'
           : 'w-230 max-w-[94vw] h-145 max-h-[80vh]'

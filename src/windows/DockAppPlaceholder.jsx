@@ -3,6 +3,7 @@ import { WindowControls } from '#components'
 import WindowWrapper from '#hoc/WindowWrapper'
 import useWindowStore from '#store/window'
 import DockCustomIcon from '#components/DockAppIcons'
+import AppleLoadingScreen from '#components/AppleLoadingScreen'
 import { dockApps } from '#constants'
 
 const CalculatorApp = lazy(() => import('./Calculator'))
@@ -40,65 +41,65 @@ const createDockAppWindow = (windowKey, defaultName) => {
         </div>
 
         {id === 'calculator' ? (
-          <Suspense fallback={<div className="p-8 text-center text-xs opacity-60">Loading...</div>}>
+          <Suspense fallback={<AppleLoadingScreen />}>
             <div className="w-80 flex-1 min-h-0 flex flex-col">
               <CalculatorApp />
             </div>
           </Suspense>
         ) : id === 'notes' ? (
-          <Suspense fallback={<div className="p-8 text-center text-xs opacity-60">Loading...</div>}>
+          <Suspense fallback={<AppleLoadingScreen />}>
             <NotesApp />
           </Suspense>
         ) : id === 'phone' ? (
-          <Suspense fallback={<div className="p-8 text-center text-xs opacity-60">Loading...</div>}>
+          <Suspense fallback={<AppleLoadingScreen />}>
             <PhoneApp />
           </Suspense>
         ) : id === 'messages' ? (
-          <Suspense fallback={<div className="p-8 text-center text-xs opacity-60">Loading...</div>}>
+          <Suspense fallback={<AppleLoadingScreen />}>
             <MessagesApp />
           </Suspense>
         ) : id === 'calendar' ? (
-          <Suspense fallback={<div className="p-8 text-center text-xs opacity-60">Loading...</div>}>
+          <Suspense fallback={<AppleLoadingScreen />}>
             <CalendarApp fillWindow={fillWindow} />
           </Suspense>
         ) : id === 'weather' ? (
-          <Suspense fallback={<div className="p-8 text-center text-xs opacity-60">Loading...</div>}>
+          <Suspense fallback={<AppleLoadingScreen />}>
             <WeatherApp fillWindow={fillWindow} />
           </Suspense>
         ) : id === 'postman' ? (
-          <Suspense fallback={<div className="p-8 text-center text-xs opacity-60">Loading...</div>}>
+          <Suspense fallback={<AppleLoadingScreen />}>
             <PostmanApp fillWindow={fillWindow} />
           </Suspense>
         ) : id === 'dictionary' ? (
-          <Suspense fallback={<div className="p-8 text-center text-xs opacity-60">Loading...</div>}>
+          <Suspense fallback={<AppleLoadingScreen />}>
             <FontBookApp fillWindow={fillWindow} />
           </Suspense>
         ) : id === 'maps' ? (
-          <Suspense fallback={<div className="p-8 text-center text-xs opacity-60">Loading...</div>}>
+          <Suspense fallback={<AppleLoadingScreen />}>
             <MapsApp fillWindow={fillWindow} />
           </Suspense>
         ) : id === 'music' ? (
-          <Suspense fallback={<div className="p-8 text-center text-xs opacity-60">Loading...</div>}>
+          <Suspense fallback={<AppleLoadingScreen />}>
             <MusicApp fillWindow={fillWindow} />
           </Suspense>
         ) : id === 'telegram' ? (
-          <Suspense fallback={<div className="p-8 text-center text-xs opacity-60">Loading...</div>}>
+          <Suspense fallback={<AppleLoadingScreen />}>
             <TelegramApp fillWindow={fillWindow} />
           </Suspense>
         ) : id === 'vscode' ? (
-          <Suspense fallback={<div className="p-8 text-center text-xs opacity-60">Loading...</div>}>
+          <Suspense fallback={<AppleLoadingScreen />}>
             <VSCodeApp fillWindow={fillWindow} />
           </Suspense>
         ) : id === 'appstore' ? (
-          <Suspense fallback={<div className="p-8 text-center text-xs opacity-60">Loading...</div>}>
+          <Suspense fallback={<AppleLoadingScreen />}>
             <AppStoreApp fillWindow={fillWindow} />
           </Suspense>
         ) : id === 'tv' ? (
-          <Suspense fallback={<div className="p-8 text-center text-xs opacity-60">Loading...</div>}>
+          <Suspense fallback={<AppleLoadingScreen />}>
             <AppleTVApp fillWindow={fillWindow} />
           </Suspense>
         ) : id === 'settings' ? (
-          <Suspense fallback={<div className="p-8 text-center text-xs opacity-60">Loading...</div>}>
+          <Suspense fallback={<AppleLoadingScreen />}>
             <SettingsApp fillWindow={fillWindow} />
           </Suspense>
         ) : (
