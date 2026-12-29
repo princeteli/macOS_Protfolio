@@ -424,7 +424,7 @@ export default function IPhoneLayout() {
                   <button
                     type="button"
                     onClick={() => !editMode && setActiveApp('weather')}
-                    className="w-full h-38 rounded-[24px] bg-linear-to-b from-[#2f6fb8] via-[#4a8ad1] to-[#68a3df] p-3.5 text-left text-white shadow-xl flex flex-col justify-between active:scale-95 transition"
+                    className="w-full h-38 rounded-3xl bg-linear-to-b from-[#2f6fb8] via-[#4a8ad1] to-[#68a3df] p-3.5 text-left text-white shadow-xl flex flex-col justify-between active:scale-95 transition"
                   >
                     <div>
                       <p className="text-[13px] font-semibold truncate">{widgetWeather.city}</p>
@@ -448,7 +448,7 @@ export default function IPhoneLayout() {
                   <button
                     type="button"
                     onClick={() => !editMode && setActiveApp('calendar')}
-                    className={`w-full h-38 rounded-[24px] p-3.5 text-left shadow-xl flex flex-col justify-between active:scale-95 transition ${
+                    className={`w-full h-38 rounded-3xl p-3.5 text-left shadow-xl flex flex-col justify-between active:scale-95 transition ${
                       isDark ? 'bg-[#1c1e26] text-white border border-white/10' : 'bg-white text-slate-900'
                     }`}
                   >
