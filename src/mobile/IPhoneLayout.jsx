@@ -300,7 +300,7 @@ export default function IPhoneLayout() {
         }`}
       >
         <div
-          className={`relative rounded-[18px] ${
+          className={`relative rounded-2xl ${
             isSelected
               ? 'ring-2 ring-sky-400 ring-offset-2 ring-offset-transparent'
               : isDropTarget
@@ -308,20 +308,18 @@ export default function IPhoneLayout() {
               : ''
           }`}
         >
-          {CustomIcon ? (
-            <div className="w-15 h-15 rounded-2xl overflow-hidden shadow-lg pointer-events-none">
+          <div className="w-15 h-15 rounded-2xl overflow-hidden shadow-lg pointer-events-none flex items-center justify-center">
+            {CustomIcon ? (
               <CustomIcon />
-            </div>
-          ) : (
-            <div className="w-15 h-15 rounded-[18px] bg-white/20 backdrop-blur-xl border border-white/25 p-2 shadow-lg flex items-center justify-center pointer-events-none">
+            ) : (
               <img
                 src={app.icon}
                 alt={app.name}
-                className="w-11 h-11 object-contain"
+                className="w-full h-full object-contain scale-110"
                 draggable={false}
               />
-            </div>
-          )}
+            )}
+          </div>
         </div>
         <span className="text-[11px] font-medium text-white drop-shadow text-center leading-tight pointer-events-none">
           {app.name}
@@ -551,9 +549,7 @@ export default function IPhoneLayout() {
                 {DockCustom ? (
                   <DockCustom />
                 ) : (
-                  <div className="w-full h-full bg-white/20 p-1.5 flex items-center justify-center">
-                    <img src={app.icon} alt={app.name} className="w-10 h-10 object-contain" />
-                  </div>
+                  <img src={app.icon} alt={app.name} className="w-full h-full object-contain scale-110" />
                 )}
               </button>
             )
@@ -617,8 +613,8 @@ export default function IPhoneLayout() {
                           <CustomIcon />
                         </div>
                       ) : (
-                        <div className="w-13 h-13 rounded-2xl bg-white/20 p-2 flex items-center justify-center">
-                          <img src={app.icon} alt={app.name} className="w-9 h-9 object-contain" />
+                        <div className="w-13 h-13 rounded-2xl overflow-hidden shadow flex items-center justify-center">
+                          <img src={app.icon} alt={app.name} className="w-full h-full object-contain scale-110" />
                         </div>
                       )}
                       <span className="text-[11px] text-white truncate max-w-full">{app.name}</span>

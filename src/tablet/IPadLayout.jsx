@@ -171,11 +171,11 @@ export default function IPadLayout() {
               onClick={() => setActiveApp(app.id)}
               className="flex flex-col items-center gap-2 group active:scale-95 transition"
             >
-              <div className={`w-18 h-18 rounded-[22px] bg-white/20 backdrop-blur-xl border border-white/25 ${app.customIcon ? 'p-1.5' : 'p-2.5'} shadow-xl group-hover:scale-105 transition flex items-center justify-center`}>
+              <div className="w-18 h-18 rounded-2xl overflow-hidden shadow-xl group-hover:scale-105 transition flex items-center justify-center">
                 {app.customIcon ? (
                   <DockCustomIcon id={app.id} />
                 ) : (
-                  <img src={app.icon} alt={app.name} className="w-12 h-12 object-contain" />
+                  <img src={app.icon} alt={app.name} className="w-full h-full object-contain scale-110" />
                 )}
               </div>
               <span className="text-xs font-medium text-white drop-shadow">{app.name}</span>
