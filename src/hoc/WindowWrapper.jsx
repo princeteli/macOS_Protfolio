@@ -115,23 +115,27 @@ const WindowWrapper = (Component, windowKey) => {
       const el = ref.current
       if (!el) return
       if (maximized) {
-        gsap.to(el, {
-          width:  window.innerWidth,
-          height: window.innerHeight - NAVBAR_H,
-          x: 0, y: 0,
-          duration: 0.35, ease: "power2.inOut",
-          onComplete: () => {
-            el.style.top  = NAVBAR_H + 'px'
-            el.style.left = '0px'
-            draggableRef.current?.update()
-          }
-        })
-      } else if (storedW || storedH) {
-        gsap.to(el, {
-          width:  storedW ?? el.offsetWidth,
-          height: storedH ?? el.offsetHeight,
-          duration: 0.3, ease: "power2.inOut",
-        })
+        const navEl = document.querySelector('nav')
+        const navH = navEl ? Math.round(navEl.getBoundingClientRect().bottom) : NAVBAR_H
+        el.style.setProperty('--navbar-h', `${navH}px`)
+        gsap.killTweensOf(el)
+        gsap.set(el, { x: 0, y: 0 })
+        draggableRef.current?.disable()
+        draggableRef.current?.update()
+      } else {
+        draggableRef.current?.enable()
+        el.style.top = ''
+        el.style.left = ''
+        if (storedW || storedH) {
+          gsap.to(el, {
+            width:  storedW ?? el.offsetWidth,
+            height: storedH ?? el.offsetHeight,
+            duration: 0.25, ease: "power2.inOut",
+            onComplete: () => draggableRef.current?.update(),
+          })
+        } else {
+          draggableRef.current?.update()
+        }
       }
     }, [maximized])
 
@@ -248,14 +252,14 @@ const WindowWrapper = (Component, windowKey) => {
         id={windowKey}
         ref={ref}
         style={{ zIndex, overflow: 'visible' }}
-        className="absolute"
+        className={`absolute ${maximized ? 'window-maximized' : ''}`}
       >
         {/* Inner wrapper keeps overflow:hidden + border-radius for content */}
         <div
           className="window-body"
           style={{
             width:        '100%',
-            height:       storedH ? '100%' : 'auto',
+            height:       (storedH || maximized) ? '100%' : 'auto',
             overflow:     'hidden',
             borderRadius: 'inherit',
           }}

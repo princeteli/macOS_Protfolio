@@ -584,6 +584,42 @@ body {
   border: 1px solid var(--win-border);
 }
 
+.window-maximized {
+  top: var(--navbar-h, 36px) !important;
+  left: 0 !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: 100vw !important;
+  height: calc(100dvh - var(--navbar-h, 36px)) !important;
+  max-width: none !important;
+  max-height: none !important;
+  translate: none !important;
+  transform: none !important;
+  border-radius: 0 !important;
+}
+
+.window-maximized > .window-body {
+  width: 100% !important;
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  border-radius: 0 !important;
+}
+
+.window-maximized > .window-body > #window-header {
+  flex-shrink: 0 !important;
+  border-radius: 0 !important;
+}
+
+.window-maximized > .window-body > :not(#window-header) {
+  width: 100% !important;
+  flex: 1 1 0% !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  border-radius: 0 !important;
+}
+
 #finder .sidebar,
 #photos .sidebar {
   background-color: var(--win-sidebar);
