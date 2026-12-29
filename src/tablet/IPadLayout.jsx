@@ -5,6 +5,7 @@ import { locations } from '#constants'
 import InstallAppButton from '#components/InstallAppButton'
 import AppleLoadingScreen from '#components/AppleLoadingScreen'
 import DockCustomIcon from '#components/DockAppIcons'
+import DynamicIsland from '#components/DynamicIsland'
 import useThemeStore from '#store/theme'
 import useWindowStore from '#store/window'
 
@@ -27,9 +28,11 @@ const MessagesApp = lazy(() => import('../windows/MessagesApp'))
 const SafariApp = lazy(() =>
   import('../windows/Safari').then((m) => ({ default: m.SafariContent }))
 )
+const CameraApp = lazy(() => import('#components/CameraApp'))
 
 const IPAD_APPS = [
   { id: 'finder',     name: 'Projects',   icon: '/images/finder.png' },
+  { id: 'camera',     name: 'Camera',     customIcon: true },
   { id: 'safari',     name: 'Articles',   icon: '/images/safari.png' },
   { id: 'terminal',   name: 'Skills',     icon: '/images/terminal.png' },
   { id: 'about',      name: 'About Me',   customIcon: true },
@@ -71,6 +74,7 @@ export default function IPadLayout() {
   return (
     <div className="relative z-10 flex flex-col justify-between h-dvh w-dvw overflow-hidden text-white select-none">
       {/* ── iPadOS Status Bar ── */}
+      <DynamicIsland variant="ipad" onOpenApp={(id) => setActiveApp(id)} />
       <header className="flex items-center justify-between px-6 py-2.5 text-xs font-semibold tracking-wide bg-black/15 backdrop-blur-md">
         <span>{now.format('h:mm A · ddd MMM D')}</span>
         <span className="text-white/75 font-medium">Prince&apos;s iPadOS</span>
@@ -301,6 +305,10 @@ export default function IPadLayout() {
                 ) : activeApp === 'messages' ? (
                   <div className="h-full rounded-2xl overflow-hidden flex flex-col">
                     <MessagesApp compact />
+                  </div>
+                ) : activeApp === 'camera' ? (
+                  <div className="h-full rounded-2xl overflow-hidden flex flex-col">
+                    <CameraApp />
                   </div>
                 ) : activeApp === 'safari' ? (
                   <div className="h-full rounded-2xl overflow-y-auto flex flex-col">

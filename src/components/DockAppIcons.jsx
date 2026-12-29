@@ -388,6 +388,26 @@ export default function DockCustomIcon({ id }) {
         </svg>
       )
 
+    case 'camera':
+      return (
+        <svg viewBox='0 0 100 100' className='w-full h-full drop-shadow-sm'>
+          <defs>
+            <linearGradient id='camBg' x1='0' y1='0' x2='0' y2='1'>
+              <stop offset='0%' stopColor='#e5e7eb' />
+              <stop offset='100%' stopColor='#9ca3af' />
+            </linearGradient>
+          </defs>
+          <rect x='2' y='2' width='96' height='96' rx='22' fill='url(#camBg)' />
+          <path
+            d='M20 35 C20 31 23 28 27 28 L35 28 L39 22 L61 22 L65 28 L73 28 C77 28 80 31 80 35 L80 71 C80 75 77 78 73 78 L27 78 C23 78 20 75 20 71 Z'
+            fill='#1f2937'
+          />
+          <circle cx='50' cy='53' r='15' fill='#374151' stroke='#d1d5db' strokeWidth='3' />
+          <circle cx='50' cy='53' r='7' fill='#111827' />
+          <circle cx='69' cy='36' r='3' fill='#facc15' />
+        </svg>
+      )
+
     case 'about':
       return (
         <svg viewBox='0 0 100 100' className='w-full h-full drop-shadow-sm'>

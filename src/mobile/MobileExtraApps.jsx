@@ -36,6 +36,7 @@ const MessagesApp = lazy(() => import('../windows/MessagesApp'))
 const SafariApp = lazy(() =>
   import('../windows/Safari').then((m) => ({ default: m.SafariContent }))
 )
+const CameraApp = lazy(() => import('#components/CameraApp'))
 
 /* ─────────────────────────── 1. NOTES APP ─────────────────────────── */
 const DEFAULT_NOTES = [
@@ -561,6 +562,12 @@ export default function MobileExtraApps({ appId }) {
         return (
           <div className="-mx-2 h-[calc(100dvh-160px)] min-h-135">
             <MessagesApp compact />
+          </div>
+        )
+      case 'camera':
+        return (
+          <div className="-mx-2 h-[calc(100dvh-140px)] min-h-0">
+            <CameraApp />
           </div>
         )
       case 'safari':

@@ -5,6 +5,7 @@ import InstallAppButton from '#components/InstallAppButton'
 import AppleLoadingScreen from '#components/AppleLoadingScreen'
 
 import DockCustomIcon from '#components/DockAppIcons'
+import DynamicIsland from '#components/DynamicIsland'
 import useWindowStore from '#store/window'
 import useThemeStore from '#store/theme'
 
@@ -13,6 +14,7 @@ const MobileExtraApps = lazy(() => import('./MobileExtraApps'))
 const CalculatorApp = lazy(() => import('../windows/Calculator'))
 
 const EXTRA_APP_IDS = new Set([
+  'camera',
   'safari',
   'notes',
   'phone',
@@ -33,6 +35,7 @@ const EXTRA_APP_IDS = new Set([
 
 const IPHONE_APPS = [
   { id: 'finder',     name: 'Projects',   icon: '/images/finder.png' },
+  { id: 'camera',     name: 'Camera',     CustomIcon: () => <DockCustomIcon id="camera" /> },
   { id: 'safari',     name: 'Articles',   icon: '/images/safari.png' },
   { id: 'terminal',   name: 'Skills',     icon: '/images/terminal.png' },
   { id: 'about',      name: 'About Me',   CustomIcon: () => <DockCustomIcon id="about" /> },
@@ -73,6 +76,13 @@ const getInitialOrder = () => {
       const allIds = IPHONE_APPS.map((a) => a.id)
       const valid = saved.filter((id) => allIds.includes(id))
       const missing = allIds.filter((id) => !valid.includes(id))
+      // Ensure newly added 'camera' appears on Screen 1 if not yet in saved order
+      if (missing.includes('camera')) {
+        const restMissing = missing.filter((id) => id !== 'camera')
+        const next = [...valid]
+        next.splice(1, 0, 'camera')
+        return [...next, ...restMissing]
+      }
       return [...valid, ...missing]
     }
   } catch {
@@ -147,11 +157,11 @@ export default function IPhoneLayout() {
     .map((id) => IPHONE_APPS.find((a) => a.id === id))
     .filter(Boolean)
 
-  // Split into 3 screens: Screen 1 = 4 apps (below widgets), Screen 2 = 12 apps, Screen 3 = remaining
+  // Split into 3 screens: Screen 1 = 8 apps (2 rows below widgets), Screen 2 = 12 apps, Screen 3 = remaining
   const pages = [
-    orderedApps.slice(0, 4),
-    orderedApps.slice(4, 16),
-    orderedApps.slice(16),
+    orderedApps.slice(0, 8),
+    orderedApps.slice(8, 20),
+    orderedApps.slice(20),
   ]
 
   const swapApps = (fromId, toId) => {
@@ -323,12 +333,11 @@ export default function IPhoneLayout() {
   return (
     <div className="relative z-10 flex flex-col justify-between h-dvh w-dvw overflow-hidden text-white select-none">
       {/* ── iOS Status Bar + Dynamic Island ── */}
-      <header className="flex items-center justify-between px-6 pt-3 pb-2 text-xs font-semibold tracking-tight">
+      <header className="flex items-center justify-between px-6 pt-3 pb-10 text-xs font-semibold tracking-tight">
         <span className="w-12">{time}</span>
 
-        <div className="h-7 w-28 rounded-full bg-black/90 border border-white/10 shadow-inner flex items-center justify-end px-2.5">
-          <span className="w-2 h-2 rounded-full bg-emerald-400/80" />
-        </div>
+        <div className="w-28 h-7 shrink-0" aria-hidden="true" />
+        <DynamicIsland variant="iphone" onOpenApp={(id) => setActiveApp(id)} />
 
         {editMode ? (
           <button
@@ -384,26 +393,26 @@ export default function IPhoneLayout() {
           style={{ transform: `translateX(calc(-${page * 100}% + ${swipeOffset}px))` }}
         >
           {/* Screen 1 */}
-          <div className="w-full shrink-0 h-full px-5 pt-1.5 pb-2 flex flex-col justify-between overflow-hidden">
-            <div className="space-y-2.5">
+          <div className="w-full shrink-0 h-full px-5 pt-1 pb-1 flex flex-col justify-between overflow-y-auto">
+            <div className="space-y-2">
               {/* iOS Profile Widget */}
               <button
                 type="button"
                 onClick={() => !editMode && setActiveApp('about')}
-                className="w-full text-left rounded-3xl bg-linear-to-br from-white/20 via-white/12 to-indigo-500/20 backdrop-blur-2xl border border-white/25 p-3 shadow-xl active:scale-[0.98] transition"
+                className="w-full text-left rounded-3xl bg-linear-to-br from-white/20 via-white/12 to-indigo-500/20 backdrop-blur-2xl border border-white/25 p-2.5 shadow-xl active:scale-[0.98] transition"
               >
                 <div className="flex items-center gap-3">
                   <img
                     src="/images/myImg.png"
                     alt="Prince Teli"
-                    className="w-11 h-11 rounded-2xl object-cover ring-2 ring-white/30"
+                    className="w-10 h-10 rounded-2xl object-cover ring-2 ring-white/30"
                   />
                   <div className="min-w-0">
                     <p className="text-[10px] uppercase tracking-widest text-white/70 font-medium">
                       iOS Portfolio
                     </p>
-                    <h1 className="text-base font-bold text-white truncate">Prince Teli</h1>
-                    <p className="text-xs text-white/80 truncate">Full-Stack Web Developer</p>
+                    <h1 className="text-sm font-bold text-white truncate">Prince Teli</h1>
+                    <p className="text-[11px] text-white/80 truncate">Full-Stack Web Developer</p>
                   </div>
                 </div>
               </button>
@@ -417,7 +426,7 @@ export default function IPhoneLayout() {
                   <button
                     type="button"
                     onClick={() => !editMode && setActiveApp('weather')}
-                    className="w-full h-32 rounded-[22px] bg-linear-to-b from-[#2f6fb8] via-[#4a8ad1] to-[#68a3df] p-3 text-left text-white shadow-xl flex flex-col justify-between active:scale-95 transition"
+                    className="w-full h-28 rounded-[22px] bg-linear-to-b from-[#2f6fb8] via-[#4a8ad1] to-[#68a3df] p-2.5 text-left text-white shadow-xl flex flex-col justify-between active:scale-95 transition"
                   >
                     <div>
                       <p className="text-[11px] font-semibold truncate">{widgetWeather.city}</p>
@@ -441,7 +450,7 @@ export default function IPhoneLayout() {
                   <button
                     type="button"
                     onClick={() => !editMode && setActiveApp('calendar')}
-                    className={`w-full h-32 rounded-[22px] p-2.5 text-left shadow-xl flex flex-col justify-between active:scale-95 transition ${
+                    className={`w-full h-28 rounded-[22px] p-2.5 text-left shadow-xl flex flex-col justify-between active:scale-95 transition ${
                       isDark ? 'bg-[#1c1e26] text-white border border-white/10' : 'bg-white text-slate-900'
                     }`}
                   >
@@ -482,7 +491,7 @@ export default function IPhoneLayout() {
               </div>
             </div>
 
-            <div className="grid grid-cols-4 gap-x-4 gap-y-3 my-auto">
+            <div className="grid grid-cols-4 gap-x-4 gap-y-2.5 my-auto pt-1">
               {pages[0].map(renderAppIcon)}
             </div>
           </div>

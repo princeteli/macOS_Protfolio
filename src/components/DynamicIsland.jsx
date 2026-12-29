@@ -38,7 +38,7 @@ const SIRI_QUICK_PROMPTS = [
   'Open Settings',
 ]
 
-const DynamicIsland = () => {
+const DynamicIsland = ({ variant = 'desktop', onOpenApp }) => {
   const [mode, setMode] = useState('collapsed') // 'collapsed' | 'panel' | 'camera' | 'siri'
   const [panelTab, setPanelTab] = useState('nook') // 'nook' | 'tray'
   const [trackIdx, setTrackIdx] = useState(0)
@@ -174,11 +174,15 @@ const DynamicIsland = () => {
     setTimeout(() => {
       const lower = q.toLowerCase()
       if (lower.includes('finder')) {
-        openWindow('finder')
+        if (onOpenApp) onOpenApp('finder')
+        else openWindow('finder')
         setSiriResponse('Opening Finder for you.')
+        if (onOpenApp) setMode('collapsed')
       } else if (lower.includes('settings')) {
-        openWindow('settings')
+        if (onOpenApp) onOpenApp('settings')
+        else openWindow('settings')
         setSiriResponse('Opening System Settings.')
+        if (onOpenApp) setMode('collapsed')
       } else if (lower.includes('time')) {
         setSiriResponse(`It is currently ${dayjs().format('h:mm A, dddd MMM D')}.`)
       } else if (lower.includes('music')) {
@@ -194,17 +198,25 @@ const DynamicIsland = () => {
   const activeFilterCss = CAMERA_FILTERS.find((f) => f.id === camFilter)?.css || 'none'
   const currentTrack = TRACKS[trackIdx]
 
+  const isIPhone = variant === 'iphone'
+
   return (
     <div
       ref={containerRef}
-      className='fixed top-0 left-1/2 -translate-x-1/2 z-1300 flex flex-col items-center'
+      className={`fixed left-1/2 -translate-x-1/2 z-1300 flex flex-col items-center ${
+        isIPhone ? 'top-2.5' : 'top-0'
+      }`}
     >
-      {/* Collapsed Notch Pill (centered inside Navbar at top-0) */}
+      {/* Collapsed Notch Pill */}
       {mode === 'collapsed' && (
         <div
           onClick={() => setMode('panel')}
           title='Open Dynamic Island'
-          className='group relative w-36 hover:w-42 h-7 rounded-b-2xl bg-[#09090b] border-x border-b border-white/15 shadow-[0_6px_20px_rgba(0,0,0,0.45)] flex items-center justify-center cursor-pointer transition-all duration-300'
+          className={`group relative bg-[#09090b] shadow-[0_6px_20px_rgba(0,0,0,0.45)] flex items-center justify-center cursor-pointer transition-all duration-300 ${
+            isIPhone
+              ? 'w-28 hover:w-32 h-7 rounded-full border border-white/15'
+              : 'w-36 hover:w-42 h-7 rounded-b-2xl border-x border-b border-white/15'
+          }`}
         >
           {/* Center Siri Circle */}
           <button
