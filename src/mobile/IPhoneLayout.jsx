@@ -331,7 +331,7 @@ export default function IPhoneLayout() {
   return (
     <div className="relative z-10 flex flex-col justify-between h-dvh w-dvw overflow-hidden text-white select-none">
       {/* ── iOS Status Bar + Dynamic Island ── */}
-      <header className="flex items-center justify-between px-6 pt-3 pb-10 text-xs font-semibold tracking-tight">
+      <header className="flex items-center justify-between px-6 pt-3 pb-2 text-xs font-semibold tracking-tight">
         <span className="w-12">{time}</span>
 
         <div className="w-28 h-7 shrink-0" aria-hidden="true" />
@@ -397,7 +397,7 @@ export default function IPhoneLayout() {
               <button
                 type="button"
                 onClick={() => !editMode && setActiveApp('about')}
-                className="w-full text-left rounded-3xl bg-linear-to-br from-white/20 via-white/12 to-indigo-500/20 backdrop-blur-2xl border border-white/25 p-3.5 shadow-xl active:scale-[0.98] transition"
+                className="w-full mt-12 text-left rounded-3xl bg-linear-to-br from-white/20 via-white/12 to-indigo-500/20 backdrop-blur-2xl border border-white/25 p-3.5 shadow-xl active:scale-[0.98] transition"
               >
                 <div className="flex items-center gap-3.5">
                   <img
