@@ -27,6 +27,7 @@ import {
 import { locations, socials } from '#constants'
 import { notifyEmailSent } from '#components/ToastNotification'
 import useThemeStore from '#store/theme'
+import useSoundStore from '#store/sound'
 
 const KNOWN_NETWORKS = ['Home 5G', 'iPhone 15 Pro Hotspot']
 const OTHER_NETWORKS = ['Starbucks_Guest', 'Office_Mesh_Ext', 'AirPort_Extreme']
@@ -43,23 +44,11 @@ export default function NavbarMenus({
   const [bluetoothOn, setBluetoothOn] = useState(true)
   const [airdropOn, setAirdropOn] = useState(true)
   const [brightness, setBrightness] = useState(100)
-  const [volume, setVolume] = useState(0)
+  const volume = useSoundStore((s) => s.volume)
+  const setVolume = useSoundStore((s) => s.setVolume)
   const [copiedResume, setCopiedResume] = useState(false)
   const [profileTab, setProfileTab] = useState('overview')
   const { theme, toggleTheme } = useThemeStore()
-
-  // Apply real display brightness & background music volume
-  useEffect(() => {
-    const audio = document.getElementById('portfolio-bg-music')
-    if (!audio) return
-    audio.volume = volume / 100
-    if (volume > 0) {
-      const p = audio.play()
-      if (p && p.catch) p.catch(() => {})
-    } else {
-      audio.pause()
-    }
-  }, [volume])
 
   useEffect(() => {
     document.documentElement.style.filter =

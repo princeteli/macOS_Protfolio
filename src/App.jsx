@@ -13,6 +13,7 @@ import ToastNotification from '#components/ToastNotification'
 import BootLoader from '#components/BootLoader'
 import AppleLoadingScreen from '#components/AppleLoadingScreen'
 import useWindowStore from '#store/window'
+import useSoundStore from '#store/sound'
 
 // ── Lazy-loaded mobile & tablet themes ────────────────────────────────────────
 const IPhoneLayout = lazy(() => import('./mobile/IPhoneLayout'))
@@ -39,23 +40,33 @@ const App = () => {
 
   const device = useDeviceType()
   const windows = useWindowStore((s) => s.windows)
-  const [soundOn, setSoundOn] = useState(false);
+  const volume = useSoundStore((s) => s.volume)
+  const toggleSoundStore = useSoundStore((s) => s.toggleSound)
+  const soundOn = volume > 0
   const videoRef = useRef(null);
   const audioRef = useRef(null);
 
   const toggleSound = () => {
-    const next = !soundOn;
-    setSoundOn(next);
-    const audio = audioRef.current;
-    if (!audio) return;
-    if (next) {
-      audio.volume = 0.6;
-      const p = audio.play();
-      if (p && p.catch) p.catch(() => {});
-    } else {
-      audio.pause();
+    const audio = audioRef.current
+    if (!soundOn && audio) {
+      audio.volume = (useSoundStore.getState().lastNonZeroVolume || 60) / 100
+      const p = audio.play()
+      if (p && p.catch) p.catch(() => {})
     }
+    toggleSoundStore()
   };
+
+  useEffect(() => {
+    const audio = audioRef.current
+    if (!audio) return
+    audio.volume = volume / 100
+    if (volume > 0) {
+      const p = audio.play()
+      if (p && p.catch) p.catch(() => {})
+    } else {
+      audio.pause()
+    }
+  }, [volume])
 
   useEffect(() => {
     const video = videoRef.current;
