@@ -60,6 +60,7 @@ const DEFAULT_NOTES = [
 ]
 
 function MobileNotesApp() {
+  const isDark = useThemeStore((s) => s.theme) === 'dark'
   const [notes, setNotes] = useState(() => {
     try {
       const saved = localStorage.getItem('prince_mobile_notes')
@@ -128,7 +129,9 @@ function MobileNotesApp() {
               prev.map((n) => (n.id === activeNote.id ? { ...n, title: e.target.value } : n))
             )
           }
-          className="w-full bg-transparent text-lg font-bold text-white outline-none"
+          className={`w-full bg-transparent text-lg font-bold outline-none ${
+            isDark ? 'text-white' : 'text-slate-900'
+          }`}
         />
 
         <textarea
@@ -136,14 +139,20 @@ function MobileNotesApp() {
           value={activeNote.body}
           onChange={(e) => updateBody(e.target.value)}
           placeholder="Start typing your note or feedback for Prince..."
-          className="w-full rounded-2xl bg-white/5 border border-white/10 p-3.5 text-sm text-gray-200 outline-none focus:border-amber-400/50 resize-none"
+          className={`w-full rounded-2xl border p-3.5 text-sm outline-none focus:border-amber-400/50 resize-none ${
+            isDark
+              ? 'bg-white/5 border-white/10 text-gray-200'
+              : 'bg-white border-slate-200 text-slate-800 shadow-xs'
+          }`}
         />
 
         <div className="flex items-center gap-2.5">
           <button
             type="button"
             onClick={() => updateBody('')}
-            className="px-3.5 py-2.5 rounded-xl bg-white/10 text-gray-300 text-xs font-medium inline-flex items-center gap-1.5"
+            className={`px-3.5 py-2.5 rounded-xl text-xs font-medium inline-flex items-center gap-1.5 ${
+              isDark ? 'bg-white/10 text-gray-300' : 'bg-slate-200 text-slate-700'
+            }`}
           >
             <Trash2 size={14} /> Clear
           </button>
@@ -200,7 +209,7 @@ function MobileNotesApp() {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-bold text-white">Notes</h3>
+        <h3 className={`text-lg font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>Notes</h3>
         <button
           type="button"
           onClick={createNote}
@@ -216,13 +225,17 @@ function MobileNotesApp() {
             key={note.id}
             type="button"
             onClick={() => setSelectedId(note.id)}
-            className="w-full text-left rounded-2xl bg-white/8 border border-white/10 p-3.5 space-y-1 active:scale-[0.98] transition"
+            className={`w-full text-left rounded-2xl border p-3.5 space-y-1 active:scale-[0.98] transition ${
+              isDark
+                ? 'bg-white/8 border-white/10'
+                : 'bg-white border-slate-200 shadow-xs'
+            }`}
           >
             <div className="flex items-center justify-between gap-2">
-              <p className="text-sm font-semibold text-white truncate">{note.title}</p>
-              <span className="text-[10px] text-amber-400 shrink-0">{note.date}</span>
+              <p className={`text-sm font-semibold truncate ${isDark ? 'text-white' : 'text-slate-900'}`}>{note.title}</p>
+              <span className="text-[10px] text-amber-500 shrink-0">{note.date}</span>
             </div>
-            <p className="text-xs text-gray-400 line-clamp-2">{note.body || 'Empty note...'}</p>
+            <p className={`text-xs line-clamp-2 ${isDark ? 'text-gray-400' : 'text-slate-500'}`}>{note.body || 'Empty note...'}</p>
           </button>
         ))}
       </div>
@@ -383,58 +396,64 @@ function MobileSettingsApp() {
   const darkMode = theme === 'dark'
   const [ambientAudio, setAmbientAudio] = useState(false)
 
+  const cardClass = darkMode
+    ? 'bg-white/8 border-white/10 divide-white/10'
+    : 'bg-white border-slate-200 divide-slate-200 shadow-xs'
+  const labelClass = darkMode ? 'text-gray-200' : 'text-slate-800'
+  const mutedClass = darkMode ? 'text-gray-400' : 'text-slate-500'
+
   return (
     <div className="space-y-5">
       {/* Profile Card */}
-      <div className="rounded-3xl bg-white/8 border border-white/10 p-4 flex items-center gap-3.5">
+      <div className={`rounded-3xl border p-4 flex items-center gap-3.5 ${cardClass}`}>
         <img
           src="/images/myImg.png"
           alt="Prince Teli"
           className="w-13 h-13 rounded-full object-cover ring-2 ring-blue-400/40"
         />
         <div className="min-w-0">
-          <h3 className="text-base font-bold text-white truncate">Prince Teli</h3>
-          <p className="text-xs text-gray-400 truncate">princeteli240@gmail.com</p>
+          <h3 className={`text-base font-bold truncate ${darkMode ? 'text-white' : 'text-slate-900'}`}>Prince Teli</h3>
+          <p className={`text-xs truncate ${mutedClass}`}>princeteli240@gmail.com</p>
         </div>
       </div>
 
       {/* Display & Audio */}
       <div className="space-y-2">
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-400 px-1">
+        <p className={`text-[11px] font-semibold uppercase tracking-wider px-1 ${mutedClass}`}>
           Display &amp; Audio
         </p>
-        <div className="rounded-2xl bg-white/8 border border-white/10 divide-y divide-white/10">
+        <div className={`rounded-2xl border divide-y ${cardClass}`}>
           <div className="flex items-center justify-between px-4 py-3">
-            <span className="flex items-center gap-2.5 text-sm text-gray-200">
+            <span className={`flex items-center gap-2.5 text-sm ${labelClass}`}>
               <Moon size={16} className="text-indigo-400" /> Dark Appearance
             </span>
             <button
               type="button"
               onClick={toggleTheme}
               className={`w-11 h-6 rounded-full p-0.5 transition ${
-                darkMode ? 'bg-emerald-500' : 'bg-gray-600'
+                darkMode ? 'bg-emerald-500' : 'bg-slate-300'
               }`}
             >
               <div
-                className={`w-5 h-5 rounded-full bg-white transition-transform ${
+                className={`w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
                   darkMode ? 'translate-x-5' : 'translate-x-0'
                 }`}
               />
             </button>
           </div>
           <div className="flex items-center justify-between px-4 py-3">
-            <span className="flex items-center gap-2.5 text-sm text-gray-200">
+            <span className={`flex items-center gap-2.5 text-sm ${labelClass}`}>
               <Volume2 size={16} className="text-rose-400" /> Ambient Theme Audio
             </span>
             <button
               type="button"
               onClick={() => setAmbientAudio((v) => !v)}
               className={`w-11 h-6 rounded-full p-0.5 transition ${
-                ambientAudio ? 'bg-emerald-500' : 'bg-gray-600'
+                ambientAudio ? 'bg-emerald-500' : darkMode ? 'bg-gray-600' : 'bg-slate-300'
               }`}
             >
               <div
-                className={`w-5 h-5 rounded-full bg-white transition-transform ${
+                className={`w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
                   ambientAudio ? 'translate-x-5' : 'translate-x-0'
                 }`}
               />
@@ -445,21 +464,21 @@ function MobileSettingsApp() {
 
       {/* System Info */}
       <div className="space-y-2">
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-400 px-1">
+        <p className={`text-[11px] font-semibold uppercase tracking-wider px-1 ${mutedClass}`}>
           System &amp; Architecture
         </p>
-        <div className="rounded-2xl bg-white/8 border border-white/10 divide-y divide-white/10 text-xs">
+        <div className={`rounded-2xl border divide-y text-xs ${cardClass}`}>
           <div className="flex items-center justify-between px-4 py-3">
-            <span className="flex items-center gap-2 text-gray-300"><Smartphone size={14} /> Portfolio OS</span>
-            <span className="text-gray-400">iOS 18.2 (Prince)</span>
+            <span className={`flex items-center gap-2 ${labelClass}`}><Smartphone size={14} /> Portfolio OS</span>
+            <span className={mutedClass}>iOS 18.2 (Prince)</span>
           </div>
           <div className="flex items-center justify-between px-4 py-3">
-            <span className="flex items-center gap-2 text-gray-300"><Cpu size={14} /> Framework</span>
-            <span className="text-gray-400">React 19 + Vite 8</span>
+            <span className={`flex items-center gap-2 ${labelClass}`}><Cpu size={14} /> Framework</span>
+            <span className={mutedClass}>React 19 + Vite 8</span>
           </div>
           <div className="flex items-center justify-between px-4 py-3">
-            <span className="flex items-center gap-2 text-gray-300"><Layers size={14} /> State Engine</span>
-            <span className="text-gray-400">Zustand + Immer</span>
+            <span className={`flex items-center gap-2 ${labelClass}`}><Layers size={14} /> State Engine</span>
+            <span className={mutedClass}>Zustand + Immer</span>
           </div>
         </div>
       </div>

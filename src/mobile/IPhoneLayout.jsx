@@ -6,6 +6,7 @@ import AppleLoadingScreen from '#components/AppleLoadingScreen'
 
 import DockCustomIcon from '#components/DockAppIcons'
 import useWindowStore from '#store/window'
+import useThemeStore from '#store/theme'
 
 const MobileAppContent = lazy(() => import('#components/MobileAppContent'))
 const MobileExtraApps = lazy(() => import('./MobileExtraApps'))
@@ -220,6 +221,7 @@ export default function IPhoneLayout() {
   }
 
   const currentMeta = IPHONE_APPS.find((a) => a.id === activeApp)
+  const isDark = useThemeStore((s) => s.theme) === 'dark'
 
   const renderAppIcon = (app) => {
     const CustomIcon = app.CustomIcon
@@ -431,15 +433,15 @@ export default function IPhoneLayout() {
       {/* ── Full-Screen iOS App Sheet ── */}
       {activeApp && (
         <div
-          className={`fixed inset-0 z-50 flex flex-col animate-[fadeIn_0.2s_ease-out] ${
-            EXTRA_APP_IDS.has(activeApp) ? 'bg-[#0d0d0f] text-white' : 'bg-white text-gray-900'
+          className={`fixed inset-0 z-50 flex flex-col animate-[fadeIn_0.2s_ease-out] transition-colors ${
+            isDark ? 'bg-[#0d0d0f] text-white' : 'bg-[#f2f2f7] text-slate-900'
           }`}
         >
           <div
-            className={`flex items-center justify-between px-4 py-3 border-b backdrop-blur-md ${
-              EXTRA_APP_IDS.has(activeApp)
+            className={`flex items-center justify-between px-4 py-3 border-b backdrop-blur-md transition-colors ${
+              isDark
                 ? 'border-white/10 bg-[#16181e]/90'
-                : 'border-gray-200 bg-gray-50/90'
+                : 'border-slate-200 bg-white/90'
             }`}
           >
             <button
@@ -452,7 +454,7 @@ export default function IPhoneLayout() {
             </button>
             <h2
               className={`text-sm font-bold ${
-                EXTRA_APP_IDS.has(activeApp) ? 'text-white' : 'text-gray-900'
+                isDark ? 'text-white' : 'text-slate-900'
               }`}
             >
               {currentMeta?.name}
@@ -461,9 +463,9 @@ export default function IPhoneLayout() {
               type="button"
               onClick={() => setActiveApp(null)}
               className={`p-1.5 rounded-full ${
-                EXTRA_APP_IDS.has(activeApp)
+                isDark
                   ? 'bg-white/10 text-gray-300'
-                  : 'bg-gray-200/80 text-gray-600'
+                  : 'bg-slate-200/80 text-slate-600'
               }`}
               aria-label="Close"
             >

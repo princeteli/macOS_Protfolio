@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { locations, techStack, socials, gallery } from '#constants'
 import { Check, ChevronLeft, Download, ExternalLink, FileText, Folder, Globe, Mail } from 'lucide-react'
 import { notifyEmailSent } from '#components/ToastNotification'
+import useThemeStore from '#store/theme'
 import { Document, Page, pdfjs } from 'react-pdf'
 import 'react-pdf/dist/Page/AnnotationLayer.css'
 import 'react-pdf/dist/Page/TextLayer.css'
@@ -13,7 +14,7 @@ pdfjs.GlobalWorkerOptions.workerSrc = new URL(
 
 const projects = locations.work?.children ?? []
 
-const ProjectsView = ({ isTablet, onOpenInSafari }) => {
+const ProjectsView = ({ isTablet, onOpenInSafari, isDark }) => {
   const [selectedProject, setSelectedProject] = useState(isTablet ? projects[0] ?? null : null)
 
   const renderProjectDetail = (project) => {
@@ -36,8 +37,8 @@ const ProjectsView = ({ isTablet, onOpenInSafari }) => {
         <div className="flex items-center gap-3">
           <img src="/images/folder.png" alt={project.name} className="w-12 h-12 object-contain" />
           <div>
-            <h3 className="text-lg font-bold text-gray-900">{project.name}</h3>
-            <p className="text-xs text-gray-500">{project.children?.length ?? 0} items</p>
+            <h3 className={`text-lg font-bold ${isDark ? 'text-white' : 'text-gray-900'}`}>{project.name}</h3>
+            <p className={`text-xs ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>{project.children?.length ?? 0} items</p>
           </div>
         </div>
 
@@ -70,12 +71,12 @@ const ProjectsView = ({ isTablet, onOpenInSafari }) => {
           ))}
 
         {txtFile && (
-          <div className="rounded-2xl bg-gray-50 border border-gray-200/80 p-4 space-y-2.5">
-            <div className="flex items-center gap-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+          <div className={`rounded-2xl border p-4 space-y-2.5 ${isDark ? 'bg-white/6 border-white/10' : 'bg-gray-50 border-gray-200/80'}`}>
+            <div className={`flex items-center gap-2 text-xs font-semibold uppercase tracking-wider ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
               <FileText size={14} />
               {txtFile.name}
             </div>
-            <div className="space-y-2.5 text-sm text-gray-700 leading-relaxed">
+            <div className={`space-y-2.5 text-sm leading-relaxed ${isDark ? 'text-gray-200' : 'text-gray-700'}`}>
               {txtFile.description?.map((para, idx) => {
                 const isHeading = /^(1\.|2\.|3\.)\s/.test(para)
                 if (isHeading) {
@@ -144,10 +145,12 @@ const ProjectsView = ({ isTablet, onOpenInSafari }) => {
           key={project.id}
           type="button"
           onClick={() => setSelectedProject(project)}
-          className="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-gray-50 border border-gray-200/80 active:scale-95 transition text-center"
+          className={`flex flex-col items-center justify-center gap-2 p-4 rounded-2xl border active:scale-95 transition text-center ${
+            isDark ? 'bg-white/8 border-white/10' : 'bg-white border-gray-200/80 shadow-xs'
+          }`}
         >
           <img src="/images/folder.png" alt={project.name} className="w-14 h-14 object-contain" />
-          <span className="text-xs font-semibold text-gray-800 line-clamp-2">{project.name}</span>
+          <span className={`text-xs font-semibold line-clamp-2 ${isDark ? 'text-gray-100' : 'text-gray-800'}`}>{project.name}</span>
         </button>
       ))}
     </div>
@@ -185,7 +188,7 @@ const SkillsView = () => (
   </div>
 )
 
-const AboutView = () => (
+const AboutView = ({ isDark }) => (
   <div className="space-y-5">
     <div className="flex items-center gap-4">
       <img
@@ -194,12 +197,12 @@ const AboutView = () => (
         className="w-16 h-16 rounded-full object-cover ring-2 ring-blue-500/30"
       />
       <div>
-        <h3 className="text-lg font-bold text-gray-900">Prince Teli</h3>
-        <p className="text-sm text-gray-500">Full-Stack Web Developer</p>
+        <h3 className={`text-lg font-bold ${isDark ? 'text-white' : 'text-gray-900'}`}>Prince Teli</h3>
+        <p className={`text-sm ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>Full-Stack Web Developer</p>
       </div>
     </div>
 
-    <div className="space-y-2.5 text-sm text-gray-700 leading-relaxed">
+    <div className={`space-y-2.5 text-sm leading-relaxed ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
       <p>
         Hey! I&apos;m Prince 👋, a web developer who enjoys building sleek, interactive websites that actually work well.
       </p>
@@ -217,7 +220,9 @@ const AboutView = () => (
         {techStack.flatMap(({ items }) => items).map((tech, i) => (
           <span
             key={i}
-            className="px-2.5 py-1 rounded-full bg-gray-100 text-gray-700 text-xs font-medium"
+            className={`px-2.5 py-1 rounded-full text-xs font-medium ${
+              isDark ? 'bg-white/10 text-gray-200' : 'bg-gray-200/80 text-gray-700'
+            }`}
           >
             {tech}
           </span>
@@ -227,22 +232,24 @@ const AboutView = () => (
   </div>
 )
 
-const ContactView = () => (
+const ContactView = ({ isDark }) => (
   <div className="space-y-5">
     <div className="flex items-center gap-4">
       <img src="/images/myImg.png" alt="Prince" className="w-16 h-16 rounded-full object-cover" />
       <div>
-        <h3 className="text-lg font-bold text-gray-900">Let&apos;s Connect</h3>
-        <p className="text-xs text-gray-500">Got an idea or wanna talk tech? I&apos;m in.</p>
+        <h3 className={`text-lg font-bold ${isDark ? 'text-white' : 'text-gray-900'}`}>Let&apos;s Connect</h3>
+        <p className={`text-xs ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>Got an idea or wanna talk tech? I&apos;m in.</p>
       </div>
     </div>
 
     <a
       href="mailto:princeteli240@gmail.com"
       onClick={() => notifyEmailSent('princeteli240@gmail.com')}
-      className="flex items-center gap-3 p-3.5 rounded-2xl bg-gray-100 text-gray-800 text-sm font-medium"
+      className={`flex items-center gap-3 p-3.5 rounded-2xl text-sm font-medium ${
+        isDark ? 'bg-white/10 text-gray-100' : 'bg-white text-gray-800 shadow-xs'
+      }`}
     >
-      <Mail size={18} className="text-blue-600" />
+      <Mail size={18} className="text-blue-500" />
       <span className="truncate">princeteli240@gmail.com</span>
     </a>
 
@@ -344,14 +351,19 @@ const ResumeView = () => {
   )
 }
 
-const ArchiveView = () => {
+const ArchiveView = ({ isDark }) => {
   const trashItems = locations.trash?.children ?? []
   return (
     <div className="grid grid-cols-2 gap-3">
       {trashItems.map((item) => (
-        <div key={item.id} className="rounded-2xl bg-gray-50 border border-gray-200 p-3 space-y-2 text-center">
+        <div
+          key={item.id}
+          className={`rounded-2xl border p-3 space-y-2 text-center ${
+            isDark ? 'bg-white/8 border-white/10' : 'bg-white border-gray-200 shadow-xs'
+          }`}
+        >
           <img src={item.imageUrl} alt={item.name} className="w-full h-28 object-cover rounded-xl" />
-          <p className="text-xs font-medium text-gray-700 truncate">{item.name}</p>
+          <p className={`text-xs font-medium truncate ${isDark ? 'text-gray-200' : 'text-gray-700'}`}>{item.name}</p>
         </div>
       ))}
     </div>
@@ -360,22 +372,23 @@ const ArchiveView = () => {
 
 export default function MobileAppContent({ appId, variant = 'iphone', onOpenInSafari }) {
   const isTablet = variant === 'ipad'
+  const isDark = useThemeStore((s) => s.theme) === 'dark'
 
   switch (appId) {
     case 'finder':
-      return <ProjectsView isTablet={isTablet} onOpenInSafari={onOpenInSafari} />
+      return <ProjectsView isTablet={isTablet} onOpenInSafari={onOpenInSafari} isDark={isDark} />
     case 'terminal':
       return <SkillsView />
     case 'about':
-      return <AboutView />
+      return <AboutView isDark={isDark} />
     case 'contact':
-      return <ContactView />
+      return <ContactView isDark={isDark} />
     case 'photos':
       return <PhotosView />
     case 'resume':
       return <ResumeView />
     case 'trash':
-      return <ArchiveView />
+      return <ArchiveView isDark={isDark} />
     default:
       return null
   }
