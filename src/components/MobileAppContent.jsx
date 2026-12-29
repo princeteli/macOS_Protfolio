@@ -13,7 +13,7 @@ pdfjs.GlobalWorkerOptions.workerSrc = new URL(
 
 const projects = locations.work?.children ?? []
 
-const ProjectsView = ({ isTablet }) => {
+const ProjectsView = ({ isTablet, onOpenInSafari }) => {
   const [selectedProject, setSelectedProject] = useState(isTablet ? projects[0] ?? null : null)
 
   const renderProjectDetail = (project) => {
@@ -41,20 +41,33 @@ const ProjectsView = ({ isTablet }) => {
           </div>
         </div>
 
-        {urlFile?.href && (
-          <a
-            href={urlFile.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-between w-full px-4 py-3 rounded-2xl bg-blue-600 text-white font-medium text-sm shadow-sm active:scale-[0.99] transition"
-          >
-            <span className="flex items-center gap-2 truncate">
-              <Globe size={16} />
-              {urlFile.name}
-            </span>
-            <ExternalLink size={16} className="shrink-0" />
-          </a>
-        )}
+        {urlFile?.href &&
+          (onOpenInSafari ? (
+            <button
+              type="button"
+              onClick={() => onOpenInSafari(urlFile.href, urlFile.name)}
+              className="flex items-center justify-between w-full px-4 py-3 rounded-2xl bg-blue-600 text-white font-medium text-sm shadow-sm active:scale-[0.99] transition cursor-pointer"
+            >
+              <span className="flex items-center gap-2 truncate">
+                <Globe size={16} />
+                {urlFile.name}
+              </span>
+              <ExternalLink size={16} className="shrink-0" />
+            </button>
+          ) : (
+            <a
+              href={urlFile.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-between w-full px-4 py-3 rounded-2xl bg-blue-600 text-white font-medium text-sm shadow-sm active:scale-[0.99] transition"
+            >
+              <span className="flex items-center gap-2 truncate">
+                <Globe size={16} />
+                {urlFile.name}
+              </span>
+              <ExternalLink size={16} className="shrink-0" />
+            </a>
+          ))}
 
         {txtFile && (
           <div className="rounded-2xl bg-gray-50 border border-gray-200/80 p-4 space-y-2.5">
@@ -345,12 +358,12 @@ const ArchiveView = () => {
   )
 }
 
-export default function MobileAppContent({ appId, variant = 'iphone' }) {
+export default function MobileAppContent({ appId, variant = 'iphone', onOpenInSafari }) {
   const isTablet = variant === 'ipad'
 
   switch (appId) {
     case 'finder':
-      return <ProjectsView isTablet={isTablet} />
+      return <ProjectsView isTablet={isTablet} onOpenInSafari={onOpenInSafari} />
     case 'terminal':
       return <SkillsView />
     case 'about':

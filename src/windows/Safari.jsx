@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { WindowControls } from '#components'
 import { blogPosts, locations, techStack, youtubeVideos } from '#constants'
 import WindowWrapper from '#hoc/WindowWrapper'
+import useWindowStore from '#store/window'
 import {
   BookOpen,
   ChevronLeft,
@@ -34,6 +35,7 @@ const Safari = ({ compact = false }) => {
   const [ytCategory, setYtCategory] = useState('All')
   const [ytQuery, setYtQuery] = useState('')
 
+  const safariData = useWindowStore((s) => s.windows.safari?.data)
   const projects = locations.work?.children ?? []
   const activeTab = tabs.find((t) => t.id === activeTabId) ?? START_TAB
 
@@ -46,6 +48,14 @@ const Safari = ({ compact = false }) => {
     setActiveTabId(tab.id)
     setAddressInput(tab.url || '')
   }
+
+  useEffect(() => {
+    if (!safariData?.url) return
+    const tabId = safariData.id || `url-${safariData.url}`
+    const title =
+      safariData.title || safariData.url.replace(/^https?:\/\//, '').split('/')[0]
+    openTab({ id: tabId, title, type: 'iframe', url: safariData.url })
+  }, [safariData?.ts, safariData?.url])
 
   const closeTab = (id, e) => {
     e.stopPropagation()

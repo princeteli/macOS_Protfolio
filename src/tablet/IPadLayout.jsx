@@ -6,6 +6,7 @@ import InstallAppButton from '#components/InstallAppButton'
 import AppleLoadingScreen from '#components/AppleLoadingScreen'
 import DockCustomIcon from '#components/DockAppIcons'
 import useThemeStore from '#store/theme'
+import useWindowStore from '#store/window'
 
 const MobileAppContent = lazy(() => import('#components/MobileAppContent'))
 const CalculatorApp = lazy(() => import('../windows/Calculator'))
@@ -300,7 +301,19 @@ export default function IPadLayout() {
                     <SafariApp compact />
                   </div>
                 ) : (
-                  <MobileAppContent appId={activeApp} variant="ipad" />
+                  <MobileAppContent
+                    appId={activeApp}
+                    variant="ipad"
+                    onOpenInSafari={(url, title) => {
+                      useWindowStore.getState().openWindow('safari', {
+                        id: `project-${url}`,
+                        title,
+                        url,
+                        ts: Date.now(),
+                      })
+                      setActiveApp('safari')
+                    }}
+                  />
                 )}
               </Suspense>
             </div>

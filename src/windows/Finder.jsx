@@ -52,7 +52,16 @@ const Finder = () => {
       setConfirmLink(item)
       return
     }
-    if (['fig', 'url'].includes(item.fileType) && item.href) return window.open(item.href, "_blank", "noopener,noreferrer")
+    if (item.fileType === 'url' && item.href) {
+      openWindow('safari', {
+        id: `project-${item.href}`,
+        title: item.name,
+        url: item.href,
+        ts: Date.now(),
+      })
+      return
+    }
+    if (item.fileType === 'fig' && item.href) return window.open(item.href, "_blank", "noopener,noreferrer")
 
     openWindow(`${item.fileType}${item.kind}`, item)
   }

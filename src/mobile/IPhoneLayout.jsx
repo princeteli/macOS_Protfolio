@@ -5,6 +5,7 @@ import InstallAppButton from '#components/InstallAppButton'
 import AppleLoadingScreen from '#components/AppleLoadingScreen'
 
 import DockCustomIcon from '#components/DockAppIcons'
+import useWindowStore from '#store/window'
 
 const MobileAppContent = lazy(() => import('#components/MobileAppContent'))
 const MobileExtraApps = lazy(() => import('./MobileExtraApps'))
@@ -479,7 +480,19 @@ export default function IPhoneLayout() {
               ) : EXTRA_APP_IDS.has(activeApp) ? (
                 <MobileExtraApps appId={activeApp} />
               ) : (
-                <MobileAppContent appId={activeApp} variant="iphone" />
+                <MobileAppContent
+                  appId={activeApp}
+                  variant="iphone"
+                  onOpenInSafari={(url, title) => {
+                    useWindowStore.getState().openWindow('safari', {
+                      id: `project-${url}`,
+                      title,
+                      url,
+                      ts: Date.now(),
+                    })
+                    setActiveApp('safari')
+                  }}
+                />
               )}
             </Suspense>
           </div>
