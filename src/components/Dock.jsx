@@ -13,7 +13,7 @@ import LaunchpadOverlay from '#components/LaunchpadOverlay'
 //  dork bottom me icons appes show karne ki liye 
 const Dock = () => {
   //   open window / clossw indow impoet kiya 
-  const { openWindow, closeWindow, windows } = useWindowStore()
+  const { openWindow, closeWindow, restoreWindow, focusWindow, windows } = useWindowStore()
   const isMusicPlaying = useMusicStore((s) => s.isPlaying)
   const waveBars = useMusicStore((s) => s.bars)
   const [launchpadOpen, setLaunchpadOpen] = useState(false)
@@ -93,7 +93,12 @@ const Dock = () => {
 
     if (app.windowKey) {
       if (windowState.isOpen && windowState.data?.id === app.id) {
-        closeWindow(targetKey)
+        if (windowState.minimized) {
+          restoreWindow(targetKey)
+          focusWindow(targetKey)
+        } else {
+          closeWindow(targetKey)
+        }
       } else {
         openWindow(targetKey, { id: app.id, name: app.name })
       }
@@ -101,7 +106,12 @@ const Dock = () => {
     }
 
     if (windowState.isOpen) {
-      closeWindow(targetKey)
+      if (windowState.minimized) {
+        restoreWindow(targetKey)
+        focusWindow(targetKey)
+      } else {
+        closeWindow(targetKey)
+      }
     } else {
       openWindow(targetKey)
     }
@@ -137,6 +147,12 @@ const Dock = () => {
                 : windowKey
                 ? Boolean(windows[windowKey]?.isOpen && windows[windowKey]?.data?.id === id)
                 : Boolean(windows[id]?.isOpen)
+            const isMinimized =
+              id === 'launchpad'
+                ? false
+                : windowKey
+                ? Boolean(isOpen && windows[windowKey]?.minimized)
+                : Boolean(isOpen && windows[id]?.minimized)
 
             return (
               <React.Fragment key={id}>
@@ -169,7 +185,11 @@ const Dock = () => {
                   </button>
                   {isOpen && (
                     <span
-                      className='w-1.5 h-1.5 rounded-full bg-gray-300/90 mt-1 shadow-xs'
+                      className={
+                        isMinimized
+                          ? 'w-3.5 h-0.5 rounded-full bg-white/90 mt-1 shadow-xs'
+                          : 'w-1.5 h-1.5 rounded-full bg-gray-300/90 mt-1 shadow-xs'
+                      }
                       aria-hidden="true"
                     />
                   )}
