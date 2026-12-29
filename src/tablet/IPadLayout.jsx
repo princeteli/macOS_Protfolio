@@ -32,7 +32,7 @@ const IPAD_APPS = [
   { id: 'finder',     name: 'Projects',   icon: '/images/finder.png' },
   { id: 'safari',     name: 'Articles',   icon: '/images/safari.png' },
   { id: 'terminal',   name: 'Skills',     icon: '/images/terminal.png' },
-  { id: 'about',      name: 'About Me',   icon: '/images/safari.png' },
+  { id: 'about',      name: 'About Me',   customIcon: true },
   { id: 'resume',     name: 'Resume',     icon: '/images/pdf.png' },
   { id: 'photos',     name: 'Gallery',    icon: '/images/photos.png' },
   { id: 'contact',    name: 'Contact',    icon: '/images/contact.png' },
@@ -193,7 +193,13 @@ export default function IPadLayout() {
               }`}
               title={app.name}
             >
-              <img src={app.icon} alt={app.name} className="w-10 h-10 object-contain" />
+              {app.customIcon ? (
+                <div className="w-10 h-10">
+                  <DockCustomIcon id={app.id} />
+                </div>
+              ) : (
+                <img src={app.icon} alt={app.name} className="w-10 h-10 object-contain" />
+              )}
             </button>
           ))}
         </div>

@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import dayjs from 'dayjs'
-import { Wifi, Battery, Signal, ChevronLeft, X, Check } from 'lucide-react'
+import { Wifi, Signal, ChevronLeft, X, Check, Search, Sun } from 'lucide-react'
 import InstallAppButton from '#components/InstallAppButton'
 import AppleLoadingScreen from '#components/AppleLoadingScreen'
 
@@ -35,7 +35,7 @@ const IPHONE_APPS = [
   { id: 'finder',     name: 'Projects',   icon: '/images/finder.png' },
   { id: 'safari',     name: 'Articles',   icon: '/images/safari.png' },
   { id: 'terminal',   name: 'Skills',     icon: '/images/terminal.png' },
-  { id: 'about',      name: 'About Me',   icon: '/images/safari.png' },
+  { id: 'about',      name: 'About Me',   CustomIcon: () => <DockCustomIcon id="about" /> },
   { id: 'resume',     name: 'Resume',     icon: '/images/pdf.png' },
   { id: 'photos',     name: 'Gallery',    icon: '/images/photos.png' },
   { id: 'contact',    name: 'Contact',    icon: '/images/contact.png' },
@@ -58,10 +58,10 @@ const IPHONE_APPS = [
 ]
 
 const DOCK_APPS = [
-  { id: 'finder',   name: 'Projects', icon: '/images/finder.png' },
-  { id: 'terminal', name: 'Skills',   icon: '/images/terminal.png' },
-  { id: 'photos',   name: 'Gallery',  icon: '/images/photos.png' },
-  { id: 'contact',  name: 'Contact',  icon: '/images/contact.png' },
+  { id: 'phone',    name: 'Phone',    CustomIcon: () => <DockCustomIcon id="phone" /> },
+  { id: 'safari',   name: 'Safari',   icon: '/images/safari.png' },
+  { id: 'messages', name: 'Messages', CustomIcon: () => <DockCustomIcon id="messages" /> },
+  { id: 'music',    name: 'Music',    CustomIcon: () => <DockCustomIcon id="music" /> },
 ]
 
 const STORAGE_KEY = 'ios_app_order_v1'
@@ -92,6 +92,9 @@ export default function IPhoneLayout() {
   const [selectedId, setSelectedId] = useState(null)
   const [draggedId, setDraggedId] = useState(null)
   const [hoverTargetId, setHoverTargetId] = useState(null)
+  const [searchOpen, setSearchOpen] = useState(false)
+  const [searchQuery, setSearchQuery] = useState('')
+  const [widgetWeather, setWidgetWeather] = useState({ temp: 24, high: 28, low: 19, label: 'Partly Cloudy', city: 'Your Location' })
 
   const holdTimerRef = useRef(null)
   const justEnteredEditRef = useRef(false)
@@ -101,6 +104,35 @@ export default function IPhoneLayout() {
   useEffect(() => {
     const id = setInterval(() => setTime(dayjs().format('h:mm')), 15000)
     return () => clearInterval(id)
+  }, [])
+
+  // Fetch live weather for iOS Weather widget
+  useEffect(() => {
+    if (!navigator.geolocation) return
+    navigator.geolocation.getCurrentPosition(
+      async ({ coords }) => {
+        try {
+          const res = await fetch(
+            `https://api.open-meteo.com/v1/forecast?latitude=${coords.latitude}&longitude=${coords.longitude}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto`
+          )
+          const data = await res.json()
+          const cur = Math.round(data?.current?.temperature_2m ?? 24)
+          const hi = Math.round(data?.daily?.temperature_2m_max?.[0] ?? cur + 3)
+          const lo = Math.round(data?.daily?.temperature_2m_min?.[0] ?? cur - 4)
+          setWidgetWeather({
+            temp: cur,
+            high: hi,
+            low: lo,
+            label: cur >= 28 ? 'Sunny' : cur >= 18 ? 'Partly Cloudy' : 'Cool & Clear',
+            city: 'Current Location',
+          })
+        } catch {
+          // keep fallback
+        }
+      },
+      () => {},
+      { timeout: 6000 }
+    )
   }, [])
 
   useEffect(() => {
@@ -115,10 +147,10 @@ export default function IPhoneLayout() {
     .map((id) => IPHONE_APPS.find((a) => a.id === id))
     .filter(Boolean)
 
-  // Split into 3 screens: Screen 1 = 8 apps (below widget), Screen 2 = 8 apps, Screen 3 = remaining
+  // Split into 3 screens: Screen 1 = 4 apps (below widgets), Screen 2 = 12 apps, Screen 3 = remaining
   const pages = [
-    orderedApps.slice(0, 8),
-    orderedApps.slice(8, 16),
+    orderedApps.slice(0, 4),
+    orderedApps.slice(4, 16),
     orderedApps.slice(16),
   ]
 
@@ -312,10 +344,12 @@ export default function IPhoneLayout() {
             <Check size={12} /> Done
           </button>
         ) : (
-          <div className="flex items-center gap-1.5 w-12 justify-end">
+          <div className="flex items-center gap-1.5 justify-end">
             <Signal size={13} />
             <Wifi size={13} />
-            <Battery size={15} />
+            <span className="px-1.5 py-0.5 rounded-md bg-white/90 text-black text-[10px] font-bold leading-none">
+              76
+            </span>
           </div>
         )}
       </header>
@@ -350,19 +384,19 @@ export default function IPhoneLayout() {
           style={{ transform: `translateX(calc(-${page * 100}% + ${swipeOffset}px))` }}
         >
           {/* Screen 1 */}
-          <div className="w-full shrink-0 h-full px-5 pt-2 pb-2 flex flex-col justify-between overflow-hidden">
-            <div className="space-y-3">
+          <div className="w-full shrink-0 h-full px-5 pt-1.5 pb-2 flex flex-col justify-between overflow-hidden">
+            <div className="space-y-2.5">
               {/* iOS Profile Widget */}
               <button
                 type="button"
                 onClick={() => !editMode && setActiveApp('about')}
-                className="w-full text-left rounded-3xl bg-linear-to-br from-white/20 via-white/12 to-indigo-500/20 backdrop-blur-2xl border border-white/25 p-3.5 shadow-xl active:scale-[0.98] transition"
+                className="w-full text-left rounded-3xl bg-linear-to-br from-white/20 via-white/12 to-indigo-500/20 backdrop-blur-2xl border border-white/25 p-3 shadow-xl active:scale-[0.98] transition"
               >
-                <div className="flex items-center gap-3.5">
+                <div className="flex items-center gap-3">
                   <img
                     src="/images/myImg.png"
                     alt="Prince Teli"
-                    className="w-12 h-12 rounded-2xl object-cover ring-2 ring-white/30"
+                    className="w-11 h-11 rounded-2xl object-cover ring-2 ring-white/30"
                   />
                   <div className="min-w-0">
                     <p className="text-[10px] uppercase tracking-widest text-white/70 font-medium">
@@ -375,9 +409,80 @@ export default function IPhoneLayout() {
               </button>
 
               <InstallAppButton variant="iphone" />
+
+              {/* 2-Column iOS Weather + Calendar Widgets */}
+              <div className="grid grid-cols-2 gap-3 pt-0.5">
+                {/* Weather Widget */}
+                <div className="flex flex-col items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() => !editMode && setActiveApp('weather')}
+                    className="w-full h-32 rounded-[22px] bg-linear-to-b from-[#2f6fb8] via-[#4a8ad1] to-[#68a3df] p-3 text-left text-white shadow-xl flex flex-col justify-between active:scale-95 transition"
+                  >
+                    <div>
+                      <p className="text-[11px] font-semibold truncate">{widgetWeather.city}</p>
+                      <p className="text-3xl font-light tracking-tight leading-none mt-0.5">
+                        {widgetWeather.temp}°
+                      </p>
+                    </div>
+                    <div>
+                      <Sun size={13} className="text-amber-300 mb-0.5" />
+                      <p className="text-[10px] font-medium leading-tight">{widgetWeather.label}</p>
+                      <p className="text-[9px] text-white/85">
+                        H:{widgetWeather.high}° L:{widgetWeather.low}°
+                      </p>
+                    </div>
+                  </button>
+                  <span className="text-[10px] font-medium text-white/95 drop-shadow">Weather</span>
+                </div>
+
+                {/* Mini Calendar Widget */}
+                <div className="flex flex-col items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() => !editMode && setActiveApp('calendar')}
+                    className={`w-full h-32 rounded-[22px] p-2.5 text-left shadow-xl flex flex-col justify-between active:scale-95 transition ${
+                      isDark ? 'bg-[#1c1e26] text-white border border-white/10' : 'bg-white text-slate-900'
+                    }`}
+                  >
+                    <p className="text-[10px] font-bold tracking-wider text-rose-500 uppercase">
+                      {dayjs().format('MMMM')}
+                    </p>
+                    <div className="grid grid-cols-7 gap-y-0.5 text-center text-[8px] font-semibold">
+                      {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, i) => (
+                        <span key={i} className="opacity-45">{d}</span>
+                      ))}
+                      {(() => {
+                        const now = dayjs()
+                        const start = now.startOf('month').day()
+                        const total = now.daysInMonth()
+                        const todayD = now.date()
+                        const cells = Array.from({ length: start }, () => null).concat(
+                          Array.from({ length: total }, (_, i) => i + 1)
+                        )
+                        return cells.slice(0, 35).map((day, idx) => (
+                          <span
+                            key={idx}
+                            className={`h-3.25 flex items-center justify-center rounded-full ${
+                              day === todayD
+                                ? 'bg-rose-500 text-white font-bold'
+                                : day
+                                ? 'opacity-85'
+                                : ''
+                            }`}
+                          >
+                            {day ?? ''}
+                          </span>
+                        ))
+                      })()}
+                    </div>
+                  </button>
+                  <span className="text-[10px] font-medium text-white/95 drop-shadow">Calendar</span>
+                </div>
+              </div>
             </div>
 
-            <div className="grid grid-cols-4 gap-x-4 gap-y-4 my-auto">
+            <div className="grid grid-cols-4 gap-x-4 gap-y-3 my-auto">
               {pages[0].map(renderAppIcon)}
             </div>
           </div>
@@ -398,37 +503,123 @@ export default function IPhoneLayout() {
         </div>
       </div>
 
-      {/* ── Page Dots + iOS Glass Dock + Home Indicator ── */}
+      {/* ── Search Pill + Page Dots + iOS Glass Dock + Home Indicator ── */}
       <footer className="px-4 pb-2 pt-1 flex flex-col items-center gap-2">
-        <div className="flex items-center gap-2 py-1">
-          {pages.map((_, idx) => (
-            <button
-              key={idx}
-              type="button"
-              aria-label={`Screen ${idx + 1}`}
-              onClick={() => setPage(idx)}
-              className={`h-2 rounded-full transition-all ${
-                page === idx ? 'w-4 bg-white' : 'w-2 bg-white/40'
-              }`}
-            />
-          ))}
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1.5">
+            {pages.map((_, idx) => (
+              <button
+                key={idx}
+                type="button"
+                aria-label={`Screen ${idx + 1}`}
+                onClick={() => setPage(idx)}
+                className={`h-1.5 rounded-full transition-all ${
+                  page === idx ? 'w-4 bg-white' : 'w-1.5 bg-white/40'
+                }`}
+              />
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => setSearchOpen(true)}
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/18 backdrop-blur-xl border border-white/20 text-[11px] font-medium text-white shadow-md active:scale-95 transition"
+          >
+            <Search size={11} /> Search
+          </button>
         </div>
 
         <div className="w-full max-w-sm rounded-[28px] bg-white/20 backdrop-blur-2xl border border-white/25 px-4 py-2.5 flex items-center justify-around shadow-2xl">
-          {DOCK_APPS.map((app) => (
-            <button
-              key={app.id}
-              type="button"
-              onClick={() => setActiveApp(app.id)}
-              className="w-13 h-13 rounded-2xl bg-white/15 p-1.5 flex items-center justify-center active:scale-90 transition"
-              aria-label={app.name}
-            >
-              <img src={app.icon} alt={app.name} className="w-10 h-10 object-contain" />
-            </button>
-          ))}
+          {DOCK_APPS.map((app) => {
+            const DockCustom = app.CustomIcon
+            return (
+              <button
+                key={app.id}
+                type="button"
+                onClick={() => setActiveApp(app.id)}
+                className="w-13 h-13 rounded-2xl overflow-hidden flex items-center justify-center active:scale-90 transition shadow-md"
+                aria-label={app.name}
+              >
+                {DockCustom ? (
+                  <DockCustom />
+                ) : (
+                  <div className="w-full h-full bg-white/20 p-1.5 flex items-center justify-center">
+                    <img src={app.icon} alt={app.name} className="w-10 h-10 object-contain" />
+                  </div>
+                )}
+              </button>
+            )
+          })}
         </div>
         <div className="w-32 h-1 rounded-full bg-white/70" />
       </footer>
+
+      {/* ── iOS Spotlight Search Modal ── */}
+      {searchOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-black/55 backdrop-blur-xl flex flex-col p-5 pt-12"
+          onClick={() => setSearchOpen(false)}
+        >
+          <div
+            className="w-full max-w-sm mx-auto space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center gap-2 rounded-2xl bg-white/15 border border-white/20 px-3.5 py-2.5">
+              <Search size={16} className="text-white/70 shrink-0" />
+              <input
+                type="text"
+                autoFocus
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search apps..."
+                className="flex-1 bg-transparent text-sm text-white placeholder:text-white/60 outline-none"
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchOpen(false)
+                  setSearchQuery('')
+                }}
+                className="text-xs font-semibold text-sky-300"
+              >
+                Cancel
+              </button>
+            </div>
+
+            <div className="grid grid-cols-4 gap-3">
+              {IPHONE_APPS.filter((a) =>
+                a.name.toLowerCase().includes(searchQuery.trim().toLowerCase())
+              )
+                .slice(0, 12)
+                .map((app) => {
+                  const CustomIcon = app.CustomIcon
+                  return (
+                    <button
+                      key={app.id}
+                      type="button"
+                      onClick={() => {
+                        setSearchOpen(false)
+                        setSearchQuery('')
+                        setActiveApp(app.id)
+                      }}
+                      className="flex flex-col items-center gap-1.5"
+                    >
+                      {CustomIcon ? (
+                        <div className="w-13 h-13 rounded-2xl overflow-hidden shadow">
+                          <CustomIcon />
+                        </div>
+                      ) : (
+                        <div className="w-13 h-13 rounded-2xl bg-white/20 p-2 flex items-center justify-center">
+                          <img src={app.icon} alt={app.name} className="w-9 h-9 object-contain" />
+                        </div>
+                      )}
+                      <span className="text-[11px] text-white truncate max-w-full">{app.name}</span>
+                    </button>
+                  )
+                })}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* ── Full-Screen iOS App Sheet ── */}
       {activeApp && (

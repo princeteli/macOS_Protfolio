@@ -388,6 +388,24 @@ export default function DockCustomIcon({ id }) {
         </svg>
       )
 
+    case 'about':
+      return (
+        <svg viewBox='0 0 100 100' className='w-full h-full drop-shadow-sm'>
+          <defs>
+            <linearGradient id='aboutBg' x1='0' y1='0' x2='0' y2='1'>
+              <stop offset='0%' stopColor='#6366f1' />
+              <stop offset='100%' stopColor='#3b82f6' />
+            </linearGradient>
+          </defs>
+          <rect x='2' y='2' width='96' height='96' rx='22' fill='url(#aboutBg)' />
+          <circle cx='50' cy='36' r='15' fill='#ffffff' />
+          <path
+            d='M24 77 C24 62 36 55 50 55 C64 55 76 62 76 77'
+            fill='#ffffff'
+          />
+        </svg>
+      )
+
     case 'telegram':
       return (
         <svg viewBox='0 0 100 100' className='w-full h-full drop-shadow-sm'>
