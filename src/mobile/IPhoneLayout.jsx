@@ -391,26 +391,26 @@ export default function IPhoneLayout() {
           style={{ transform: `translateX(calc(-${page * 100}% + ${swipeOffset}px))` }}
         >
           {/* Screen 1 */}
-          <div className="w-full shrink-0 h-full px-5 pt-1 pb-1 flex flex-col justify-between overflow-y-auto">
-            <div className="space-y-2">
+          <div className="w-full shrink-0 h-full px-5 pt-1 pb-2 flex flex-col overflow-y-auto">
+            <div className="space-y-2.5 mb-6">
               {/* iOS Profile Widget */}
               <button
                 type="button"
                 onClick={() => !editMode && setActiveApp('about')}
-                className="w-full text-left rounded-3xl bg-linear-to-br from-white/20 via-white/12 to-indigo-500/20 backdrop-blur-2xl border border-white/25 p-2.5 shadow-xl active:scale-[0.98] transition"
+                className="w-full text-left rounded-3xl bg-linear-to-br from-white/20 via-white/12 to-indigo-500/20 backdrop-blur-2xl border border-white/25 p-3.5 shadow-xl active:scale-[0.98] transition"
               >
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-3.5">
                   <img
                     src="/images/myImg.png"
                     alt="Prince Teli"
-                    className="w-10 h-10 rounded-2xl object-cover ring-2 ring-white/30"
+                    className="w-13 h-13 rounded-2xl object-cover ring-2 ring-white/30 shrink-0"
                   />
                   <div className="min-w-0">
-                    <p className="text-[10px] uppercase tracking-widest text-white/70 font-medium">
+                    <p className="text-[11px] uppercase tracking-widest text-white/75 font-medium">
                       iOS Portfolio
                     </p>
-                    <h1 className="text-sm font-bold text-white truncate">Prince Teli</h1>
-                    <p className="text-[11px] text-white/80 truncate">Full-Stack Web Developer</p>
+                    <h1 className="text-base font-bold text-white truncate">Prince Teli</h1>
+                    <p className="text-xs text-white/85 truncate">Full-Stack Web Developer</p>
                   </div>
                 </div>
               </button>
@@ -418,44 +418,44 @@ export default function IPhoneLayout() {
               <InstallAppButton variant="iphone" />
 
               {/* 2-Column iOS Weather + Calendar Widgets */}
-              <div className="grid grid-cols-2 gap-3 pt-0.5">
+              <div className="grid grid-cols-2 gap-3.5 pt-1">
                 {/* Weather Widget */}
-                <div className="flex flex-col items-center gap-1">
+                <div className="flex flex-col items-center gap-1.5">
                   <button
                     type="button"
                     onClick={() => !editMode && setActiveApp('weather')}
-                    className="w-full h-28 rounded-[22px] bg-linear-to-b from-[#2f6fb8] via-[#4a8ad1] to-[#68a3df] p-2.5 text-left text-white shadow-xl flex flex-col justify-between active:scale-95 transition"
+                    className="w-full h-38 rounded-[24px] bg-linear-to-b from-[#2f6fb8] via-[#4a8ad1] to-[#68a3df] p-3.5 text-left text-white shadow-xl flex flex-col justify-between active:scale-95 transition"
                   >
                     <div>
-                      <p className="text-[11px] font-semibold truncate">{widgetWeather.city}</p>
-                      <p className="text-3xl font-light tracking-tight leading-none mt-0.5">
+                      <p className="text-[13px] font-semibold truncate">{widgetWeather.city}</p>
+                      <p className="text-4xl font-light tracking-tight leading-none mt-1">
                         {widgetWeather.temp}°
                       </p>
                     </div>
                     <div>
-                      <Sun size={13} className="text-amber-300 mb-0.5" />
-                      <p className="text-[10px] font-medium leading-tight">{widgetWeather.label}</p>
-                      <p className="text-[9px] text-white/85">
+                      <Sun size={16} className="text-amber-300 mb-1" />
+                      <p className="text-xs font-medium leading-tight">{widgetWeather.label}</p>
+                      <p className="text-[11px] text-white/85">
                         H:{widgetWeather.high}° L:{widgetWeather.low}°
                       </p>
                     </div>
                   </button>
-                  <span className="text-[10px] font-medium text-white/95 drop-shadow">Weather</span>
+                  <span className="text-[11px] font-medium text-white/95 drop-shadow">Weather</span>
                 </div>
 
                 {/* Mini Calendar Widget */}
-                <div className="flex flex-col items-center gap-1">
+                <div className="flex flex-col items-center gap-1.5">
                   <button
                     type="button"
                     onClick={() => !editMode && setActiveApp('calendar')}
-                    className={`w-full h-28 rounded-[22px] p-2.5 text-left shadow-xl flex flex-col justify-between active:scale-95 transition ${
+                    className={`w-full h-38 rounded-[24px] p-3.5 text-left shadow-xl flex flex-col justify-between active:scale-95 transition ${
                       isDark ? 'bg-[#1c1e26] text-white border border-white/10' : 'bg-white text-slate-900'
                     }`}
                   >
-                    <p className="text-[10px] font-bold tracking-wider text-rose-500 uppercase">
+                    <p className="text-xs font-bold tracking-wider text-rose-500 uppercase">
                       {dayjs().format('MMMM')}
                     </p>
-                    <div className="grid grid-cols-7 gap-y-0.5 text-center text-[8px] font-semibold">
+                    <div className="grid grid-cols-7 gap-y-0.5 text-center text-[10px] font-semibold">
                       {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, i) => (
                         <span key={i} className="opacity-45">{d}</span>
                       ))}
@@ -470,7 +470,7 @@ export default function IPhoneLayout() {
                         return cells.slice(0, 35).map((day, idx) => (
                           <span
                             key={idx}
-                            className={`h-3.25 flex items-center justify-center rounded-full ${
+                            className={`h-4.5 flex items-center justify-center rounded-full ${
                               day === todayD
                                 ? 'bg-rose-500 text-white font-bold'
                                 : day
@@ -484,12 +484,12 @@ export default function IPhoneLayout() {
                       })()}
                     </div>
                   </button>
-                  <span className="text-[10px] font-medium text-white/95 drop-shadow">Calendar</span>
+                  <span className="text-[11px] font-medium text-white/95 drop-shadow">Calendar</span>
                 </div>
               </div>
             </div>
 
-            <div className="grid grid-cols-4 gap-x-4 gap-y-2.5 my-auto pt-1">
+            <div className="grid grid-cols-4 gap-x-4 gap-y-3">
               {pages[0].map(renderAppIcon)}
             </div>
           </div>
